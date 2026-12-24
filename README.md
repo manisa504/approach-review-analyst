@@ -1,6 +1,6 @@
 # Approach Review Analyst
 
-Flags risky landings, explains each one with sensor evidence, and waits for a safety analyst to sign off.
+Flags unusual approaches, explains each one with sensor evidence, and waits for a safety analyst to sign off.
 
 Status: in progress. No results are published yet.
 

@@ -1,6 +1,6 @@
 # Approach Review Analyst: rules for Claude Code
 
-Flags risky landings, explains each one with sensor evidence, and waits for a safety analyst to sign off.
+Flags unusual approaches, explains each one with sensor evidence, and waits for a safety analyst to sign off.
 
 ## Read first
 1. specs/spec.md says what to build and why.

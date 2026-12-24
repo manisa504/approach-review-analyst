@@ -20,6 +20,7 @@ Pass when: reports/gate0.json exists and the label question has a written answer
 Pass when: All three detectors have scores on the same test split, with confidence intervals.
 
 ## Gate 2: MCP server
+0. [ ] T200 Confirm the region, model names and budget with Manisha. Then create the budget alert and a small Bicep file for AI Search and Azure OpenAI.
 1. [ ] T201 Build the four read only tools with the Python MCP SDK.
 2. [ ] T202 Validate inputs, cap result sizes and log each call.
 3. [ ] T203 Load ASRS reports into Azure AI Search.

@@ -9,7 +9,23 @@ Recall, precision and F1 for each class, macro F1, calibration error, false alar
 Fixed limits for detection. One prompt with no tools for the written review.
 
 ## Test cases
-60 normal cases, 20 with missing or corrupted sensors, and 20 that the agent should decline.
+60 cases with complete sensors, 15 from each class, 20 with missing or corrupted sensors, and 20 that the agent should decline.
+
+## Split
+Frozen on 2026-12-24. The split uses the date in the flight record, so the test period follows the training period. A split by aircraft or airport would mix past and future flights. The same aircraft appear in most periods, so the test does not measure performance on a new aircraft.
+
+| Part | Period | Rows |
+|---|---|---|
+| Training | 2001-01 to 2003-03 | 73,413 |
+| Validation | 2003-04 to 2003-09 | 13,066 |
+| Test | 2003-10 to 2004-09 | 12,219 |
+| Later period check | 2009-10 to 2010-12 | 1,133 |
+| Excluded | Dated 1998 | 6 |
+
+The later period has 6 flaps late cases, so it cannot support a claim about that class. The 6 excluded rows are all labeled path high, and their date is probably a clock fault.
+
+## Data rule
+This project uses real data only. It creates no synthetic or invented data.
 
 ## Rules
 1. Choose models and limits on validation data only.

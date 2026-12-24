@@ -11,7 +11,7 @@ Container Apps, Azure OpenAI, AI Search, Azure Machine Learning, Blob Storage, C
 5. site holds the GitHub Pages story.
 6. video holds the brief, script and narration code.
 
-## Decisions to confirm at Gate 0
+## Decisions to confirm at the start of Gate 2
 1. Record the cloud region and the model names that the account can use. Check them in the account, because names change.
 2. Record a monthly budget limit chosen by Manisha.
 3. Record the smallest service tier that passes the live checks.

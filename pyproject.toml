@@ -2,7 +2,7 @@
 name = "approach-review-analyst"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["numpy>=2", "pandas>=2.2", "scikit-learn>=1.5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
