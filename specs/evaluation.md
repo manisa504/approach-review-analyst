@@ -32,3 +32,17 @@ The audit, training, evaluation and tests use real data only. The public demo is
 3. Report confidence intervals for the main comparison.
 4. List failures with examples.
 5. Say clearly when a simpler method wins.
+
+## Gate 1 rules
+Written on 2026-12-24, before any detector was trained.
+
+1. Remove the later copy of each identical pair inside training and test.
+2. Every detector uses the same summary features of the 160 second window. The features leave out airport, aircraft, date, course and heading, so that a detector cannot use the place or the time.
+3. Fixed limits: one limit for each unusual class. Training rows set each limit, and validation rows choose the variable. When two rules fire, the rule with the higher validation precision wins.
+4. A small tree with three levels for each class is reported as an extra simple baseline, because it did well on flaps late at Gate 0.
+5. Logistic regression and LightGBM train on training rows. Validation log loss chooses their settings.
+6. Validation rows then calibrate the probabilities and choose one decision weight for each class to maximize macro F1. Validation scores are therefore optimistic, and only test scores count.
+7. The detector with the best validation macro F1 becomes the project's detector. The test result does not change that choice.
+8. The frozen settings and model checksums are committed before the test run. The code refuses a second test run.
+9. Confidence intervals are 95 percent, from 2,000 resamples of whole flight days. Differences between detectors use the same resamples.
+10. Calibration error uses 15 groups of equal size and the probability of the most likely class. False alarms are nominal approaches that a detector flags, for each 1,000 approaches scored.
