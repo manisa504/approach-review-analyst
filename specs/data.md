@@ -77,9 +77,20 @@ Export to use: every report with the anomaly "Unstabilized Approach", which the 
 
 Terms and limits: NASA does not verify the reports. Label them as unverified everywhere.
 
-Export limit: 10,000 reports per download, as the ASRS page states. Manisha exports this file by hand before Gate 2.
+Export limit: 10,000 reports per download, as the ASRS page states. The export is manual.
 
-SHA 256 of the downloaded file: not downloaded yet.
+Manisha exported data/raw/asrs_unstabilized_approach_1.csv on 2026-12-24.
+
+| Measure | Value |
+|---|---|
+| Reports | 3,940, all with the anomaly "Unstabilized Approach" |
+| Repeated report numbers | 0 |
+| Reports with no narrative | 0 |
+| Report dates | 1998-11 to 2026-09 |
+| Bytes | 12,672,919 |
+| SHA 256 | 8e7f79d70a504980a7c12176a209d612c95d2f393921acc82fc9a3bfe3d4734f |
+
+The file has two header rows.
 
 ## Main limit
 The labels may come from fixed limits on the same variables. If the audit shows that, a high model score only means the model relearned those limits. The story should then lead with trustworthy explanations.
