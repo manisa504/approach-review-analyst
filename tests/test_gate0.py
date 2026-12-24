@@ -13,9 +13,13 @@ def meta():
     return audit.load_meta()
 
 
+# The file is sorted by class, so the test rows are spread across it to include every class.
+ROWS = np.linspace(0, 99836, 1500).astype(int)
+
+
 @pytest.fixture(scope="module")
 def block():
-    return np.array(np.load(audit.WINDOWS, mmap_mode="r")[:1500])
+    return np.array(np.load(audit.WINDOWS, mmap_mode="r")[ROWS])
 
 
 @needs_meta
@@ -70,7 +74,8 @@ def test_t004_features_match_direct_calculation(block):
 @pytest.mark.parametrize("above", [True, False])
 def test_t004_best_limit_equals_brute_force(meta, block, above):
     x = audit.features(block)["airspeed_max_all"]
-    y = meta.label.to_numpy()[: len(block)] == 1
+    y = meta.label.to_numpy()[ROWS] == 1
+    assert y.sum() > 50
     limit, f1 = audit.best_limit(x, y, above)
     brute = max(audit.f1(y, (x >= v) if above else (x <= v)) for v in np.unique(x))
     assert f1 == pytest.approx(brute)
