@@ -6,4 +6,8 @@ Status: in progress. No results are published yet.
 
 A safety analyst has thousands of recorded approaches and a few hours. A dashboard can say that an approach was unusual. It does not say which reading was unusual, how far it was from normal, or whether crews have reported the same situation before. This system answers those three questions and shows its evidence.
 
+## License
+The code and documents in this repository use the Apache License 2.0. See LICENSE. That license does not cover the NASA approach data or the ASRS reports. NASA lists the approach data license as N/A, so this repository links to the data and does not include it.
+
+## Where to start
 Start with specs/spec.md. This is a research demo by Manisha Shah and not an operational aviation tool.

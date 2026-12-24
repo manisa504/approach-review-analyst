@@ -5,7 +5,7 @@ Source: https://c3.ndc.nasa.gov/dashlink/resources/1018/
 
 About 99,000 real regional jet approaches. Each is a 160 second window of 20 recorded variables, labeled normal, speed high, path high, or flaps late. The main file is 1.6 GB.
 
-Terms and limits: The page lists the license as N/A. Link to it and do not republish it.
+Terms and limits: The page lists the license as N/A. Link to it and do not republish it. The Apache License 2.0 of this repository covers the project code and not this data.
 
 ### Download steps
 1. Try the NASA page above first. On 2026-12-24 the NASA server did not answer from this computer.
@@ -71,7 +71,9 @@ The CSV has data_instance, flight_record, departure_airport, departure_runway, a
 ## NASA ASRS incident reports
 Source: https://asrs.arc.nasa.gov/search/database.html
 
-Voluntary reports from pilots, controllers and mechanics, exported as CSV from a search. Export approach and landing reports.
+Voluntary reports from pilots, controllers and mechanics, exported as CSV from a search.
+
+Export to use: every report with the anomaly "Unstabilized Approach", which the ASRS coding form lists under "Inflight Event/Encounter" (https://asrs.arc.nasa.gov/docs/dbol/ASRS_CodingTaxonomy.pdf). Set no other filter. If the search returns more than 10,000 reports, split it by date. Save the files as data/raw/asrs_unstabilized_approach_1.csv, then _2.csv and so on.
 
 Terms and limits: NASA does not verify the reports. Label them as unverified everywhere.
 

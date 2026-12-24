@@ -25,7 +25,7 @@ Frozen on 2026-12-24. The split uses the date in the flight record, so the test 
 The later period has 6 flaps late cases, so it cannot support a claim about that class. The 6 excluded rows are all labeled path high, and their date is probably a clock fault.
 
 ## Data rule
-This project uses real data only. It creates no synthetic or invented data.
+The audit, training, evaluation and tests use real data only. The public demo is the one exception. It uses synthetic sensor traces, and it says so on the screen. No result in a report comes from synthetic data.
 
 ## Rules
 1. Choose models and limits on validation data only.
