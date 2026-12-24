@@ -1,0 +1,30 @@
+[
+  {
+    "text": "A flight safety analyst has thousands of landings to review, and only a few hours.",
+    "seconds": 8
+  },
+  {
+    "text": "A dashboard can flag a landing as unusual. It cannot prove why.",
+    "seconds": 7
+  },
+  {
+    "text": "Approach Review Analyst reads the sensor data, compares it with normal landings, and finds similar NASA reports.",
+    "seconds": 10
+  },
+  {
+    "text": "Every number in the draft is checked by code. A wrong number blocks the draft before anyone sees it.",
+    "seconds": 9
+  },
+  {
+    "text": "In our test of one hundred cases, {{wrong_numbers_reaching_analyst}} wrong numbers reached the analyst.",
+    "seconds": 8
+  },
+  {
+    "text": "The analyst approves, edits, or rejects. Nothing is saved without a person.",
+    "seconds": 8
+  },
+  {
+    "text": "Built on Azure by Manisha Shah. Try the demo, or read the code on GitHub.",
+    "seconds": 7
+  }
+]

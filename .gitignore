@@ -1,0 +1,17 @@
+data/raw/
+data/prepared/
+.env
+.env.*
+!.env.example
+*.npz
+*.zip
+node_modules/
+dist/
+.vercel/
+.terraform/
+*.tfstate*
+cdk.out/
+__pycache__/
+.pytest_cache/
+.venv/
+video/out/

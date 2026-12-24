@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Approach Review Analyst demo</title><style>body{margin:0;font:17px/1.5 system-ui,sans-serif;color:#16140d;background:#fff}header{background:#ffcf1a;padding:28px max(5vw,16px)}h1{margin:0 0 6px;font-size:32px;line-height:1.1}main{padding:24px max(5vw,16px);max-width:900px}button{min-height:44px;padding:0 16px;margin:0 8px 8px 0;font:inherit;border:2px solid #16140d;background:#fff;color:#16140d;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#16140d;color:#fff}pre{white-space:pre-wrap;background:#f4f3ec;padding:14px;border-radius:6px}small{display:block;margin-top:20px}</style></head>
+<body><header><h1>Approach Review Analyst</h1>Flags risky landings, explains each one with sensor evidence, and waits for a safety analyst to sign off.</header>
+<main><nav id="cases" aria-label="Sample cases"></nav><section id="view" aria-live="polite">Loading the sample cases.</section>
+<small>This starter shows invented sample data. It is a research demo and not an operational aviation tool.</small></main>
+<script type="module">
+const cases = await (await fetch('./sample.json')).json(), nav = document.getElementById('cases'), view = document.getElementById('view');
+const add = (tag, text) => { const e = document.createElement(tag); e.textContent = text; view.append(e); };
+function show(item, button) {
+  nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === button));
+  view.replaceChildren(); add('h2', item.title); add('pre', item.text); add('p', item.system); add('p', 'Status: ' + item.decision);
+}
+cases.forEach((item, i) => { const b = document.createElement('button'); b.textContent = item.title; b.onclick = () => show(item, b); nav.append(b); if (!i) show(item, b); });
+</script></body></html>
