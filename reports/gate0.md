@@ -1,6 +1,6 @@
 # Gate 0 report: data audit
 
-Date: 2026-12-24. Every number comes from reports/gate0.json, which "uv run python -m approach_review.audit" rebuilds from the NASA files.
+Date: 2026-12-24. Corrected the same day during Gate 1, after faulty labels were found. Every number comes from reports/gate0.json, which "uv run python -m approach_review.audit" rebuilds from the NASA files.
 
 This is a research demo and not an operational aviation tool.
 
@@ -9,11 +9,11 @@ Do simple limits on the recorded variables reproduce the labels? **They do for f
 
 | Class | Training rows | F1, one limit | F1, small tree | Tree precision | Tree recall | Simple limits reproduce it |
 |---|---|---|---|---|---|---|
-| Speed high | 5,680 | 0.48 | 0.65 | 60.1% | 71.8% | No |
-| Path high | 1,584 | 0.64 | 0.65 | 80.4% | 55.2% | No |
-| Flaps late | 635 | 0.93 | 0.99 | 98.7% | 98.4% | Yes |
+| Speed high | 3,454 | 0.56 | 0.65 | 61.8% | 68.8% | No |
+| Path high | 1,583 | 0.65 | 0.66 | 81.1% | 56.0% | No |
+| Flaps late | 634 | 0.94 | 0.98 | 97.5% | 99.2% | Yes |
 
-The method used training rows only, with five folds grouped by month. Each score is on months that the rule did not see. The scale was fixed before the run: 0.95 or more is yes, 0.80 to 0.95 is partly, and below 0.80 is no.
+The method used training rows only, without aircraft 657, with five folds grouped by month. Each score is on months that the rule did not see. The scale was fixed before the run: 0.95 or more is yes, 0.80 to 0.95 is partly, and below 0.80 is no.
 
 ### What this means
 1. A high score for flaps late only shows that a model relearned a flap rule. The project must not present that score as an achievement.
@@ -22,7 +22,12 @@ The method used training rows only, with five folds grouped by month. Each score
 4. The project story should lead with trustworthy explanations, as the specification says.
 
 ### Extra look after the result
-This check was made after the scores above were known, so it is a clue and not a result. Limits work best about 1,000 ft above the altitude at the end of the window. There, the best airspeed limit is 136 knots with an F1 of 0.60, and the best glide slope limit is 0.21 with an F1 of 0.65. The Gate 1 fixed limit baseline should include limits at a set height.
+This check was made after the scores above were known, so it is a clue and not a result. Limits work best about 1,000 ft above the altitude at the end of the window. There, the best airspeed limit is 136 knots with an F1 of 0.73, and the best glide slope limit is 0.21 with an F1 of 0.65. The Gate 1 fixed limit baseline should include limits at a set height.
+
+## Faulty labels, found during Gate 1
+Aircraft 657 has 2,036 approaches in 2001 and 2002, and all 2,036 are labeled speed high. No other aircraft goes above 6.2% in those years. Its median speed at 1,000 ft in those rows is 125 knots. The median is 141 knots for speed high rows of other aircraft and 124 knots for their nominal rows. The labels are therefore probably wrong. NASA does not mention this.
+
+The first version of this report missed the fault. All 2,527 rows of this aircraft are now left out of training and validation. The test period has none. The answers in the table above did not change. The speed high F1 with one limit moved from 0.48 to 0.56.
 
 ## Copied recordings and wrong dates
 97 pairs of windows are identical in all 3,200 values. In 91 pairs, one copy is dated 2009 or 2010 and the other is dated 7 or 8 years earlier. One date in each of those pairs must be wrong, so the dates in 2009 and 2010 cannot be trusted.
@@ -38,6 +43,8 @@ The split uses the date in the flight record, so testing follows training in tim
 | Validation | 2003-04 to 2003-09 | 13,066 | 11,877 | 726 | 329 | 134 |
 | Test | 2003-10 to 2004-09 | 12,219 | 11,228 | 545 | 267 | 179 |
 | Excluded | Dated 1998, 2009 or 2010 | 1,139 | 1,044 | 62 | 27 | 6 |
+
+These counts come before the faulty aircraft and the later copies are removed. specs/evaluation.md has the final counts.
 
 The metadata would also allow a split by airport. Date is the better choice because a real system scores future flights. The same aircraft appear in training and test, so this split does not show how a detector works on a new aircraft.
 
@@ -56,5 +63,5 @@ The metadata would also allow a split by airport. Date is the better choice beca
 3. The bounds for impossible values were chosen for this audit.
 4. No cloud resource was created, and nothing was pushed or deployed.
 
-## Decision for Manisha
-Gate 0 meets its pass condition. Reply GO to start Gate 1, or say what to fix.
+## Decision
+Manisha approved Gate 0 with GO on 2026-12-24. The faulty labels were found after that approval.

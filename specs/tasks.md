@@ -12,10 +12,10 @@ Each gate ends with a report and a stop. Manisha answers GO or explains what to 
 Pass when: reports/gate0.json exists and the label question has a written answer.
 
 ## Gate 1: Detector
-1. [ ] T101 Build the fixed limit baseline.
-2. [ ] T102 Train logistic regression on summary features, then LightGBM.
-3. [ ] T103 Calibrate probabilities on the validation split.
-4. [ ] T104 Score the test split once and freeze the result.
+1. [x] T101 Build the fixed limit baseline.
+2. [x] T102 Train logistic regression on summary features, then LightGBM.
+3. [x] T103 Calibrate probabilities on the validation split.
+4. [x] T104 Score the test split once and freeze the result.
 
 Pass when: All three detectors have scores on the same test split, with confidence intervals.
 
