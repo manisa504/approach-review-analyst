@@ -16,12 +16,14 @@ Frozen on 2026-12-24. The split uses the date in the flight record, so the test 
 
 | Part | Period | Rows |
 |---|---|---|
-| Training | 2001-01 to 2003-03 | 73,413 |
-| Validation | 2003-04 to 2003-09 | 13,066 |
-| Test | 2003-10 to 2004-09 | 12,219 |
+| Training | 2001-01 to 2003-03 | 71,127 |
+| Validation | 2003-04 to 2003-09 | 12,821 |
+| Test | 2003-10 to 2004-09 | 12,217 |
 | Excluded | Dated 1998, 2009 or 2010 | 1,139 |
 
-Change on 2026-12-24, before any model was trained: the 1,133 rows dated 2009 and 2010 moved from a later period check to excluded. 91 of them are exact copies of training rows dated 7 or 8 years earlier, so those dates cannot be trusted. The 6 rows dated 1998 were excluded from the start, because their date is probably a clock fault.
+Change on 2026-12-24, before any model was trained: the 1,133 rows dated 2009 and 2010 moved from a later period check to excluded. 91 of them are exact copies of training rows dated 7 or 8 years earlier, so those dates cannot be trusted. Second change on 2026-12-24, after a first training run and before any test scoring: all rows of aircraft 657 left training (2,282 rows) and validation (245 rows). Every one of its approaches before 2003 is labeled speed high, although its speeds match normal approaches. The test period has no rows of this aircraft. The first training run used those rows, and its models were discarded. The counts above also leave out the later copy of each identical pair, which removes 4 training rows and 2 test rows.
+
+The 6 rows dated 1998 were excluded from the start, because their date is probably a clock fault.
 
 ## Data rule
 The audit, training, evaluation and tests use real data only. The public demo is the one exception. It uses synthetic sensor traces, and it says so on the screen. No result in a report comes from synthetic data.

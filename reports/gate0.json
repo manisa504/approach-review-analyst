@@ -261,35 +261,47 @@
       }
     }
   },
+  "faulty_labels": {
+    "aircraft": "657",
+    "rows": 2527,
+    "rows_2001_to_2002": 2036,
+    "speed_high_labels_2001_to_2002": 2036,
+    "highest_speed_high_share_of_another_aircraft_2001_to_2002": 0.062432723358449946,
+    "median_knots_at_1000ft": {
+      "its_speed_high_rows_2001_to_2002": 125.20241499999999,
+      "speed_high_training_rows_of_other_aircraft": 140.64577,
+      "nominal_training_rows_of_other_aircraft": 124.06254
+    }
+  },
   "label_question": {
     "question": "Do simple limits on the recorded variables reproduce the labels?",
-    "method": "Training period only. Five folds grouped by month. Each score is on held out months.",
+    "method": "Training period without the faulty aircraft. Five folds grouped by month. Each score is on held out months.",
     "scale": "F1 of 0.95 or more is yes, 0.80 to 0.95 is partly, below 0.80 is no. Fixed before the run.",
     "classes": {
       "speed_high": {
-        "rows": 5680,
+        "rows": 3454,
         "single_limit": {
-          "precision": 0.43677494199535966,
-          "recall": 0.530281690140845,
-          "f1": 0.47900763358778625
+          "precision": 0.4503060857039971,
+          "recall": 0.7240880138969311,
+          "f1": 0.5552841918294849
         },
         "small_tree": {
-          "precision": 0.6006182835271603,
-          "recall": 0.7183098591549296,
-          "f1": 0.6542131002966407
+          "precision": 0.6181676210307132,
+          "recall": 0.6876085697741748,
+          "f1": 0.6510416666666666
         },
-        "single_limit_rule": "airspeed_at_60s >= 137.6",
+        "single_limit_rule": "airspeed_at_60s >= 139.5",
         "small_tree_rules": [
           "|--- airspeed_at_60s <= 137.575",
-          "|   |--- flap_mean_last80 <= 3668.394",
-          "|   |   |--- flap_min_last80 <= 3666.500",
+          "|   |--- airspeed_at_60s <= 133.628",
+          "|   |   |--- flap_height_above_window_end_at_final_setting <= 994.771",
           "|   |   |   |--- class: False",
-          "|   |   |--- flap_min_last80 >  3666.500",
-          "|   |   |   |--- class: True",
-          "|   |--- flap_mean_last80 >  3668.394",
-          "|   |   |--- airspeed_at_60s <= 133.594",
+          "|   |   |--- flap_height_above_window_end_at_final_setting >  994.771",
           "|   |   |   |--- class: False",
-          "|   |   |--- airspeed_at_60s >  133.594",
+          "|   |--- airspeed_at_60s >  133.628",
+          "|   |   |--- airspeed_held_below_15s_all <= 117.228",
+          "|   |   |   |--- class: False",
+          "|   |   |--- airspeed_held_below_15s_all >  117.228",
           "|   |   |   |--- class: False",
           "|--- airspeed_at_60s >  137.575",
           "|   |--- flap_height_above_window_end_at_final_setting <= 1060.386",
@@ -301,21 +313,21 @@
           "|   |   |--- airspeed_at_80s <= 134.041",
           "|   |   |   |--- class: False",
           "|   |   |--- airspeed_at_80s >  134.041",
-          "|   |   |   |--- class: True"
+          "|   |   |   |--- class: False"
         ],
         "simple_limits_reproduce_label": "no"
       },
       "path_high": {
-        "rows": 1584,
+        "rows": 1583,
         "single_limit": {
-          "precision": 0.781981981981982,
-          "recall": 0.547979797979798,
-          "f1": 0.6443949517446177
+          "precision": 0.7859712230215827,
+          "recall": 0.5521162349968415,
+          "f1": 0.6486085343228201
         },
         "small_tree": {
-          "precision": 0.8040478380864765,
-          "recall": 0.5517676767676768,
-          "f1": 0.65443654062149
+          "precision": 0.8107861060329068,
+          "recall": 0.560328490208465,
+          "f1": 0.6626821068360105
         },
         "single_limit_rule": "glideslope_at_80s >= 0.2211",
         "small_tree_rules": [
@@ -345,16 +357,16 @@
         "simple_limits_reproduce_label": "no"
       },
       "flaps_late": {
-        "rows": 635,
+        "rows": 634,
         "single_limit": {
-          "precision": 0.9034175334323923,
-          "recall": 0.9574803149606299,
-          "f1": 0.9296636085626911
+          "precision": 0.910581222056632,
+          "recall": 0.9637223974763407,
+          "f1": 0.9363984674329502
         },
         "small_tree": {
-          "precision": 0.9873617693522907,
-          "recall": 0.984251968503937,
-          "f1": 0.9858044164037855
+          "precision": 0.9751937984496124,
+          "recall": 0.9921135646687698,
+          "f1": 0.983580922595778
         },
         "single_limit_rule": "flap_held_below_5s_last80 <= 3498",
         "small_tree_rules": [
@@ -381,6 +393,50 @@
         "simple_limits_reproduce_label": "yes"
       }
     },
+    "first_answer_with_faulty_aircraft": {
+      "speed_high": {
+        "rows": 5680,
+        "single_limit": {
+          "precision": 0.43677494199535966,
+          "recall": 0.530281690140845,
+          "f1": 0.47900763358778625
+        },
+        "small_tree": {
+          "precision": 0.6006182835271603,
+          "recall": 0.7183098591549296,
+          "f1": 0.6542131002966407
+        },
+        "simple_limits_reproduce_label": "no"
+      },
+      "path_high": {
+        "rows": 1584,
+        "single_limit": {
+          "precision": 0.781981981981982,
+          "recall": 0.547979797979798,
+          "f1": 0.6443949517446177
+        },
+        "small_tree": {
+          "precision": 0.8040478380864765,
+          "recall": 0.5517676767676768,
+          "f1": 0.65443654062149
+        },
+        "simple_limits_reproduce_label": "no"
+      },
+      "flaps_late": {
+        "rows": 635,
+        "single_limit": {
+          "precision": 0.9034175334323923,
+          "recall": 0.9574803149606299,
+          "f1": 0.9296636085626911
+        },
+        "small_tree": {
+          "precision": 0.9873617693522907,
+          "recall": 0.984251968503937,
+          "f1": 0.9858044164037855
+        },
+        "simple_limits_reproduce_label": "yes"
+      }
+    },
     "after_the_result": {
       "note": "Extra look at training rows, made after the scores above were known. Not held out.",
       "limits_by_height": {
@@ -388,134 +444,134 @@
           {
             "feet_above_window_end": 0,
             "limit": 89.36697,
-            "f1": 0.143675616881885
+            "f1": 0.0926514572352097
           },
           {
             "feet_above_window_end": 100,
             "limit": 105.336,
-            "f1": 0.1436374671252276
+            "f1": 0.09262536873156342
           },
           {
             "feet_above_window_end": 200,
-            "limit": 107.84553999999999,
-            "f1": 0.1436501814595162
+            "limit": 127.95881000000001,
+            "f1": 0.09957764782326185
           },
           {
             "feet_above_window_end": 300,
-            "limit": 123.31925,
-            "f1": 0.14804917156600747
+            "limit": 128.84184,
+            "f1": 0.11764705882352941
           },
           {
             "feet_above_window_end": 400,
-            "limit": 125.580246,
-            "f1": 0.15654381991627206
+            "limit": 129.33144,
+            "f1": 0.13438001181733772
           },
           {
             "feet_above_window_end": 500,
-            "limit": 127.13566599999999,
-            "f1": 0.16639606827855544
+            "limit": 130.9936,
+            "f1": 0.15356211989574284
           },
           {
             "feet_above_window_end": 600,
-            "limit": 129.3153,
-            "f1": 0.1874842608914631
+            "limit": 132.10599,
+            "f1": 0.18266683486817206
           },
           {
             "feet_above_window_end": 700,
-            "limit": 130.13253999999998,
-            "f1": 0.22203485103991005
+            "limit": 131.48564,
+            "f1": 0.2347550998145522
           },
           {
             "feet_above_window_end": 800,
-            "limit": 131.20737,
-            "f1": 0.2952752768703689
+            "limit": 131.9902,
+            "f1": 0.33299560959135427
           },
           {
             "feet_above_window_end": 900,
-            "limit": 132.87736999999998,
-            "f1": 0.44325002239541345
+            "limit": 133.13873,
+            "f1": 0.5235949727294285
           },
           {
             "feet_above_window_end": 1000,
-            "limit": 135.79175,
-            "f1": 0.595943243500619
+            "limit": 136.49976,
+            "f1": 0.7342365815528922
           },
           {
             "feet_above_window_end": 1100,
-            "limit": 142.85506,
-            "f1": 0.46825754164790634
+            "limit": 144.84702,
+            "f1": 0.5634323432343235
           },
           {
             "feet_above_window_end": 1200,
-            "limit": 150.66147,
-            "f1": 0.40354686934491496
+            "limit": 153.2478,
+            "f1": 0.48353169111541655
           }
         ],
         "path_high": [
           {
             "feet_above_window_end": 0,
             "limit": -0.0027300140000000002,
-            "f1": 0.04445349695750694
+            "f1": 0.045783891630788616
           },
           {
             "feet_above_window_end": 100,
             "limit": 0.11817000000000001,
-            "f1": 0.05937568216546606
+            "f1": 0.06001333629695488
           },
           {
             "feet_above_window_end": 200,
             "limit": 0.09594,
-            "f1": 0.12454019968470835
+            "f1": 0.12623696175447982
           },
           {
             "feet_above_window_end": 300,
             "limit": 0.1092,
-            "f1": 0.23259152907394112
+            "f1": 0.23482370047255544
           },
           {
             "feet_above_window_end": 400,
             "limit": 0.11465999999999998,
-            "f1": 0.3268166728144596
+            "f1": 0.3294819232202758
           },
           {
             "feet_above_window_end": 500,
             "limit": 0.10842,
-            "f1": 0.4224510129525075
+            "f1": 0.42560321715817695
           },
           {
             "feet_above_window_end": 600,
             "limit": 0.12129000000000001,
-            "f1": 0.5100671140939598
+            "f1": 0.5138794854434665
           },
           {
             "feet_above_window_end": 700,
             "limit": 0.14469,
-            "f1": 0.5695130557515878
+            "f1": 0.5721375398794754
           },
           {
             "feet_above_window_end": 800,
             "limit": 0.17199,
-            "f1": 0.6224156692056583
+            "f1": 0.6244541484716157
           },
           {
             "feet_above_window_end": 900,
             "limit": 0.19539,
-            "f1": 0.6485493940506794
+            "f1": 0.6502209131075111
           },
           {
             "feet_above_window_end": 1000,
             "limit": 0.21216,
-            "f1": 0.6516199490353113
+            "f1": 0.6537618699780862
           },
           {
             "feet_above_window_end": 1100,
             "limit": 0.23595001,
-            "f1": 0.6413972500929023
+            "f1": 0.6435495898583147
           },
           {
             "feet_above_window_end": 1200,
             "limit": 0.2457,
-            "f1": 0.6089487086213169
+            "f1": 0.6111719605695509
           }
         ]
       }

@@ -1,0 +1,152 @@
+{
+  "rows": {
+    "training": 71127,
+    "validation": 12821,
+    "test": 12217
+  },
+  "features": 278,
+  "chosen_detector": "lightgbm",
+  "model_file_sha256": "2644348c941dfc0cfe48bf04dff40de69cd7667ea19890da2ae9146651b2b21b",
+  "models": {
+    "fixed_limits": {
+      "version": "33b3983f4cf7",
+      "settings": {
+        "speed_high": "airspeed_at_1000ft >= 136.5",
+        "path_high": "descent_at_600ft >= 180.4",
+        "flaps_late": "flap_position_at_800ft <= 3500"
+      },
+      "validation_scores_optimistic": {
+        "nominal": {
+          "precision": 0.9787015653066461,
+          "recall": 0.981977342945417,
+          "f1": 0.9803367176455469
+        },
+        "speed_high": {
+          "precision": 0.7950065703022339,
+          "recall": 0.8461538461538461,
+          "f1": 0.8197831978319783
+        },
+        "path_high": {
+          "precision": 0.726890756302521,
+          "recall": 0.5356037151702786,
+          "f1": 0.6167557932263814
+        },
+        "flaps_late": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "macro_f1": 0.8542189271759766,
+        "false_alarms_per_1000": 16.37937758365182
+      }
+    },
+    "small_trees": {
+      "version": "6abe01dafb6e",
+      "settings": {
+        "speed_high": "three level tree",
+        "path_high": "three level tree",
+        "flaps_late": "three level tree"
+      },
+      "validation_scores_optimistic": {
+        "nominal": {
+          "precision": 0.9806573091407053,
+          "recall": 0.9833504977686234,
+          "f1": 0.982002056907782
+        },
+        "speed_high": {
+          "precision": 0.7894073139974779,
+          "recall": 0.8755244755244755,
+          "f1": 0.830238726790451
+        },
+        "path_high": {
+          "precision": 0.8356807511737089,
+          "recall": 0.5510835913312694,
+          "f1": 0.664179104477612
+        },
+        "flaps_late": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "macro_f1": 0.8691049720439612,
+        "false_alarms_per_1000": 15.131425005849778
+      }
+    },
+    "logistic_regression": {
+      "version": "7bcf8d846337",
+      "settings": {
+        "C": 0.01,
+        "validation_log_loss": 0.10250717401504517,
+        "decision_weights": {
+          "nominal": 1.0,
+          "speed_high": 1.4,
+          "path_high": 4.0,
+          "flaps_late": 1.0
+        }
+      },
+      "validation_scores_optimistic": {
+        "nominal": {
+          "precision": 0.9885047610877584,
+          "recall": 0.988928939237899,
+          "f1": 0.9887168046677249
+        },
+        "speed_high": {
+          "precision": 0.8745148771021992,
+          "recall": 0.9454545454545454,
+          "f1": 0.9086021505376344
+        },
+        "path_high": {
+          "precision": 0.8587786259541985,
+          "recall": 0.6965944272445821,
+          "f1": 0.7692307692307693
+        },
+        "flaps_late": {
+          "precision": 0.9922480620155039,
+          "recall": 0.9770992366412213,
+          "f1": 0.9846153846153847
+        },
+        "macro_f1": 0.9127912772628783,
+        "false_alarms_per_1000": 10.061617658528975
+      }
+    },
+    "lightgbm": {
+      "version": "11a5d10bf640",
+      "settings": {
+        "num_leaves": 63,
+        "min_child_samples": 100,
+        "trees": 51,
+        "validation_log_loss": 0.08571658111153017,
+        "decision_weights": {
+          "nominal": 1,
+          "speed_high": 1,
+          "path_high": 2,
+          "flaps_late": 1
+        }
+      },
+      "validation_scores_optimistic": {
+        "nominal": {
+          "precision": 0.9873504273504273,
+          "recall": 0.9914177823549605,
+          "f1": 0.9893799246317232
+        },
+        "speed_high": {
+          "precision": 0.8954423592493298,
+          "recall": 0.9342657342657342,
+          "f1": 0.9144421629021219
+        },
+        "path_high": {
+          "precision": 0.9057377049180327,
+          "recall": 0.6842105263157895,
+          "f1": 0.7795414462081128
+        },
+        "flaps_late": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "macro_f1": 0.9208408834354894,
+        "false_alarms_per_1000": 7.799703611262772
+      }
+    }
+  }
+}

@@ -16,9 +16,20 @@ def windows():
 
 
 @needs_data
-def test_ac_03_rows_have_no_copies():
+def test_ac_03_rows_have_no_copies_and_no_faulty_aircraft():
     rows = detector.rows()
-    assert {k: len(v) for k, v in rows.items()} == {"training": 73409, "validation": 13066, "test": 12217}
+    assert {k: len(v) for k, v in rows.items()} == {"training": 71127, "validation": 12821, "test": 12217}
+    meta = audit.load_meta()
+    assert not any((meta.aircraft.iloc[v] == audit.FAULTY_AIRCRAFT).any() for v in rows.values())
+
+
+@needs_data
+def test_t003_faulty_aircraft_has_only_speed_high_labels_before_2003():
+    meta = audit.load_meta()
+    early = meta[meta.date < "2003-01-01"]
+    share = (early.label == 1).groupby(early.aircraft).mean()
+    assert share[audit.FAULTY_AIRCRAFT] == 1
+    assert share.drop(audit.FAULTY_AIRCRAFT).max() < 0.2
 
 
 @needs_data

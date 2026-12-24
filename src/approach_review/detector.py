@@ -64,10 +64,10 @@ def table():
 
 
 def rows():
-    """Row numbers for each part, without the later copy of an identical window."""
+    """Row numbers for each part, without the later copy of an identical window or the aircraft with faulty labels."""
     meta, (_, prints) = audit.load_meta(), table()
     meta["print"] = prints
-    used = meta[meta.part != "excluded"].sort_values("date", kind="stable").drop_duplicates("print")
+    used = meta[(meta.part != "excluded") & (meta.aircraft != audit.FAULTY_AIRCRAFT)].sort_values("date", kind="stable").drop_duplicates("print")
     return {p: np.sort(used.index[used.part == p].to_numpy()) for p in ("training", "validation", "test")}
 
 
@@ -204,10 +204,6 @@ def fit_lightgbm(x, y, xv, yv):
                           "validation_log_loss": loss})
 
 
-def version(model):
-    return joblib.hash(model)[:12]
-
-
 def train():
     if RESULT.exists():
         raise SystemExit("The test split is already scored. Training again would break the rules.")
@@ -217,13 +213,15 @@ def train():
     models = {"fixed_limits": Limits().fit(x, yt, xv, yv), "small_trees": SmallTrees().fit(x, yt, xv, yv)}
     for name, fit in (("logistic_regression", fit_logistic), ("lightgbm", fit_lightgbm)):
         models[name] = fit(x, yt, xv, yv).calibrate(xv, yv)
-    joblib.dump({"models": models, "columns": list(features.columns)}, MODELS)
-    out = {n: {"version": version(m), "settings": m.describe(),
+    versions = {n: joblib.hash(m)[:12] for n, m in models.items()}
+    joblib.dump({"models": models, "versions": versions, "columns": list(features.columns)}, MODELS)
+    out = {n: {"version": versions[n], "settings": m.describe(),
                "validation_scores_optimistic": score(confusion(yv, m.decide(xv)))} for n, m in models.items()}
     chosen = max(("fixed_limits", "logistic_regression", "lightgbm"),
                  key=lambda n: out[n]["validation_scores_optimistic"]["macro_f1"])
     FROZEN.write_text(json.dumps({"rows": {k: len(v) for k, v in r.items()}, "features": len(features.columns),
-                                  "chosen_detector": chosen, "models": out}, indent=2) + "\n")
+                                  "chosen_detector": chosen, "model_file_sha256": audit.sha256(MODELS),
+                                  "models": out}, indent=2) + "\n")
     print(json.dumps({n: [v["settings"], v["validation_scores_optimistic"]] for n, v in out.items()}, indent=1), chosen)
 
 
@@ -241,10 +239,11 @@ def interval(values):
 def test():
     if RESULT.exists():
         raise SystemExit("The test split is already scored. The result is frozen.")
-    frozen, bundle = json.loads(FROZEN.read_text()), joblib.load(MODELS)
+    frozen = json.loads(FROZEN.read_text())
+    if audit.sha256(MODELS) != frozen["model_file_sha256"]:
+        raise SystemExit("The model file differs from reports/gate1_frozen.json.")
+    bundle = joblib.load(MODELS)
     models = bundle["models"]
-    if any(version(m) != frozen["models"][n]["version"] for n, m in models.items()):
-        raise SystemExit("A model differs from reports/gate1_frozen.json.")
     features, _ = table()
     meta, r = audit.load_meta(), rows()["test"]
     x, y = features.loc[r], meta.label.to_numpy()[r]
@@ -266,7 +265,7 @@ def test():
         s["confusion_truth_in_rows"] = total.tolist()
         if isinstance(m, Calibrated):
             s["calibration_error"] = {"before": calibration_error(m.raw(x), y), "after": calibration_error(m.proba(x), y)}
-        out[name] = {"version": version(m), **s}
+        out[name] = {"version": bundle["versions"][name], **s}
     names = list(models)
     differences = {f"{a} minus {b}": {"macro_f1": out[a]["macro_f1"] - out[b]["macro_f1"],
                                       "interval_95": interval(resampled[a] - resampled[b])}
@@ -287,7 +286,7 @@ class Detector:
         bundle = joblib.load(MODELS)
         name = name or json.loads(FROZEN.read_text())["chosen_detector"]
         self.model, self.columns = bundle["models"][name], bundle["columns"]
-        self.version = version(self.model)
+        self.version = bundle["versions"][name]
 
     def predict(self, window):
         x = pd.DataFrame(summary(np.asarray(window, float)[None])).astype("float32")[self.columns]
@@ -298,4 +297,5 @@ class Detector:
 
 
 if __name__ == "__main__":
-    {"train": train, "test": test}[sys.argv[1]]()
+    from approach_review import detector  # saved models must belong to the package and not to __main__
+    {"train": detector.train, "test": detector.test}[sys.argv[1]]()

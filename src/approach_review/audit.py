@@ -35,6 +35,7 @@ BOUNDS = {"altitude": (-1500, 20000), "airspeed": (40, 400), "pitch": (-45, 45),
 JUMPS = {"altitude": 500, "airspeed": 20}  # largest believable change in one second, chosen for this audit
 PARTS = [("training", "2001-01-01", "2003-04-01"), ("validation", "2003-04-01", "2003-10-01"),
          ("test", "2003-10-01", "2004-10-01")]  # 2009 and 2010 are excluded: some are copies of 2001 to 2003 windows
+FAULTY_AIRCRAFT = "657"  # every approach before 2003 is labeled speed high, at normal speeds
 BLOCK = 2000
 
 
@@ -208,8 +209,22 @@ def main():
     q = {k: np.concatenate([b[k] for b in q]) for k in q[0]}
     f = {k: np.concatenate([b[k] for b in f]) for k in f[0]}
     train = (meta.part == "training").to_numpy()
-    question = label_question({k: v[train] for k, v in f.items()}, labels[train],
-                              meta.date[train].dt.strftime("%Y%m").astype(int).to_numpy())
+    ask = lambda use: label_question({k: v[use] for k, v in f.items()}, labels[use],
+                                     meta.date[use].dt.strftime("%Y%m").astype(int).to_numpy())
+    faulty = (meta.aircraft == FAULTY_AIRCRAFT).to_numpy()
+    first_answer = ask(train)
+    train = train & ~faulty
+    question = ask(train)
+    heights_1000 = np.concatenate([b[1][:, list(HEIGHTS).index(1000)] for b in heights])
+    middle = lambda use: float(np.median(heights_1000[use]))
+    early = (meta.date >= "2001-01-01").to_numpy() & (meta.date < "2003-01-01").to_numpy()
+    fault = {"aircraft": FAULTY_AIRCRAFT, "rows": int(faulty.sum()), "rows_2001_to_2002": int((faulty & early).sum()),
+             "speed_high_labels_2001_to_2002": int((faulty & early & (labels == 1)).sum()),
+             "highest_speed_high_share_of_another_aircraft_2001_to_2002": float(
+                 (meta.label[early & ~faulty] == 1).groupby(meta.aircraft[early & ~faulty]).mean().max()),
+             "median_knots_at_1000ft": {"its_speed_high_rows_2001_to_2002": middle(faulty & early & (labels == 1)),
+                                        "speed_high_training_rows_of_other_aircraft": middle(train & (labels == 1)),
+                                        "nominal_training_rows_of_other_aircraft": middle(train & (labels == 0))}}
     by_height = {}
     for c in (1, 2):
         v = np.concatenate([b[c] for b in heights])[train]
@@ -241,11 +256,14 @@ def main():
             "by_variable": {n: {"min": float(low[j]), "max": float(high[j]), "flat_windows": int(q["flat"][:, j].sum()),
                                 **({"windows_outside_bounds": int((q["outside"][:, j] > 0).sum())} if n in BOUNDS else {})}
                             for j, n in enumerate(VARIABLES)}},
+        "faulty_labels": fault,
         "label_question": {
             "question": "Do simple limits on the recorded variables reproduce the labels?",
-            "method": "Training period only. Five folds grouped by month. Each score is on held out months.",
+            "method": "Training period without the faulty aircraft. Five folds grouped by month. Each score is on held out months.",
             "scale": "F1 of 0.95 or more is yes, 0.80 to 0.95 is partly, below 0.80 is no. Fixed before the run.",
             "classes": question,
+            "first_answer_with_faulty_aircraft": {k: {m: v[m] for m in ("rows", "single_limit", "small_tree", "simple_limits_reproduce_label")}
+                                                  for k, v in first_answer.items()},
             "after_the_result": {"note": "Extra look at training rows, made after the scores above were known. Not held out.",
                                  "limits_by_height": by_height}},
         "split": {"rule": "By date in the flight record", "periods": {n: [s, e] for n, s, e in PARTS},
