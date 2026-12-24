@@ -34,7 +34,7 @@ BOUNDS = {"altitude": (-1500, 20000), "airspeed": (40, 400), "pitch": (-45, 45),
           "true_heading": (-180, 180), "vertical_acceleration": (-3, 5), "wind_speed": (0, 200)}
 JUMPS = {"altitude": 500, "airspeed": 20}  # largest believable change in one second, chosen for this audit
 PARTS = [("training", "2001-01-01", "2003-04-01"), ("validation", "2003-04-01", "2003-10-01"),
-         ("test", "2003-10-01", "2004-10-01"), ("later_period", "2009-10-01", "2011-01-01")]
+         ("test", "2003-10-01", "2004-10-01")]  # 2009 and 2010 are excluded: some are copies of 2001 to 2003 windows
 BLOCK = 2000
 
 
@@ -95,6 +95,34 @@ def features(x):
         above_end, np.minimum(out["flap_seconds_before_final_setting"], 159)[:, None], axis=1)[:, 0]
     out["airspeed_max_above_last_second"] = x[:, :, 4].max(1) - x[:, -1, 4]
     return out
+
+
+HEIGHTS = range(0, 1300, 100)
+
+
+def at_heights(x):
+    """Airspeed and glide slope at set heights above the altitude in the last second of the window."""
+    above_end = x[:, :, 3] - x[:, -1:, 3]
+    second = np.column_stack([np.abs(above_end - h).argmin(axis=1) for h in HEIGHTS])
+    return {1: np.take_along_axis(x[:, :, 4], second, 1), 2: np.take_along_axis(x[:, :, 9], second, 1)}
+
+
+def copies(meta, digests):
+    """Describe windows whose 3,200 values are identical."""
+    d = meta.assign(digest=digests).sort_values("date", kind="stable")
+    pairs = d[d.digest.duplicated(keep=False)].groupby("digest")
+    if (pairs.size() != 2).any():
+        raise SystemExit("A window has more than one copy. Review the duplicate report.")
+    first, last = pairs.first(), pairs.last()
+    late = last.date.dt.year >= 2009
+    used = (first.part != "excluded") & (last.part != "excluded")
+    return {"pairs": len(first), "pairs_with_different_labels": int((first.label != last.label).sum()),
+            "pairs_with_a_2009_or_2010_date_and_an_earlier_copy": int((late & (first.date.dt.year < 2009)).sum()),
+            "years_between_those_copies": {str(k): int(v) for k, v in
+                                           (last.date.dt.year - first.date.dt.year)[late].value_counts().items()},
+            "pairs_across_training_validation_and_test": int((used & (first.part != last.part)).sum()),
+            "pairs_inside_one_part": {str(k): int(v) for k, v in first.part[used & (first.part == last.part)]
+                                      .value_counts().items()}}
 
 
 def f1(y, p):
@@ -169,19 +197,24 @@ def main():
     labels = np.load(LABELS).ravel().astype(int)
     if data.shape != (len(meta), 160, 20) or not np.array_equal(labels, meta.label):
         raise SystemExit("The main file and the metadata CSV do not match. Stop and check the download.")
-    q, f, ranges, digests = [], [], [], []
+    q, f, ranges, digests, heights = [], [], [], [], []
     for start in range(0, len(data), BLOCK):
         x = np.array(data[start:start + BLOCK])
         q.append(quality(x))
         f.append(features(x))
+        heights.append(at_heights(x))
         ranges.append((np.nanmin(x, axis=(0, 1)), np.nanmax(x, axis=(0, 1))))
-        digests += [hashlib.sha256(w.tobytes()).digest() for w in x]
+        digests += [hashlib.sha256(w.tobytes()).hexdigest() for w in x]
     q = {k: np.concatenate([b[k] for b in q]) for k in q[0]}
     f = {k: np.concatenate([b[k] for b in f]) for k in f[0]}
-    repeated = pd.Series(digests).duplicated(keep=False).to_numpy()
     train = (meta.part == "training").to_numpy()
     question = label_question({k: v[train] for k, v in f.items()}, labels[train],
                               meta.date[train].dt.strftime("%Y%m").astype(int).to_numpy())
+    by_height = {}
+    for c in (1, 2):
+        v = np.concatenate([b[c] for b in heights])[train]
+        tries = [(best_limit(v[:, k], labels[train] == c, True), h) for k, h in enumerate(HEIGHTS)]
+        by_height[CLASSES[c]] = [{"feet_above_window_end": h, "limit": limit, "f1": score} for (limit, score), h in tries]
     low, high = np.min([r[0] for r in ranges], axis=0), np.max([r[1] for r in ranges], axis=0)
     count = lambda column: {str(k): int(v) for k, v in column.value_counts().items()}
     by_class = lambda column: {str(k): {CLASSES[c]: int(n) for c, n in row.items()}
@@ -198,7 +231,7 @@ def main():
             "aircraft": int(meta.aircraft.nunique()), "arrival_airports": int(meta.arrival_airport.nunique()),
             "top_arrival_airports": dict(list(count(meta.arrival_airport).items())[:5]),
             "classes_by_year": by_class(meta.date.dt.year)},
-        "duplicates": {"windows_with_an_exact_copy": int(repeated.sum())},
+        "duplicates": copies(meta, digests),
         "quality": {
             "nonfinite_values": int(q["nonfinite"].sum()),
             "windows_with_nonfinite_values": int((q["nonfinite"].sum(1) > 0).sum()),
@@ -212,7 +245,9 @@ def main():
             "question": "Do simple limits on the recorded variables reproduce the labels?",
             "method": "Training period only. Five folds grouped by month. Each score is on held out months.",
             "scale": "F1 of 0.95 or more is yes, 0.80 to 0.95 is partly, below 0.80 is no. Fixed before the run.",
-            "classes": question},
+            "classes": question,
+            "after_the_result": {"note": "Extra look at training rows, made after the scores above were known. Not held out.",
+                                 "limits_by_height": by_height}},
         "split": {"rule": "By date in the flight record", "periods": {n: [s, e] for n, s, e in PARTS},
                   "classes": by_class(meta.part)}}
     REPORT.write_text(json.dumps(report, indent=2) + "\n")

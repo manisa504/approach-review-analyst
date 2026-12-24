@@ -1,0 +1,567 @@
+{
+  "gate": 0,
+  "files": {
+    "DASHlink_full_fourclass_raw_comp.npz": {
+      "bytes": 1759319547,
+      "sha256": "c5807fe88e34b838e669d385e50e967c14032c0843c8b3cf915642480393d6a2"
+    },
+    "DASHlink_full_fourclass_raw_meta.csv": {
+      "bytes": 4101030,
+      "sha256": "aa464d2badc19553cea0cda419cb2c31277f9520728ace13a6278714b37bdc2e"
+    },
+    "DASHlink_full_data_documentation.pdf": {
+      "bytes": 435573,
+      "sha256": "b4d607b71c0333f23b0f17fb17ba331c773601ec1e1b6218994dbfad2b5890fa"
+    }
+  },
+  "shape": [
+    99837,
+    160,
+    20
+  ],
+  "dtype": "float64",
+  "labels_match_csv": true,
+  "class_counts": {
+    "nominal": 89663,
+    "speed_high": 7013,
+    "path_high": 2207,
+    "flaps_late": 954
+  },
+  "metadata": {
+    "fields": [
+      "data_instance",
+      "flight_record",
+      "departure_airport",
+      "departure_runway",
+      "arrival_airport",
+      "arrival_runway",
+      "label"
+    ],
+    "blank_fields": 0,
+    "repeated_flight_records": 0,
+    "aircraft": 35,
+    "arrival_airports": 97,
+    "top_arrival_airports": {
+      "KMSP": 25396,
+      "KDTW": 18797,
+      "KMEM": 9557,
+      "KOKC": 2544,
+      "KDSM": 2367
+    },
+    "classes_by_year": {
+      "1998": {
+        "nominal": 0,
+        "speed_high": 0,
+        "path_high": 6,
+        "flaps_late": 0
+      },
+      "2001": {
+        "nominal": 24307,
+        "speed_high": 2056,
+        "path_high": 634,
+        "flaps_late": 248
+      },
+      "2002": {
+        "nominal": 32711,
+        "speed_high": 2951,
+        "path_high": 716,
+        "flaps_late": 297
+      },
+      "2003": {
+        "nominal": 24075,
+        "speed_high": 1570,
+        "path_high": 652,
+        "flaps_late": 274
+      },
+      "2004": {
+        "nominal": 7526,
+        "speed_high": 374,
+        "path_high": 178,
+        "flaps_late": 129
+      },
+      "2009": {
+        "nominal": 316,
+        "speed_high": 19,
+        "path_high": 4,
+        "flaps_late": 4
+      },
+      "2010": {
+        "nominal": 728,
+        "speed_high": 43,
+        "path_high": 17,
+        "flaps_late": 2
+      }
+    }
+  },
+  "duplicates": {
+    "pairs": 97,
+    "pairs_with_different_labels": 0,
+    "pairs_with_a_2009_or_2010_date_and_an_earlier_copy": 91,
+    "years_between_those_copies": {
+      "8": 48,
+      "7": 43
+    },
+    "pairs_across_training_validation_and_test": 0,
+    "pairs_inside_one_part": {
+      "training": 4,
+      "test": 2
+    }
+  },
+  "quality": {
+    "nonfinite_values": 0,
+    "windows_with_nonfinite_values": 0,
+    "windows_with_jump": {
+      "altitude": 43,
+      "airspeed": 0
+    },
+    "bounds_and_jump_limits": {
+      "bounds": {
+        "altitude": [
+          -1500,
+          20000
+        ],
+        "airspeed": [
+          40,
+          400
+        ],
+        "pitch": [
+          -45,
+          45
+        ],
+        "roll": [
+          -90,
+          90
+        ],
+        "true_heading": [
+          -180,
+          180
+        ],
+        "vertical_acceleration": [
+          -3,
+          5
+        ],
+        "wind_speed": [
+          0,
+          200
+        ]
+      },
+      "jumps_per_second": {
+        "altitude": 500,
+        "airspeed": 20
+      },
+      "note": "Chosen for this audit. NASA does not publish valid ranges."
+    },
+    "by_variable": {
+      "aileron_left": {
+        "min": 41.9,
+        "max": 124.52986000000001,
+        "flat_windows": 159
+      },
+      "aileron_right": {
+        "min": 41.9,
+        "max": 124.32528,
+        "flat_windows": 153
+      },
+      "angle_of_attack": {
+        "min": -18.137247,
+        "max": 13.431981,
+        "flat_windows": 0
+      },
+      "altitude": {
+        "min": -170.14165,
+        "max": 14039.223999999998,
+        "flat_windows": 0,
+        "windows_outside_bounds": 0
+      },
+      "airspeed": {
+        "min": 63.618416,
+        "max": 264.2353,
+        "flat_windows": 0,
+        "windows_outside_bounds": 0
+      },
+      "selected_course": {
+        "min": -179.99872,
+        "max": 178.94403,
+        "flat_windows": 97890
+      },
+      "drift_angle": {
+        "min": -26.633774,
+        "max": 25.971064000000002,
+        "flat_windows": 2
+      },
+      "elevator_left": {
+        "min": -41.9,
+        "max": 40.709404,
+        "flat_windows": 33
+      },
+      "flap_position": {
+        "min": -2.00772e-08,
+        "max": 3766.0,
+        "flat_windows": 29
+      },
+      "glideslope": {
+        "min": -0.79872,
+        "max": 0.79833,
+        "flat_windows": 412
+      },
+      "selected_heading": {
+        "min": -179.99872,
+        "max": 178.94403,
+        "flat_windows": 76077
+      },
+      "localizer": {
+        "min": -0.401408,
+        "max": 0.40121198,
+        "flat_windows": 2
+      },
+      "core_speed": {
+        "min": 27.915229999999998,
+        "max": 96.985535,
+        "flat_windows": 0
+      },
+      "total_pressure": {
+        "min": -9.268939999999999,
+        "max": 1088.5469,
+        "flat_windows": 0
+      },
+      "pitch": {
+        "min": -16.400072,
+        "max": 11.398750999999999,
+        "flat_windows": 2,
+        "windows_outside_bounds": 0
+      },
+      "roll": {
+        "min": -43.16291,
+        "max": 50.148014,
+        "flat_windows": 2,
+        "windows_outside_bounds": 0
+      },
+      "rudder": {
+        "min": -64.06691,
+        "max": 72.402596,
+        "flat_windows": 28
+      },
+      "true_heading": {
+        "min": -290.3081,
+        "max": 289.58136,
+        "flat_windows": 2,
+        "windows_outside_bounds": 12204
+      },
+      "vertical_acceleration": {
+        "min": -4.03442,
+        "max": 1.8522623,
+        "flat_windows": 0,
+        "windows_outside_bounds": 43
+      },
+      "wind_speed": {
+        "min": -0.96936935,
+        "max": 63.26201,
+        "flat_windows": 2,
+        "windows_outside_bounds": 6751
+      }
+    }
+  },
+  "label_question": {
+    "question": "Do simple limits on the recorded variables reproduce the labels?",
+    "method": "Training period only. Five folds grouped by month. Each score is on held out months.",
+    "scale": "F1 of 0.95 or more is yes, 0.80 to 0.95 is partly, below 0.80 is no. Fixed before the run.",
+    "classes": {
+      "speed_high": {
+        "rows": 5680,
+        "single_limit": {
+          "precision": 0.43677494199535966,
+          "recall": 0.530281690140845,
+          "f1": 0.47900763358778625
+        },
+        "small_tree": {
+          "precision": 0.6006182835271603,
+          "recall": 0.7183098591549296,
+          "f1": 0.6542131002966407
+        },
+        "single_limit_rule": "airspeed_at_60s >= 137.6",
+        "small_tree_rules": [
+          "|--- airspeed_at_60s <= 137.575",
+          "|   |--- flap_mean_last80 <= 3668.394",
+          "|   |   |--- flap_min_last80 <= 3666.500",
+          "|   |   |   |--- class: False",
+          "|   |   |--- flap_min_last80 >  3666.500",
+          "|   |   |   |--- class: True",
+          "|   |--- flap_mean_last80 >  3668.394",
+          "|   |   |--- airspeed_at_60s <= 133.594",
+          "|   |   |   |--- class: False",
+          "|   |   |--- airspeed_at_60s >  133.594",
+          "|   |   |   |--- class: False",
+          "|--- airspeed_at_60s >  137.575",
+          "|   |--- flap_height_above_window_end_at_final_setting <= 1060.386",
+          "|   |   |--- flap_min_last80 <= 3389.500",
+          "|   |   |   |--- class: False",
+          "|   |   |--- flap_min_last80 >  3389.500",
+          "|   |   |   |--- class: True",
+          "|   |--- flap_height_above_window_end_at_final_setting >  1060.386",
+          "|   |   |--- airspeed_at_80s <= 134.041",
+          "|   |   |   |--- class: False",
+          "|   |   |--- airspeed_at_80s >  134.041",
+          "|   |   |   |--- class: True"
+        ],
+        "simple_limits_reproduce_label": "no"
+      },
+      "path_high": {
+        "rows": 1584,
+        "single_limit": {
+          "precision": 0.781981981981982,
+          "recall": 0.547979797979798,
+          "f1": 0.6443949517446177
+        },
+        "small_tree": {
+          "precision": 0.8040478380864765,
+          "recall": 0.5517676767676768,
+          "f1": 0.65443654062149
+        },
+        "single_limit_rule": "glideslope_at_80s >= 0.2211",
+        "small_tree_rules": [
+          "|--- glideslope_at_80s <= 0.232",
+          "|   |--- glideslope_held_above_5s_all <= 0.002",
+          "|   |   |--- airspeed_min_all <= 105.531",
+          "|   |   |   |--- class: False",
+          "|   |   |--- airspeed_min_all >  105.531",
+          "|   |   |   |--- class: False",
+          "|   |--- glideslope_held_above_5s_all >  0.002",
+          "|   |   |--- glideslope_at_100s <= 0.190",
+          "|   |   |   |--- class: False",
+          "|   |   |--- glideslope_at_100s >  0.190",
+          "|   |   |   |--- class: False",
+          "|--- glideslope_at_80s >  0.232",
+          "|   |--- airspeed_at_159s <= 110.004",
+          "|   |   |--- glideslope_held_above_15s_all <= 0.303",
+          "|   |   |   |--- class: True",
+          "|   |   |--- glideslope_held_above_15s_all >  0.303",
+          "|   |   |   |--- class: True",
+          "|   |--- airspeed_at_159s >  110.004",
+          "|   |   |--- flap_height_above_window_end_at_final_setting <= 1854.404",
+          "|   |   |   |--- class: False",
+          "|   |   |--- flap_height_above_window_end_at_final_setting >  1854.404",
+          "|   |   |   |--- class: True"
+        ],
+        "simple_limits_reproduce_label": "no"
+      },
+      "flaps_late": {
+        "rows": 635,
+        "single_limit": {
+          "precision": 0.9034175334323923,
+          "recall": 0.9574803149606299,
+          "f1": 0.9296636085626911
+        },
+        "small_tree": {
+          "precision": 0.9873617693522907,
+          "recall": 0.984251968503937,
+          "f1": 0.9858044164037855
+        },
+        "single_limit_rule": "flap_held_below_5s_last80 <= 3498",
+        "small_tree_rules": [
+          "|--- flap_held_below_5s_last80 <= 3499.500",
+          "|   |--- flap_height_above_window_end_at_final_setting <= 779.758",
+          "|   |   |--- flap_at_80s <= 3486.500",
+          "|   |   |   |--- class: True",
+          "|   |   |--- flap_at_80s >  3486.500",
+          "|   |   |   |--- class: True",
+          "|   |--- flap_height_above_window_end_at_final_setting >  779.758",
+          "|   |   |--- flap_min_last40 <= 3541.500",
+          "|   |   |   |--- class: True",
+          "|   |   |--- flap_min_last40 >  3541.500",
+          "|   |   |   |--- class: False",
+          "|--- flap_held_below_5s_last80 >  3499.500",
+          "|   |--- flap_height_above_window_end_at_final_setting <= 746.111",
+          "|   |   |--- flap_seconds_before_final_setting <= 85.500",
+          "|   |   |   |--- class: True",
+          "|   |   |--- flap_seconds_before_final_setting >  85.500",
+          "|   |   |   |--- class: False",
+          "|   |--- flap_height_above_window_end_at_final_setting >  746.111",
+          "|   |   |--- class: False"
+        ],
+        "simple_limits_reproduce_label": "yes"
+      }
+    },
+    "after_the_result": {
+      "note": "Extra look at training rows, made after the scores above were known. Not held out.",
+      "limits_by_height": {
+        "speed_high": [
+          {
+            "feet_above_window_end": 0,
+            "limit": 89.36697,
+            "f1": 0.143675616881885
+          },
+          {
+            "feet_above_window_end": 100,
+            "limit": 105.336,
+            "f1": 0.1436374671252276
+          },
+          {
+            "feet_above_window_end": 200,
+            "limit": 107.84553999999999,
+            "f1": 0.1436501814595162
+          },
+          {
+            "feet_above_window_end": 300,
+            "limit": 123.31925,
+            "f1": 0.14804917156600747
+          },
+          {
+            "feet_above_window_end": 400,
+            "limit": 125.580246,
+            "f1": 0.15654381991627206
+          },
+          {
+            "feet_above_window_end": 500,
+            "limit": 127.13566599999999,
+            "f1": 0.16639606827855544
+          },
+          {
+            "feet_above_window_end": 600,
+            "limit": 129.3153,
+            "f1": 0.1874842608914631
+          },
+          {
+            "feet_above_window_end": 700,
+            "limit": 130.13253999999998,
+            "f1": 0.22203485103991005
+          },
+          {
+            "feet_above_window_end": 800,
+            "limit": 131.20737,
+            "f1": 0.2952752768703689
+          },
+          {
+            "feet_above_window_end": 900,
+            "limit": 132.87736999999998,
+            "f1": 0.44325002239541345
+          },
+          {
+            "feet_above_window_end": 1000,
+            "limit": 135.79175,
+            "f1": 0.595943243500619
+          },
+          {
+            "feet_above_window_end": 1100,
+            "limit": 142.85506,
+            "f1": 0.46825754164790634
+          },
+          {
+            "feet_above_window_end": 1200,
+            "limit": 150.66147,
+            "f1": 0.40354686934491496
+          }
+        ],
+        "path_high": [
+          {
+            "feet_above_window_end": 0,
+            "limit": -0.0027300140000000002,
+            "f1": 0.04445349695750694
+          },
+          {
+            "feet_above_window_end": 100,
+            "limit": 0.11817000000000001,
+            "f1": 0.05937568216546606
+          },
+          {
+            "feet_above_window_end": 200,
+            "limit": 0.09594,
+            "f1": 0.12454019968470835
+          },
+          {
+            "feet_above_window_end": 300,
+            "limit": 0.1092,
+            "f1": 0.23259152907394112
+          },
+          {
+            "feet_above_window_end": 400,
+            "limit": 0.11465999999999998,
+            "f1": 0.3268166728144596
+          },
+          {
+            "feet_above_window_end": 500,
+            "limit": 0.10842,
+            "f1": 0.4224510129525075
+          },
+          {
+            "feet_above_window_end": 600,
+            "limit": 0.12129000000000001,
+            "f1": 0.5100671140939598
+          },
+          {
+            "feet_above_window_end": 700,
+            "limit": 0.14469,
+            "f1": 0.5695130557515878
+          },
+          {
+            "feet_above_window_end": 800,
+            "limit": 0.17199,
+            "f1": 0.6224156692056583
+          },
+          {
+            "feet_above_window_end": 900,
+            "limit": 0.19539,
+            "f1": 0.6485493940506794
+          },
+          {
+            "feet_above_window_end": 1000,
+            "limit": 0.21216,
+            "f1": 0.6516199490353113
+          },
+          {
+            "feet_above_window_end": 1100,
+            "limit": 0.23595001,
+            "f1": 0.6413972500929023
+          },
+          {
+            "feet_above_window_end": 1200,
+            "limit": 0.2457,
+            "f1": 0.6089487086213169
+          }
+        ]
+      }
+    }
+  },
+  "split": {
+    "rule": "By date in the flight record",
+    "periods": {
+      "training": [
+        "2001-01-01",
+        "2003-04-01"
+      ],
+      "validation": [
+        "2003-04-01",
+        "2003-10-01"
+      ],
+      "test": [
+        "2003-10-01",
+        "2004-10-01"
+      ]
+    },
+    "classes": {
+      "excluded": {
+        "nominal": 1044,
+        "speed_high": 62,
+        "path_high": 27,
+        "flaps_late": 6
+      },
+      "test": {
+        "nominal": 11228,
+        "speed_high": 545,
+        "path_high": 267,
+        "flaps_late": 179
+      },
+      "training": {
+        "nominal": 65514,
+        "speed_high": 5680,
+        "path_high": 1584,
+        "flaps_late": 635
+      },
+      "validation": {
+        "nominal": 11877,
+        "speed_high": 726,
+        "path_high": 329,
+        "flaps_late": 134
+      }
+    }
+  }
+}

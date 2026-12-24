@@ -20,7 +20,7 @@ Terms and limits: The page lists the license as N/A. Link to it and do not repub
 
 | File | Bytes | SHA 256 |
 |---|---|---|
-| DASHlink_full_fourclass_raw_comp.npz | 1,759,319,547 | PENDING_NPZ |
+| DASHlink_full_fourclass_raw_comp.npz | 1,759,319,547 | c5807fe88e34b838e669d385e50e967c14032c0843c8b3cf915642480393d6a2 |
 | DASHlink_full_fourclass_raw_meta.csv | 4,101,030 | aa464d2badc19553cea0cda419cb2c31277f9520728ace13a6278714b37bdc2e |
 | DASHlink_full_data_documentation.pdf | 435,573 | b4d607b71c0333f23b0f17fb17ba331c773601ec1e1b6218994dbfad2b5890fa |
 
@@ -51,6 +51,8 @@ Names and units are copied from the NASA documentation PDF. Each window has 160 
 | 17 | TRUE HEADING LSP | Degree |
 | 18 | VERTICAL ACCELERATION | G |
 | 19 | WIND SPEED | Knots |
+
+The recorded values do not always match these units. Flap position holds raw counts up to 3,766, and aileron position is not centered on zero. See reports/gate0.md.
 
 The PDF describes core speed as the "low-pressure compressor component of the four engines". This project quotes that wording and has not confirmed it.
 

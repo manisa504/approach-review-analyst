@@ -3,11 +3,11 @@
 Each gate ends with a report and a stop. Manisha answers GO or explains what to fix.
 
 ## Gate 0: Data audit
-1. [ ] T001 Write download steps and checksums in specs/data.md.
-2. [ ] T002 Read the NASA documentation PDF and record variable names, units and label definitions.
-3. [ ] T003 Report class counts, missing values, duplicates and metadata fields.
-4. [ ] T004 Test whether simple limits reproduce the labels.
-5. [ ] T005 Choose the split by date or airport if the metadata allows it, and explain the choice.
+1. [x] T001 Write download steps and checksums in specs/data.md.
+2. [x] T002 Read the NASA documentation PDF and record variable names, units and label definitions.
+3. [x] T003 Report class counts, missing values, duplicates and metadata fields.
+4. [x] T004 Test whether simple limits reproduce the labels.
+5. [x] T005 Choose the split by date or airport if the metadata allows it, and explain the choice.
 
 Pass when: reports/gate0.json exists and the label question has a written answer.
 

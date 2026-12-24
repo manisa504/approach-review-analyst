@@ -1,4 +1,6 @@
 """Gate 0 tests. They use the real NASA files and skip when the files are absent. No data is made up."""
+import json
+
 import numpy as np
 import pytest
 
@@ -37,9 +39,9 @@ def test_t003_class_counts_match_the_approved_plan(meta):
 @needs_meta
 def test_t005_parts_are_separate_in_time_and_cover_every_row(meta):
     assert meta.part.value_counts().to_dict() == {
-        "training": 73413, "test": 12219, "validation": 13066, "later_period": 1133, "excluded": 6}
+        "training": 73413, "test": 12219, "validation": 13066, "excluded": 1139}
     span = meta.groupby("part").date.agg(["min", "max"])
-    order = ["training", "validation", "test", "later_period"]
+    order = ["training", "validation", "test"]
     for early, late in zip(order, order[1:]):
         assert span.loc[early, "max"] < span.loc[late, "min"]
 
@@ -47,6 +49,13 @@ def test_t005_parts_are_separate_in_time_and_cover_every_row(meta):
 @needs_meta
 def test_t005_no_flight_record_is_in_two_parts(meta):
     assert meta.groupby("flight_record").part.nunique().max() == 1
+
+
+@needs_data
+def test_t005_no_exact_copy_of_a_window_crosses_the_split(meta):
+    report = json.loads(audit.REPORT.read_text())
+    assert report["duplicates"]["pairs_across_training_validation_and_test"] == 0
+    assert report["duplicates"]["pairs_with_a_2009_or_2010_date_and_an_earlier_copy"] == 91
 
 
 @needs_data
