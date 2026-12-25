@@ -25,6 +25,22 @@ deploy() { # $1 is create or what-if, $2 is the image tag
     --parameters "reviewerId=$(az ad signed-in-user show --query id -o tsv)" "image=$2" "${@:3}"
 }
 
+launch() { # keep the page off the internet until the sign in is in place, then test it with an invented name
+  deploy create "$1" "open=false" -o none
+  sleep 60
+  url=$(deploy create "$1" "open=true" --query properties.outputs.url.value -o tsv)
+  for _ in 1 2 3 4 5 6; do
+    code=$(curl -s -m 60 -o /dev/null -w "%{http_code}" -H "X-MS-CLIENT-PRINCIPAL-NAME: invented" "$url/api/queue" || true)
+    echo "A request with an invented name got $code"
+    if [[ $code == 200 ]]; then
+      az containerapp ingress disable --resource-group "$GROUP" --name approach-review -o none
+      echo "The sign in does not work. The page is offline."; exit 1
+    fi
+    sleep 5
+  done
+  echo "$url"
+}
+
 case "${1:-}" in
   image) image ;;
   preview) deploy what-if page:preview --result-format ResourceIdOnly ;;
@@ -37,7 +53,8 @@ case "${1:-}" in
     az acr login --name "${registry%%.*}"
     docker tag approach-review-page "$registry/$tag"
     docker push "$registry/$tag"
-    deploy create "$tag" --query properties.outputs.url.value -o tsv ;;
+    launch "$tag" ;;
+  launch) launch "$2" ;; # start an image that is already in the registry
   down)
     az monitor log-analytics workspace delete --resource-group "$GROUP" --workspace-name approach-review-logs --force --yes || true
     if [[ $(az group exists --name "$GROUP") == true ]]; then az group delete --name "$GROUP" --yes; fi

@@ -4,6 +4,9 @@ extension microsoftGraphV1
 param location string
 param reviewerId string
 param image string
+
+@description('False keeps the page off the internet while Azure turns the sign in on.')
+param open bool
 param base object
 
 var name = 'approach-review'
@@ -66,7 +69,7 @@ resource page 'Microsoft.App/containerApps@2024-03-01' = {
     environmentId: environment.id
     workloadProfileName: 'Consumption'
     configuration: {
-      ingress: { external: true, targetPort: 8080, allowInsecure: false }
+      ingress: { external: open, targetPort: 8080, allowInsecure: false }
       registries: [ { server: base.registry, identity: base.identityId } ]
     }
     template: {

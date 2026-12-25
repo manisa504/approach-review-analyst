@@ -10,6 +10,9 @@ param reviewerId string
 @description('The tag of the pushed image. Leave it empty on the first run.')
 param image string = ''
 
+@description('Turn this on only after the sign in is in place.')
+param open bool = false
+
 resource group 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: 'approach-review-demo'
   location: location
@@ -23,7 +26,7 @@ module base 'base.bicep' = {
 
 module page 'page.bicep' = if (!empty(image)) {
   scope: group
-  params: { location: location, reviewerId: reviewerId, image: image, base: base.outputs.all }
+  params: { location: location, reviewerId: reviewerId, image: image, open: open, base: base.outputs.all }
 }
 
 output registry string = base.outputs.all.registry

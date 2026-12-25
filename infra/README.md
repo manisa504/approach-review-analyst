@@ -15,4 +15,4 @@ To update the Python packages, edit requirements.in and run: uv pip compile infr
 2. The sign in uses an ID token and stores no client secret. Only one assigned person can sign in.
 3. The reviewer's name comes from the sign in and not from the page. The storage account holds that name with each decision.
 4. The telemetry that the page writes holds the route and the result of a request, and no name or text.
-5. During the first deployment, the page exists for a short time before Azure turns the sign in on. The page itself refuses a request that has no signed in name, but in that short time a caller could invent one. The data on the page comes from public sources.
+5. On the first launch, on 2026-12-25, the page was online for a short time before Azure turned the sign in on. A test request with an invented name read the queue in that time. No decision was stored. The script now keeps the page off the internet until the sign in is in place, then tests it with an invented name and takes it offline if that request gets in.
