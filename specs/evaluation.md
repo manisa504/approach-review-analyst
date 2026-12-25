@@ -83,3 +83,9 @@ Written on 2026-12-24, before any test approach was drafted. Manisha approved Ga
 12. The AI grader is claude-opus-5-6, which differs from the drafting model. Its grades are not reported or shown to Manisha until her 50 grades are stored. The report gives agreement for each question and Cohen's kappa. When nearly all grades are the same, agreement can be high by chance, and the report must say so.
 
 Change on 2026-12-24, after one trial on a validation approach and before any test draft: the counter also accepts a count or a gap that is right for the values at 3 decimals. Both systems see 3 decimals. In the trial, the baseline counted 4 seconds correctly from those values, and full precision gives 5. The project's own number checker keeps full precision.
+
+Changes on 2026-12-24, after the first run of the 100 cases:
+1. **AC 01 failed in that run.** The independent counter found a wrong number in 3 of the 56 drafts that passed the project's checker. Each count of seconds outside the normal range was one too high. The tool compared 64 bit readings with a range built from 32 bit readings, so a value exactly on the edge looked outside. The checker used the same code and could not see the error. This result stays in the report.
+2. The tool and the checker now compare at the same precision. The 3 drafts are blocked and do not enter the review queue. Manisha's 50 drafts come from the drafts that still pass.
+3. Before any new draft, this rule is added: the repaired agent runs once on 60 new test approaches, 15 for each NASA label, with complete sensors and seed 5. The list is reports/gate4_second_cases.json. The same independent counter scores them. Whatever the result is, no third run follows in this gate.
+4. The independent counter is also compared with the repaired tool for every normal range count of all 160 approaches, without a language model.

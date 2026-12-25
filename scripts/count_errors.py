@@ -139,7 +139,7 @@ def fact_finder(approach_id, windows, ranges, reports):
 
 def main():
     drafts = []
-    for system in ("agent", "baseline"):
+    for system in ("agent", "baseline", "second"):
         for path in sorted((RUNS / system).glob("*.json")):
             r = json.loads(path.read_text())
             for k, a in enumerate(r["attempts"], 1):
@@ -152,7 +152,7 @@ def main():
             "numbers": sum(len(DIGITS.findall(c["text"])) for c in d["claims"]),
             "errors": wrong_numbers(d, fact_finder(i, windows, ranges, reports))} for s, i, k, delivered, d in drafts]
     (RUNS / "errors.json").write_text(json.dumps({"nominal_training_rows": count, "drafts": out}, indent=2))
-    for s in ("agent", "baseline"):
+    for s in ("agent", "baseline", "second"):
         mine = [o for o in out if o["system"] == s and o["delivered"]]
         print(s, len(mine), "delivered drafts,", sum(bool(o["errors"]) for o in mine), "with an error")
 

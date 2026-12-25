@@ -13,12 +13,12 @@ nav button:hover{background:var(--soft)}nav button[aria-current=true]{background
 nav h3{margin:14px 8px 4px;font-size:14px}section{padding:20px;max-width:880px}
 .claim{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 12px}.claim p{margin:0 0 6px}
 textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
-table{border-collapse:collapse;font-size:14px;margin:6px 0}td,th{text-align:left;padding:3px 14px 3px 0;font-weight:400}th{color:var(--ink2)}
+table{border-collapse:collapse;overflow-wrap:anywhere;font-size:14px;margin:6px 0}td,th{text-align:left;padding:3px 14px 3px 0;font-weight:400}th{color:var(--ink2)}
 details{font-size:14px;margin:4px 0}summary{cursor:pointer;color:var(--ink2)}figure{margin:0 0 18px;position:relative}figcaption{font-size:14px}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--ink2);font-size:12px}
 fieldset{border:0;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}legend{float:left;width:100%}fieldset label,.choice label{margin-right:20px}
 .main{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer}
-.warn{color:var(--bad)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.warn{color:var(--bad)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}section:focus{outline:none}
 @media(max-width:760px){main{display:block}nav{position:static;max-height:220px;border-right:0;border-bottom:1px solid var(--line)}}
 </style></head><body>
 <header><h1>Approach Review Analyst</h1><p>This is a research demo and not an operational aviation tool. Every draft waits for your decision.</p></header>
@@ -63,7 +63,7 @@ async function show(id){if(dirty&&!confirm('Leave this draft without saving?'))r
  box.replaceChildren($('h2',{},`Approach ${id}`),$('p',{className:'quiet'},`Airport ${c.airport}, runway ${c.runway}`),
   $('p',{},`The detector chose ${CLASS[c.detector.class]} with a probability of ${pct(c.detector.probability)}. This is a model's guess and not a finding.`))
  if(!c.claims.length)box.append($('p',{},`No draft: ${c.status}. ${c.reason||''}`))
- else box.append($('h3',{},done?'Final text':'Draft, written by an AI model'))
+ else box.append($('details',{},$('summary',{},'What the words mean'),$('p',{},'Normal range: the 5th to 95th percentile of nominal approaches at the same second. Seconds outside normal: how many of the 160 seconds fall outside that range. Typical median: that count in a middle nominal approach. Typical 95th percentile, or the high end: only 5 percent of nominal approaches have a higher count. Gap: the distance from the value to the edge of the normal range.')),$('h3',{},done?'Final text':'Draft, written by an AI model'))
  if(done)for(const f of done.final.claims)box.append($('div',{className:'claim'},f.text))
  if(done)box.append($('p',{},`Decision: ${done.decision}, by ${done.reviewer} at ${done.time}. ${done.reason}`),$('h3',{},'Original draft and evidence'))
  for(const k of c.claims){const t=$('textarea',{value:k.text,rows:3,hidden:true,ariaLabel:'Edit this claim',on:['input',()=>dirty=true]});edit.push(t)
@@ -82,7 +82,7 @@ async function show(id){if(dirty&&!confirm('Leave this draft without saving?'))r
  box.append(form);box.focus();scrollTo(0,0)
  async function save(confirmed){localStorage.setItem('reviewer',who.value);const r=await fetch('/api/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({approach_id:id,decision:choice,reviewer:who.value,reason:reason.value,grades,texts:choice==='edit'?edit.map(t=>t.value):null,confirmed})}),j=await r.json()
   if(j.saved){dirty=false;await loadQueue();const next=queue.find(q=>q.to_grade&&!q.decision);return next?show(next.approach_id):show(id)}
-  note.replaceChildren($('p',{className:'warn'},j.error||'The number checker found a problem in the final text:'),...(j.warnings||[]).map(w=>$('p',{className:'warn'},w)))
+  note.replaceChildren($('p',{className:'warn'},j.error||'The number checker found a problem in the final text:'),...(j.warnings||[]).map(w=>$('p',{className:'warn'},w.replace(/FR \d\d: /,'').replace('is not both in the text and in the numbers list','has no source in this draft'))))
   if(j.warnings)note.append($('p',{},$('button',{type:'button',on:['click',()=>save(true)]},'Save with these warnings')))}}
 loadQueue().then(()=>{const q=queue.find(q=>q.to_grade&&!q.decision)||queue[0];q?show(q.approach_id):document.getElementById('case').textContent='The queue is empty.'}).catch(e=>document.getElementById('case').textContent=e.message)
 </script></body></html>

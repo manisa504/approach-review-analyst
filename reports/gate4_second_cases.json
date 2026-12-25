@@ -1,0 +1,305 @@
+{
+ "seed": 5,
+ "cases": [
+  {
+   "approach_id": 39839,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 48533,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 83537,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 33317,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 83765,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 53831,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 62809,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 86519,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 45159,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 36676,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 62621,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 75465,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 86471,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 28316,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 72531,
+   "type": "complete",
+   "nasa_label": "nominal"
+  },
+  {
+   "approach_id": 94576,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 95082,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 95564,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 96299,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 93977,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 93624,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 95448,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 95990,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 95449,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 95296,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 96663,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 96160,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 94692,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 95823,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 96305,
+   "type": "complete",
+   "nasa_label": "speed_high"
+  },
+  {
+   "approach_id": 98010,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 97347,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 97792,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 98210,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 97616,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 97919,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 98807,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 97469,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 98066,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 97793,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 97912,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 98542,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 98470,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 98877,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 98736,
+   "type": "complete",
+   "nasa_label": "path_high"
+  },
+  {
+   "approach_id": 99286,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99281,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99779,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99454,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99668,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99487,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99516,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99785,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99280,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99488,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99189,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99812,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99187,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99387,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  },
+  {
+   "approach_id": 99741,
+   "type": "complete",
+   "nasa_label": "flaps_late"
+  }
+ ]
+}

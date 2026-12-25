@@ -44,7 +44,7 @@ def parse(citation, approach_id):
 
 def point(approach_id, variable, second):
     """The recorded value and its normal range, read from the files."""
-    value = float(evidence.window(approach_id)[second, evidence.VARIABLES.index(variable)])
+    value = float(evidence.same_precision(evidence.window(approach_id)[second, evidence.VARIABLES.index(variable)]))
     out = {"value": value, "second": second}
     if variable in evidence.COMPARED:
         n, j = evidence.sources()[2], evidence.COMPARED.index(variable)

@@ -52,6 +52,11 @@ def window(approach_id):
     return np.array(data[approach_id])
 
 
+def same_precision(x):
+    """The normal range was built from 32 bit numbers. Without this step, a value on the edge can look outside."""
+    return np.asarray(x).astype("float32").astype("float64")
+
+
 def column(variable, allowed):
     if variable not in allowed:
         raise ValueError(f"variable must be one of: {', '.join(allowed)}.")
@@ -93,7 +98,7 @@ def sensor(approach_id, variable, start, end):
 
 
 def compare(approach_id, variable):
-    x = window(approach_id)[:, column(variable, COMPARED)]
+    x = same_precision(window(approach_id)[:, column(variable, COMPARED)])
     n, j = sources()[2], COMPARED.index(variable)
     low, high = n["low"][:, j], n["high"][:, j]
     gap = np.maximum(low - x, x - high)

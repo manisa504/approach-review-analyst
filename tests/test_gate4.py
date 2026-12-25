@@ -160,3 +160,11 @@ def test_ac_01_counter_accepts_a_count_made_from_the_three_decimals_that_were_sh
                            "numbers": [{"written": "4", "citation": "w", "field": "seconds_outside_normal"}]}
     assert count.wrong_numbers(draft, lambda c: {"seconds_outside_normal": (5, 4)}) == []
     assert count.wrong_numbers(draft, lambda c: {"seconds_outside_normal": (5, 5)})
+
+
+@pytest.mark.parametrize("approach_id, second, right", [(33621, 102, 48), (47814, 28, 29), (97749, 141, 137)])
+def test_ac_01_value_on_the_edge_of_the_normal_range_is_not_outside(approach_id, second, right):
+    """These three counts were one too high in the first Gate 4 run, in both the tool and the checker."""
+    assert evidence.compare(approach_id, "glideslope")["seconds_outside_normal"] == right
+    p = checker.point(approach_id, "glideslope", second)
+    assert p["normal_low"] <= p["value"] <= p["normal_high"] and p["gap"] == 0
