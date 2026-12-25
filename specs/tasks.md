@@ -39,7 +39,7 @@ Pass when: The checker blocks every draft in a planted set of 20 wrong numbers.
 0. [x] T400 Build a local review page where the analyst approves, edits or rejects each draft (FR 07, AC 02).
 1. [x] T401 Build the 100 test cases.
 2. [x] T402 Run one prompt with no tools, then the full agent.
-3. [ ] T403 Manisha grades 10 drafts by hand. The first goal was 50.
+3. [x] T403 Manisha grades 10 drafts by hand. The first goal was 50.
 4. [x] T404 Publish failures with examples.
 
 Pass when: The comparison table and the failure list are committed.

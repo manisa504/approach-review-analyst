@@ -295,111 +295,133 @@
     ]
   },
   "hand_grading": {
-    "status": "decisions only, no answers to the five questions",
+    "status": "complete",
+    "graded": 10,
     "first_goal": 50,
-    "reviewed": 12,
-    "manisha": {
-      "approve": 8,
-      "edit": 4
-    },
-    "also_graded_by_ai": 12,
-    "same_decision": 7,
-    "same_decision_expected_by_chance": 6.3,
-    "manisha_then_ai": {
-      "approve, approve": 5,
-      "edit, edit": 2,
-      "approve, edit": 3,
-      "edit, approve": 2
-    },
-    "each": [
-      {
-        "approach_id": 99249,
-        "class": "flaps_late",
-        "manisha": "approve",
-        "ai": "approve",
-        "warnings": []
-      },
-      {
-        "approach_id": 99348,
-        "class": "flaps_late",
-        "manisha": "approve",
-        "ai": "approve",
-        "warnings": []
-      },
-      {
-        "approach_id": 99353,
-        "class": "flaps_late",
-        "manisha": "approve",
-        "ai": "approve",
-        "warnings": []
-      },
-      {
-        "approach_id": 99357,
-        "class": "flaps_late",
-        "manisha": "edit",
-        "ai": "edit",
-        "warnings": [
-          "Claim 3: FR 04: the number 95 is not both in the text and in the numbers list."
+    "first_saved": "2026-12-25T18:25:42+00:00",
+    "last_saved": "2026-12-25T18:28:18+00:00",
+    "ten_graded_drafts": {
+      "fair_reading": {
+        "same": 7,
+        "of": 10,
+        "same_expected_by_chance": 7.4,
+        "hand": {
+          "True": 9,
+          "False": 1
+        },
+        "ai": {
+          "True": 8,
+          "False": 2
+        },
+        "different": [
+          99657,
+          96432,
+          62966
         ]
       },
-      {
-        "approach_id": 99448,
-        "class": "flaps_late",
-        "manisha": "approve",
-        "ai": "approve",
-        "warnings": []
-      },
-      {
-        "approach_id": 99515,
-        "class": "flaps_late",
-        "manisha": "approve",
-        "ai": "edit",
-        "warnings": []
-      },
-      {
-        "approach_id": 99546,
-        "class": "flaps_late",
-        "manisha": "edit",
-        "ai": "approve",
-        "warnings": [
-          "Claim 1: FR 06: 'cause' names a person or a cause. Sensor data cannot show that."
+      "explains_flag": {
+        "same": 9,
+        "of": 10,
+        "same_expected_by_chance": 9.0,
+        "hand": {
+          "True": 10
+        },
+        "ai": {
+          "True": 9,
+          "False": 1
+        },
+        "different": [
+          97737
         ]
       },
-      {
-        "approach_id": 99625,
-        "class": "flaps_late",
-        "manisha": "approve",
-        "ai": "edit",
-        "warnings": []
+      "fair_reports": {
+        "same": 6,
+        "of": 10,
+        "same_expected_by_chance": 6.6,
+        "hand": {
+          "True": 9,
+          "False": 1
+        },
+        "ai": {
+          "False": 3,
+          "True": 7
+        },
+        "different": [
+          99730,
+          99254,
+          98426,
+          94900
+        ]
       },
-      {
-        "approach_id": 99657,
-        "class": "flaps_late",
-        "manisha": "edit",
-        "ai": "approve",
-        "warnings": []
+      "no_blame": {
+        "same": 10,
+        "of": 10,
+        "same_expected_by_chance": 10.0,
+        "hand": {
+          "True": 10
+        },
+        "ai": {
+          "True": 10
+        },
+        "different": []
       },
-      {
-        "approach_id": 99730,
-        "class": "flaps_late",
-        "manisha": "approve",
-        "ai": "edit",
-        "warnings": []
+      "numbers": {
+        "same": 10,
+        "of": 10,
+        "same_expected_by_chance": 10.0,
+        "hand": {
+          "True": 10
+        },
+        "ai": {
+          "True": 10
+        },
+        "different": []
       },
-      {
-        "approach_id": 99786,
-        "class": "flaps_late",
-        "manisha": "approve",
-        "ai": "approve",
-        "warnings": []
-      },
-      {
-        "approach_id": 99816,
-        "class": "flaps_late",
-        "manisha": "edit",
-        "ai": "edit",
-        "warnings": []
+      "decision": {
+        "same": 2,
+        "of": 10,
+        "same_expected_by_chance": 4.4,
+        "hand": {
+          "approve": 8,
+          "edit": 2
+        },
+        "ai": {
+          "edit": 6,
+          "approve": 4
+        },
+        "different": [
+          99730,
+          99657,
+          99254,
+          98426,
+          94900,
+          97737,
+          96432,
+          62966
+        ]
       }
-    ]
+    },
+    "azure_decisions": {
+      "decision": {
+        "same": 7,
+        "of": 12,
+        "same_expected_by_chance": 6.3,
+        "hand": {
+          "approve": 8,
+          "edit": 4
+        },
+        "ai": {
+          "approve": 7,
+          "edit": 5
+        },
+        "different": [
+          99515,
+          99546,
+          99625,
+          99657,
+          99730
+        ]
+      }
+    }
   }
 }

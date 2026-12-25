@@ -286,19 +286,28 @@ def system_report(name, kinds, errors):
             "total_list_price_usd": sum(a["list_price_usd"] for r in runs.values() for a in r["attempts"])}
 
 
+def compare_graders(mine, ai):
+    """Count equal answers. Few drafts and mostly equal answers make a chance corrected score meaningless, so give the chance count."""
+    out = {}
+    for q in [*(desk.QUESTIONS if all(d["grades"] for d in mine.values()) else []), "decision"]:
+        pairs = [(mine[i][q] if q == "decision" else mine[i]["grades"][q], ai[i][q]) for i in mine]
+        a, b = Counter(x for x, _ in pairs), Counter(y for _, y in pairs)
+        out[q] = {"same": sum(x == y for x, y in pairs), "of": len(pairs), "same_expected_by_chance": round(sum(a[k] * b[k] for k in a) / len(pairs), 1),
+                  "hand": {str(k): n for k, n in a.items()}, "ai": {str(k): n for k, n in b.items()},
+                  "different": [i for i, (x, y) in zip(mine, pairs) if x != y]}
+    return out
+
+
 def hand_report():
-    """Compare Manisha's stored decisions with the AI grader's. The five questions have no human answers."""
-    mine = [json.loads(p.read_text()) for p in sorted(DECISIONS.glob("**/*.json"))]
-    ai = load("grades")
-    both = [d for d in mine if d["approach_id"] in ai]
-    pairs = [(d["decision"], ai[d["approach_id"]]["decision"]) for d in both]
-    return {"status": "decisions only, no answers to the five questions", "first_goal": 50, "reviewed": len(mine),
-            "manisha": dict(Counter(d["decision"] for d in mine)), "also_graded_by_ai": len(both),
-            "same_decision": sum(a == b for a, b in pairs),
-            "same_decision_expected_by_chance": round(sum(sum(a == k for a, _ in pairs) * sum(b == k for _, b in pairs)
-                                                          for k in ("approve", "edit", "reject")) / len(pairs), 1), "manisha_then_ai": {f"{a}, {b}": n for (a, b), n in Counter(pairs).items()},
-            "each": [{"approach_id": d["approach_id"], "class": load("agent")[d["approach_id"]]["detector"]["class"], "manisha": d["decision"],
-                      "ai": ai.get(d["approach_id"], {}).get("decision"), "warnings": d["warnings"]} for d in mine]}
+    """Compare the 10 graded drafts, and apart from them the 12 decisions from the Azure page, which has no questions."""
+    store, ai = desk.Store(), load("grades")
+    graded = {q["approach_id"]: store.decision(q["approach_id"]) for q in store.queue() if q["to_grade"] and q["decision"]}
+    if len(graded) < sum(PER_CLASS.values()):
+        return {"status": "waiting for Manisha", "graded": len(graded)}
+    azure = {d["approach_id"]: d for d in (json.loads(p.read_text()) for p in sorted(DECISIONS.glob("**/*.json")))}
+    times = sorted(d["time"] for d in graded.values())
+    return {"status": "complete", "graded": len(graded), "first_goal": 50, "first_saved": times[0], "last_saved": times[-1],
+            "ten_graded_drafts": compare_graders(graded, ai), "azure_decisions": compare_graders(azure, ai)}
 
 
 def cross():

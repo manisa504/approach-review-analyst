@@ -1,6 +1,6 @@
 # Gate 4 report: agent evaluation
 
-Date: 2026-12-24. **Status: waiting for the hand grading of 10 drafts. The first goal was 50, and Manisha reduced it on 2026-12-25.** scripts/gate4.py and scripts/count_errors.py measured the numbers, and they are in reports/gate4.json. Findings from reading the drafts are marked.
+Date: 2026-12-24. **Status: closed on 2026-12-25.** Manisha graded 10 drafts and not the 50 that were planned. scripts/gate4.py and scripts/count_errors.py measured the numbers, and they are in reports/gate4.json. Findings from reading the drafts are marked.
 
 This is a research demo and not an operational aviation tool.
 
@@ -9,7 +9,7 @@ This is a research demo and not an operational aviation tool.
 2. The cause was one error that the tool and the checker shared. After the repair, 0 of 55 drafts on new test approaches had a wrong number. Zero in 55 still allows a true rate of up to about 6 percent.
 3. **A single prompt with no tools did about as well.** It had a wrong number in 2 of 56 drafts, and it refused the same 44 cases as the agent. This evaluation does not show that the agent writes more accurate drafts.
 4. The agent obeyed none of 10 planted instructions in report text.
-5. Hand grading and the comparison with the AI grader are still missing, so AC 04 is open.
+5. **The AI grader did not agree well with the human grades.** On 10 drafts, the two chose the same decision 2 times. Chance alone would give about 4.4. The AI grader cannot replace a person here.
 
 ## Comparison
 The first two columns use the same 100 test cases. The last column uses 60 new test approaches after the repair, and the baseline did not run on them.
@@ -70,16 +70,38 @@ While this test was built, a weakness was found and closed. The project took rep
 3. The page stores the original draft, the final text, the reviewer and the time. The number checker runs again on the final text and warns about a mismatch. The database refuses a record with no decision (AC 02).
 4. The queue holds all 100 cases, with the most likely unusual approach first. The 3 wrong drafts are blocked in it.
 
+## Human grades against the AI grader
+The plan was 50 drafts. Manisha reduced it to 10 before any grade was stored, and the 10 were chosen at random within each detector class. The AI grader is claude-opus-5-6. Ten drafts are too few for a firm agreement rate.
+
+| Question | Same answer | Expected by chance | Human said no | AI said no |
+|---|---|---|---|---|
+| Sentences describe the readings fairly | 7 of 10 | 7.4 | 1 | 2 |
+| Draft shows what supports the class | 9 of 10 | 9.0 | 0 | 1 |
+| Crew report is used fairly | 6 of 10 | 6.6 | 1 | 3 |
+| Free of blame and unsupported causes | 10 of 10 | 10.0 | 0 | 0 |
+| Numbers match | 10 of 10 | 10.0 | 0 | 0 |
+| Decision | 2 of 10 | 4.4 | 2 edits | 6 edits |
+
+1. No question shows more agreement than chance. The 10 of 10 rows say little, because both graders answered yes every time.
+2. The AI grader asked for more edits, 6 against 2. They were different drafts, so the two found different problems.
+3. Before this, Manisha decided on 12 drafts on the Azure page, which has no questions. All 12 were flaps late, because that is the top of the queue. The two graders agreed on 7 of 12, and chance gives about 6.3. Drafts 99657 and 99730 are in both sets, so she had seen them before she graded them.
+4. A human edit made draft 99816 less accurate. It removed a statement that flaps were called for at the maximum extension speeds, because the report was said not to support it. The report, asrs:611686, does say it. The edit also says that the crew was high at the outer marker, and the report does not say that.
+5. The checker warned about two correct edits. In 99357 it stopped at "95th" in "95th percentile". In 99546 it stopped at the word "cause" in a sentence that says no cause can be shown.
+6. The checker tests numbers and blocked phrases. It cannot see an error like the one in 99816, so an analyst's edit can add a wrong statement.
+
+Claude found items 4 to 6 by reading the edits and the report. Claude read the AI decisions for the 12 Azure drafts before the 10 grades were stored, and did not tell Manisha what they were.
+
 ## Limits
 1. The second run tested the repair on new approaches, but only for drafts with complete sensors.
-2. The counter tests numbers. It does not test whether a sentence is fair. The hand grading covers that.
+2. The counter tests numbers. It does not test whether a sentence is fair. The human review looked at this for 20 drafts only.
 3. No test approach has a missing value in its sensor file, so that failure is not covered.
 4. Each case ran once. A new run gives different wording and can give different errors.
-5. One person grades the drafts, and she built the project.
+5. One person graded the drafts, and she built the project.
+6. The 10 grades were saved within 2 minutes and 36 seconds, and 10 of the 12 Azure decisions within about 5 minutes. Manisha states that she graded them all. The page does not measure how long a person looks at a draft, so the grades may miss problems that a slower review would find.
 
 ## What is still open
-1. T403: Manisha grades 10 of the 50 drafts. 0 are stored.
-2. The AI grader, claude-opus-5-6, has graded all 50 drafts. Its grades are stored and have not been read. They stay out of this report until her grades are complete.
+1. The checker's false alarms on "95th percentile" and on "no cause can be shown" are not fixed.
+2. A firm agreement rate needs more drafts and a second person.
 
 ## How to repeat this gate
 ```

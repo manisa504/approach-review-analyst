@@ -177,3 +177,13 @@ def test_fr_08_small_sample_has_10_unseen_drafts_from_all_classes():
     chosen = gate4.small_sample(classes)
     assert len(set(chosen)) == 10 and chosen == gate4.small_sample(classes) and not gate4.SEEN & set(chosen)
     assert {c: sum(classes[i] == c for i in chosen) for c in names} == gate4.PER_CLASS
+
+
+def test_ac_04_agreement_is_counted_next_to_chance():
+    gate4 = script("gate4")
+    yes = dict.fromkeys(desk.QUESTIONS, True)
+    mine = {1: {"grades": yes, "decision": "approve"}, 2: {"grades": yes | {"numbers": False}, "decision": "edit"}}
+    ai = {1: yes | {"decision": "approve"}, 2: yes | {"decision": "approve"}}
+    out = gate4.compare_graders(mine, ai)
+    assert out["numbers"]["same"] == 1 and out["numbers"]["different"] == [2]
+    assert out["decision"]["same"] == 1 and out["decision"]["same_expected_by_chance"] == 1.0
