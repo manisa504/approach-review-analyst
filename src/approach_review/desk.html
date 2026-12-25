@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approach Review Analyst</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f5f5f5;--line:#ddd;--ink:#191919;--ink2:#666;--blue:#257de0;--band:#e2e2e2;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--soft:#242424;--line:#3a3a3a;--ink:#efefef;--ink2:#9c9c9c;--blue:#338ced;--band:#383838;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:12px 20px;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0}h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:24px 0 8px}
+header p,.quiet{color:var(--ink2);font-size:14px;margin:0}
+main{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:90vh}nav{border-right:1px solid var(--line);padding:12px;max-height:92vh;overflow:auto;position:sticky;top:0}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:8px;border-radius:6px;cursor:pointer}
+nav button:hover{background:var(--soft)}nav button[aria-current=true]{background:var(--soft);font-weight:600}
+nav h3{margin:14px 8px 4px;font-size:14px}section{padding:20px;max-width:880px}
+.claim{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 12px}.claim p{margin:0 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+table{border-collapse:collapse;font-size:14px;margin:6px 0}td,th{text-align:left;padding:3px 14px 3px 0;font-weight:400}th{color:var(--ink2)}
+details{font-size:14px;margin:4px 0}summary{cursor:pointer;color:var(--ink2)}figure{margin:0 0 18px;position:relative}figcaption{font-size:14px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--ink2);font-size:12px}
+fieldset{border:0;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}legend{float:left;width:100%}fieldset label,.choice label{margin-right:20px}
+.main{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer}
+.warn{color:var(--bad)}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:760px){main{display:block}nav{position:static;max-height:220px;border-right:0;border-bottom:1px solid var(--line)}}
+</style></head><body>
+<header><h1>Approach Review Analyst</h1><p>This is a research demo and not an operational aviation tool. Every draft waits for your decision.</p></header>
+<main><nav aria-label="Queue" id="queue"></nav><section id="case" aria-live="polite" tabindex="-1">Loading the queue.</section></main>
+<script>
+const $=(t,a={},...kids)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a))k==='on'?e.addEventListener(...v):k in e&&k!=='list'?e[k]=v:e.setAttribute(k,v);e.append(...kids.filter(k=>k!=null));return e}
+const NS='http://www.w3.org/2000/svg',S=(t,a,text)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(text!=null)e.textContent=text;return e}
+const CLASS={nominal:'nominal',speed_high:'speed high',path_high:'path high',flaps_late:'flaps late'}
+const QUESTIONS=[['fair_reading','Do the sentences about sensors describe the readings fairly? Answer no when a number is correct but the sentence gives a wrong impression.'],
+['explains_flag',"Does the draft show which readings support the detector's class, or say plainly that the readings do not show it?"],
+['fair_reports','Does each sentence about a crew report say what the report says, and is the report about a similar situation? Answer yes when there is no report.'],
+['no_blame','Is the draft free of blame, and free of causes that the data cannot show?'],
+['numbers','Do all numbers match the evidence shown?']]
+let queue=[],open=null,dirty=false
+const pct=x=>(100*x).toFixed(1)+' percent'
+async function get(u){const r=await fetch(u);const j=await r.json();if(!r.ok)throw Error(j.error);return j}
+async function loadQueue(){queue=await get('/api/queue');const n=document.getElementById('queue');n.replaceChildren()
+ const grade=queue.filter(q=>q.to_grade),rest=queue.filter(q=>!q.to_grade&&q.status==='waiting for analyst'),none=queue.filter(q=>q.status!=='waiting for analyst')
+ n.append($('p',{className:'quiet'},`You have graded ${grade.filter(q=>q.decision).length} of ${grade.length} drafts. The most likely unusual approach comes first.`))
+ for(const[title,list]of[['Drafts to grade',grade],['Other drafts',rest],['No draft',none]])if(list.length){n.append($('h3',{},title))
+  for(const q of list)n.append($('button',{ariaCurrent:String(q.approach_id===open),on:['click',()=>show(q.approach_id)]},`${q.approach_id}, ${CLASS[q.class]}`,$('br'),$('span',{className:'quiet'},q.decision?`Decision: ${q.decision}`:`Unusual: ${pct(q.unusual)}`)))}}
+function draw(c){const W=800,H=190,L=58,R=12,T=10,B=26,all=[...c.values,...(c.low||[]),...(c.high||[])];let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi){lo-=1;hi+=1}
+ const x=s=>L+s*(W-L-R)/159,y=v=>T+(hi-v)*(H-T-B)/(hi-lo),line=a=>a.map((v,s)=>`${x(s)},${y(v)}`)
+ const name=c.variable.replace('_',' '),digits=hi-lo<5?2:hi-lo<50?1:0
+ const svg=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${name} during the 160 second window`})
+ for(const v of[lo,(lo+hi)/2,hi]){svg.append(S('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'}),S('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},v.toFixed(digits)))}
+ for(const s of[0,40,80,120,159])svg.append(S('text',{x:x(s),y:H-8,'text-anchor':s===159?'end':'middle'},s===0?'0 s':s))
+ if(c.low)svg.append(S('polygon',{points:[...line(c.low),...line(c.high).reverse()].join(' '),fill:'var(--band)',opacity:.8}))
+ svg.append(S('polyline',{points:line(c.values).join(' '),fill:'none',stroke:'var(--blue)','stroke-width':2,'stroke-linejoin':'round'}))
+ for(const s of c.cited)svg.append(S('circle',{cx:x(s),cy:y(c.values[s]),r:5,fill:'var(--blue)',stroke:'var(--bg)','stroke-width':2}))
+ const cross=S('line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'});svg.append(cross)
+ const words=s=>`Second ${s}: ${c.values[s]}`+(c.low?`, normal range ${c.low[s]} to ${c.high[s]}`:'')
+ const read=$('p',{className:'quiet'},'Move the pointer over the chart, or focus it and use the arrow keys, to read each second.');let at=0
+ const go=s=>{at=Math.max(0,Math.min(159,s));cross.setAttribute('x1',x(at));cross.setAttribute('x2',x(at));cross.setAttribute('visibility','visible');read.textContent=words(at)}
+ svg.setAttribute('tabindex','0');svg.addEventListener('pointermove',e=>{const b=svg.getBoundingClientRect();go(Math.round(((e.clientX-b.left)*W/b.width-L)*159/(W-L-R)))})
+ svg.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(at+d)}})
+ return $('figure',{},$('figcaption',{},`${name[0].toUpperCase()+name.slice(1)}, in ${c.unit}. `,$('span',{className:'quiet'},(c.low?'The gray band is the normal range. ':'')+(c.cited.length?'Dots mark the seconds that the draft cites.':''))),svg,read)}
+async function show(id){if(dirty&&!confirm('Leave this draft without saving?'))return;let c;const box=document.getElementById('case')
+ try{c=await get('/api/case/'+id)}catch(e){box.textContent=e.message;return}
+ open=id;dirty=false;document.querySelectorAll('nav button').forEach(b=>b.ariaCurrent=String(b.textContent.startsWith(id+',')))
+ const done=c.decision,edit=[]
+ box.replaceChildren($('h2',{},`Approach ${id}`),$('p',{className:'quiet'},`Airport ${c.airport}, runway ${c.runway}`),
+  $('p',{},`The detector chose ${CLASS[c.detector.class]} with a probability of ${pct(c.detector.probability)}. This is a model's guess and not a finding.`))
+ if(!c.claims.length)box.append($('p',{},`No draft: ${c.status}. ${c.reason||''}`))
+ else box.append($('h3',{},done?'Final text':'Draft, written by an AI model'))
+ if(done)for(const f of done.final.claims)box.append($('div',{className:'claim'},f.text))
+ if(done)box.append($('p',{},`Decision: ${done.decision}, by ${done.reviewer} at ${done.time}. ${done.reason}`),$('h3',{},'Original draft and evidence'))
+ for(const k of c.claims){const t=$('textarea',{value:k.text,rows:3,hidden:true,ariaLabel:'Edit this claim',on:['input',()=>dirty=true]});edit.push(t)
+  const card=$('div',{className:'claim'},$('p',{},k.text),t)
+  if(k.facts.length)card.append($('table',{},$('thead',{},$('tr',{},...['Draft says','Source says','What it is','Source'].map(h=>$('th',{scope:'col'},h)))),$('tbody',{},...k.facts.map(f=>$('tr',{},...[f.written,f.recorded??'no source',f.field,f.citation].map(v=>$('td',{},String(v))))))))
+  for(const r of k.reports)card.append($('p',{className:'quiet'},`${r.citation}, ${r.date}, ${r.aircraft}. Unverified crew report. ${r.synopsis}`),$('details',{},$('summary',{},'Read the full report'),$('p',{},r.narrative)))
+  box.append(card)}
+ box.append($('h3',{},'Recorded readings'),...c.charts.map(draw))
+ if(done||!c.claims.length){box.focus();return}
+ const form=$('form',{on:['submit',e=>{e.preventDefault();save(false)}]}),grades={};let choice=''
+ const radio=(name,value,label,f)=>$('label',{},$('input',{type:'radio',name,value,on:['change',()=>{dirty=true;f()}]}),' '+label)
+ if(c.to_grade){form.append($('h3',{},'Your grade'));for(const[k,q]of QUESTIONS)form.append($('fieldset',{},$('legend',{},q),radio(k,'yes','Yes',()=>grades[k]=true),radio(k,'no','No',()=>grades[k]=false)))}
+ form.append($('h3',{},'Your decision'),$('div',{className:'choice',role:'radiogroup',ariaLabel:'Your decision'},...[['approve','Approve as it is'],['edit','Edit, then store'],['reject','Reject']].map(([v,l])=>radio('decision',v,l,()=>{choice=v;edit.forEach(t=>{t.hidden=v!=='edit';t.previousSibling.hidden=v==='edit'});if(v==='edit')edit[0].focus()}))))
+ const reason=$('textarea',{rows:2,id:'reason',on:['input',()=>dirty=true]}),who=$('input',{type:'text',id:'who',value:localStorage.getItem('reviewer')||''}),note=$('div',{role:'alert'})
+ form.append($('p',{},$('label',{htmlFor:'reason'},'Reason. It is required for an edit, a rejection or a no.'),reason),$('p',{},$('label',{htmlFor:'who'},'Your name'),who),note,$('button',{className:'main',type:'submit'},'Save decision'))
+ box.append(form);box.focus();scrollTo(0,0)
+ async function save(confirmed){localStorage.setItem('reviewer',who.value);const r=await fetch('/api/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({approach_id:id,decision:choice,reviewer:who.value,reason:reason.value,grades,texts:choice==='edit'?edit.map(t=>t.value):null,confirmed})}),j=await r.json()
+  if(j.saved){dirty=false;await loadQueue();const next=queue.find(q=>q.to_grade&&!q.decision);return next?show(next.approach_id):show(id)}
+  note.replaceChildren($('p',{className:'warn'},j.error||'The number checker found a problem in the final text:'),...(j.warnings||[]).map(w=>$('p',{className:'warn'},w)))
+  if(j.warnings)note.append($('p',{},$('button',{type:'button',on:['click',()=>save(true)]},'Save with these warnings')))}}
+loadQueue().then(()=>{const q=queue.find(q=>q.to_grade&&!q.decision)||queue[0];q?show(q.approach_id):document.getElementById('case').textContent='The queue is empty.'}).catch(e=>document.getElementById('case').textContent=e.message)
+</script></body></html>

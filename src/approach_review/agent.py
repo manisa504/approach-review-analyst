@@ -4,7 +4,6 @@ Run "python -m approach_review.agent 95000". Each run uses the signed in Claude 
 """
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -48,38 +47,54 @@ Rules for claims.
 8. Flap position is in raw sensor counts and glideslope is in difference in depth of modulation. Do not turn them into degrees or dots. Altitude is measured from sea level, so it does not show height above the runway."""
 
 
-def command(model):
-    server = {"mcpServers": {"approach-review": {"command": "bash", "args": [str(ROOT / "scripts" / "mcp.sh")]}}}
+def command(model, module="approach_review.server"):
+    server = {"mcpServers": {"approach-review": {"command": "bash", "args": [str(ROOT / "scripts" / "mcp.sh"), module]}}}
     return ["claude", "-p", "--model", model, "--tools", "", "--strict-mcp-config", "--mcp-config", json.dumps(server),
             "--allowedTools", ",".join(f"mcp__approach-review__{t}" for t in TOOLS), "--setting-sources", "",
             "--no-session-persistence", "--system-prompt", PROMPT, "--json-schema", json.dumps(SCHEMA),
             "--output-format", "stream-json", "--verbose"]
 
 
-def ask(approach_id, problems=None, previous=None):
-    """Run Claude Code once, with the four tools only, in an empty folder."""
+def cited_reports(part):
+    """Citations of the reports in one search result. Report text is not read, because it could name other reports."""
+    content = part.get("content")
+    texts = [content] if isinstance(content, str) else [c.get("text", "") for c in content or [] if isinstance(c, dict)]
+    found = set()
+    for text in texts:
+        try:
+            result = json.loads(text)
+        except ValueError:
+            continue
+        if isinstance(result, dict) and isinstance(result.get("reports"), list):
+            found |= {r["citation"] for r in result["reports"]}
+    return found
+
+
+def run(arguments, text):
+    """Run Claude Code once in an empty folder. Return the answer, the tool results and the usage."""
+    keep = {k: v for k, v in os.environ.items() if k != "CLAUDECODE" and not k.startswith("CLAUDE_CODE_")}
+    start = time.perf_counter()
+    with tempfile.TemporaryDirectory() as empty:
+        done = subprocess.run(arguments, input=text, capture_output=True, text=True, cwd=empty, env=keep, timeout=600)
+    events = [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")]
+    end = next((e for e in reversed(events) if e.get("type") == "result"), None)
+    if not end or end.get("is_error") or not end.get("structured_output"):
+        raise RuntimeError(f"Claude Code gave no draft: {(end or {}).get('result') or done.stderr[-500:]}")
+    parts = [p for e in events for p in (e.get("message") or {}).get("content") or [] if isinstance(p, dict)]
+    return end["structured_output"], [p for p in parts if p.get("type") == "tool_result"], {
+        "seconds": round(time.perf_counter() - start, 1),
+        "tool_calls": [p["name"] for p in parts if p.get("type") == "tool_use"],
+        "list_price_usd": end.get("total_cost_usd"), "models": sorted(end.get("modelUsage") or {})}
+
+
+def ask(approach_id, problems=None, previous=None, module="approach_review.server"):
+    """Ask for one draft, with the four tools only."""
     text = f"Review approach {approach_id}."
     if problems:
         text += ("\n\nThe number checker blocked your previous draft. Correct every problem and return the whole draft."
                  f"\nProblems:\n{chr(10).join(problems)}\nPrevious draft:\n{json.dumps(previous)}")
-    keep = {k: v for k, v in os.environ.items() if k != "CLAUDECODE" and not k.startswith("CLAUDE_CODE_")}
-    start = time.perf_counter()
-    with tempfile.TemporaryDirectory() as empty:
-        run = subprocess.run(command(MODEL), input=text, capture_output=True, text=True, cwd=empty, env=keep, timeout=600)
-    events = [json.loads(line) for line in run.stdout.splitlines() if line.startswith("{")]
-    end = next((e for e in reversed(events) if e.get("type") == "result"), None)
-    if not end or end.get("is_error") or not end.get("structured_output"):
-        raise RuntimeError(f"Claude Code gave no draft: {(end or {}).get('result') or run.stderr[-500:]}")
-    results, calls = [], []
-    for e in events:
-        for part in (e.get("message") or {}).get("content") or []:
-            if isinstance(part, dict) and part.get("type") == "tool_result":
-                results.append(json.dumps(part))
-            if isinstance(part, dict) and part.get("type") == "tool_use":
-                calls.append(part["name"])
-    return {"draft": end["structured_output"], "found": set(re.findall(r"asrs:\d+", " ".join(results))),
-            "usage": {"seconds": round(time.perf_counter() - start, 1), "tool_calls": calls,
-                      "list_price_usd": end.get("total_cost_usd"), "models": sorted(end.get("modelUsage") or {})}}
+    draft, results, usage = run(command(MODEL, module), text)
+    return {"draft": draft, "found": set().union(*map(cited_reports, results)), "usage": usage}
 
 
 def refusal(s):
