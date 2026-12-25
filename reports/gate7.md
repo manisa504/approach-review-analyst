@@ -13,6 +13,6 @@ This is a research demo and not an operational aviation tool.
 
 ## What is missing
 1. The video is not on the page. Gate 8 makes it.
-2. The repository link does not work until the repository exists.
+2. The repository exists on GitHub and is private, so its link does not work for visitors yet. The first publishing run failed, because GitHub Pages is not turned on.
 3. The pass condition is open: the public address must work in a private window.
 4. The text in the diagrams is small on a phone. Each diagram opens at full size when it is selected.
