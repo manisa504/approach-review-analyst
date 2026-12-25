@@ -14,7 +14,8 @@ from approach_review.audit import BLOCK, ROOT, VARIABLES
 
 NORMAL = ROOT / "data" / "prepared" / "normal.npz"
 ASRS = ROOT / "data" / "raw" / "asrs_unstabilized_approach_1.csv"
-COMPARED = [v for v in VARIABLES if v not in detector.SKIP]  # headings and courses depend on the runway
+PLACE = detector.SKIP | {"altitude", "total_pressure"}  # these follow the runway or the airport's elevation
+COMPARED = [v for v in VARIABLES if v not in PLACE]
 UNITS = {"altitude": "feet", "airspeed": "knots", "wind_speed": "knots", "total_pressure": "millibar",
          "vertical_acceleration": "g", "flap_position": "raw sensor counts, not degrees",
          "glideslope": "difference in depth of modulation", "localizer": "difference in depth of modulation",
@@ -75,6 +76,7 @@ def summary(approach_id):
         "window": {"seconds": len(x), "altitude_first": round(float(x[0, 3]), 1), "altitude_last": round(float(x[-1, 3]), 1),
                    "unit": "feet", "citations": [cite(approach_id, "altitude", 0), cite(approach_id, "altitude", 159)]},
         "frozen_sensors": [v for v in WATCHED if np.ptp(x[:, VARIABLES.index(v)]) == 0],
+        "sensors_with_missing_values": [v for v in WATCHED if not np.isfinite(x[:, VARIABLES.index(v)]).all()],
         "altitude_jump_over_500_feet": bool((np.abs(np.diff(x[:, 3])) > 500).any()),
         "notice": "The class is a model's guess and not a finding of cause or fault."}
 
@@ -101,7 +103,7 @@ def compare(approach_id, variable):
     side = lambda s: "above" if x[s] > high[s] else "below"
     worst = int(gap.argmax())
     return {"approach_id": approach_id, "variable": variable, "unit": unit(variable),
-            "seconds_outside_normal": int(out.sum()),
+            "seconds_outside_normal": int(out.sum()), "citation": cite(approach_id, variable, "0-159"),
             "seconds_outside_normal_in_typical_nominal_approach": {"median": float(n["outside"][j, 0]),
                                                                    "95th_percentile": float(n["outside"][j, 1])},
             "largest_gap": {**point(worst), "side": side(worst), "gap": round(float(gap[worst]), 3)} if out.any() else None,
@@ -122,11 +124,11 @@ def reports():
 
 
 @lru_cache
-def index():
-    """BM25 weights for each report and word. The synopsis and the narrative are searched together."""
+def index(narrative_only=False):
+    """BM25 weights for each report and word. The search check covers the narrative only."""
     r = reports()
-    words = CountVectorizer(stop_words=sorted(ENGLISH_STOP_WORDS), ngram_range=(1, 2), min_df=2)
-    counts = words.fit_transform(r.synopsis + " " + r.narrative).astype(float).tocsr()
+    words = CountVectorizer(stop_words=sorted(ENGLISH_STOP_WORDS), min_df=2)
+    counts = words.fit_transform(r.narrative if narrative_only else r.synopsis + " " + r.narrative).astype(float).tocsr()
     length = np.asarray(counts.sum(1)).ravel()
     found = np.bincount(counts.indices, minlength=counts.shape[1])
     rare = np.log(1 + (len(r) - found + 0.5) / (found + 0.5))
@@ -146,25 +148,23 @@ def excerpt(text, terms):
     return ("... " if s else "") + cut + ("..." if s + len(cut) < len(text) else "")
 
 
-def search(query, limit):
+def search(query, limit, narrative_only=False):
     if not 3 <= len(query.strip()) <= 300:
         raise ValueError("query must have 3 to 300 characters.")
     if not 1 <= limit <= MAX_REPORTS:
         raise ValueError(f"limit must be from 1 to {MAX_REPORTS}.")
-    words, weights = index()
+    words, weights = index(narrative_only)
     asked = sorted(set(words.build_analyzer()(query)))
     known = [t for t in asked if t in words.vocabulary_]
-    single = [t for t in known if " " not in t]
     result = []
-    if single:
+    if known:
         total = np.asarray(weights[:, [words.vocabulary_[t] for t in known]].sum(1)).ravel()
-        matched = (weights[:, [words.vocabulary_[t] for t in single]] > 0).toarray()
-        wanted = len([t for t in asked if " " not in t])
-        total[matched.sum(1) * 2 < wanted] = 0  # a similar report must hold at least half of the search words
+        matched = (weights[:, [words.vocabulary_[t] for t in known]] > 0).toarray()
+        total[matched.sum(1) * 4 < len(asked)] = 0  # a result must hold at least a quarter of the search words
         r = reports()
         for i in np.argsort(-total, kind="stable")[:limit]:
             if total[i] > 0:
-                row, terms = r.iloc[i], [t for t, m in zip(single, matched[i]) if m]
+                row, terms = r.iloc[i], [t for t, m in zip(known, matched[i]) if m]
                 result.append({"report_number": r.index[i], "citation": f"asrs:{r.index[i]}", "date": row.date,
                                "aircraft": row.aircraft, "flight_phase": row.phase, "synopsis": row.synopsis,
                                "excerpt": excerpt(row.narrative, terms), "matched_words": terms,

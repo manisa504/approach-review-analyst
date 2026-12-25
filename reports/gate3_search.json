@@ -1,0 +1,16 @@
+{
+  "questions": 500,
+  "model": "BAAI/bge-small-en-v1.5",
+  "words": {
+    "first": 0.348,
+    "in_first_5": 0.508
+  },
+  "meaning": {
+    "first": 0.166,
+    "in_first_5": 0.276
+  },
+  "both": {
+    "first": 0.286,
+    "in_first_5": 0.48
+  }
+}

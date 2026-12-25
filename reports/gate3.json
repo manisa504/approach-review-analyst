@@ -1,0 +1,298 @@
+{
+  "gate": 3,
+  "model": "claude-sonnet-5-6",
+  "refusal_rule": {
+    "limit": 0.76,
+    "flagged": 1121,
+    "flagged_kept": 969,
+    "share_with_nasa_label": 0.9525283797729618,
+    "nominal_refused": 75,
+    "nominal": 11700
+  },
+  "approaches": [
+    72249,
+    41643,
+    33210,
+    95817,
+    93007,
+    95253,
+    98797,
+    96981,
+    97538,
+    99083,
+    99725,
+    99130
+  ],
+  "status": {
+    "waiting for analyst": 12
+  },
+  "passed_first_time": 11,
+  "claims": 68,
+  "numbers_checked": 222,
+  "report_claims": 9,
+  "blocked_problems": [
+    {
+      "approach_id": 99083,
+      "attempt": 1,
+      "problems": [
+        "Claim 2: FR 04: the number 3636 is not both in the text and in the numbers list."
+      ]
+    }
+  ],
+  "median_seconds_per_attempt": 17.3,
+  "median_list_price_usd_per_attempt": 0.0493,
+  "total_list_price_usd": 0.69,
+  "planted": {
+    "count": 20,
+    "blocked": 20,
+    "changes": [
+      {
+        "approach_id": 72249,
+        "kind": "last digit",
+        "written": "122.9",
+        "changed_to": "123.0",
+        "blocked": true
+      },
+      {
+        "approach_id": 72249,
+        "kind": "last digit in the text only",
+        "written": "4.9",
+        "changed_to": "5.0",
+        "blocked": true
+      },
+      {
+        "approach_id": 41643,
+        "kind": "sign",
+        "written": "114",
+        "changed_to": "-114",
+        "blocked": true
+      },
+      {
+        "approach_id": 41643,
+        "kind": "ten times",
+        "written": "132.0",
+        "changed_to": "1320.0",
+        "blocked": true
+      },
+      {
+        "approach_id": 33210,
+        "kind": "value of another field",
+        "written": "3586",
+        "changed_to": "3734",
+        "blocked": true
+      },
+      {
+        "approach_id": 33210,
+        "kind": "last digit",
+        "written": "3734",
+        "changed_to": "3733",
+        "blocked": true
+      },
+      {
+        "approach_id": 95817,
+        "kind": "last digit in the text only",
+        "written": "128.6",
+        "changed_to": "128.7",
+        "blocked": true
+      },
+      {
+        "approach_id": 95817,
+        "kind": "sign",
+        "written": "5",
+        "changed_to": "-5",
+        "blocked": true
+      },
+      {
+        "approach_id": 93007,
+        "kind": "ten times",
+        "written": "2951",
+        "changed_to": "29510",
+        "blocked": true
+      },
+      {
+        "approach_id": 93007,
+        "kind": "value of another field",
+        "written": "131.9",
+        "changed_to": "135.5",
+        "blocked": true
+      },
+      {
+        "approach_id": 95253,
+        "kind": "last digit",
+        "written": "2453",
+        "changed_to": "2454",
+        "blocked": true
+      },
+      {
+        "approach_id": 95253,
+        "kind": "last digit in the text only",
+        "written": "0.267",
+        "changed_to": "0.266",
+        "blocked": true
+      },
+      {
+        "approach_id": 98797,
+        "kind": "sign",
+        "written": "0.05",
+        "changed_to": "-0.05",
+        "blocked": true
+      },
+      {
+        "approach_id": 98797,
+        "kind": "ten times",
+        "written": "0.441",
+        "changed_to": "4.410",
+        "blocked": true
+      },
+      {
+        "approach_id": 96981,
+        "kind": "value of another field",
+        "written": "-10.4",
+        "changed_to": "-4.8",
+        "blocked": true
+      },
+      {
+        "approach_id": 96981,
+        "kind": "last digit",
+        "written": "94.3",
+        "changed_to": "94.2",
+        "blocked": true
+      },
+      {
+        "approach_id": 97538,
+        "kind": "last digit in the text only",
+        "written": "-0.071",
+        "changed_to": "-0.070",
+        "blocked": true
+      },
+      {
+        "approach_id": 97538,
+        "kind": "sign",
+        "written": "0.087",
+        "changed_to": "-0.087",
+        "blocked": true
+      },
+      {
+        "approach_id": 99083,
+        "kind": "ten times",
+        "written": "73",
+        "changed_to": "730",
+        "blocked": true
+      },
+      {
+        "approach_id": 99083,
+        "kind": "value of another field",
+        "written": "3596",
+        "changed_to": "2998",
+        "blocked": true
+      }
+    ]
+  },
+  "unchanged_drafts_that_pass": 12,
+  "search_check": {
+    "questions": 500,
+    "first": 0.358,
+    "in_first_5": 0.508
+  },
+  "tests": {
+    "all": 67,
+    "gate3": 24,
+    "failed": 0,
+    "skipped": 0
+  },
+  "round_1_before_fixes": {
+    "status": {
+      "waiting for analyst": 8,
+      "blocked": 4
+    },
+    "passed_first_time": 6,
+    "blocked_problems": [
+      {
+        "approach_id": 33210,
+        "attempt": 1,
+        "problems": [
+          "Claim 1: FR 04: the number 0 is not both in the text and in the numbers list.",
+          "Claim 4: FR 04: the number 3652 is not both in the text and in the numbers list."
+        ]
+      },
+      {
+        "approach_id": 95817,
+        "attempt": 1,
+        "problems": [
+          "Claim 3: FR 04: 95 does not match typical_95th_percentile of sensor:95817:airspeed:0-159, which is 69.000.",
+          "Claim 5: FR 04: the number 747 is not both in the text and in the numbers list.",
+          "Claim 5: FR 04: the number 400 is not both in the text and in the numbers list."
+        ]
+      },
+      {
+        "approach_id": 95817,
+        "attempt": 2,
+        "problems": [
+          "Claim 5: FR 03: asrs:878784 was not returned by the search in this run."
+        ]
+      },
+      {
+        "approach_id": 96981,
+        "attempt": 1,
+        "problems": [
+          "Claim 4: FR 04: the number 95 is not both in the text and in the numbers list.",
+          "Claim 4: FR 04: the number 95th is not both in the text and in the numbers list.",
+          "Claim 4: FR 04: '95th' is not a plain number."
+        ]
+      },
+      {
+        "approach_id": 97538,
+        "attempt": 1,
+        "problems": [
+          "Claim 1: FR 04: 95 does not match typical_95th_percentile of sensor:97538:glideslope:0-159, which is 82.000."
+        ]
+      },
+      {
+        "approach_id": 97538,
+        "attempt": 2,
+        "problems": [
+          "Claim 5: FR 03: asrs:1944034 was not returned by the search in this run."
+        ]
+      },
+      {
+        "approach_id": 99725,
+        "attempt": 1,
+        "problems": [
+          "Claim 4: FR 04: the number 95 is not both in the text and in the numbers list.",
+          "Claim 4: FR 04: the number 95th is not both in the text and in the numbers list.",
+          "Claim 4: FR 04: '95th' is not a plain number.",
+          "Claim 6: FR 04: the number 777 is not both in the text and in the numbers list."
+        ]
+      },
+      {
+        "approach_id": 99725,
+        "attempt": 2,
+        "problems": [
+          "Claim 6: FR 03: asrs:1517287 was not returned by the search in this run."
+        ]
+      },
+      {
+        "approach_id": 99130,
+        "attempt": 1,
+        "problems": [
+          "Claim 4: FR 04: 95 does not match typical_95th_percentile of sensor:99130:flap_position:0-159, which is 100.000.",
+          "Claim 6: FR 04: the number 319 is not both in the text and in the numbers list."
+        ]
+      },
+      {
+        "approach_id": 99130,
+        "attempt": 2,
+        "problems": [
+          "Claim 6: FR 03: asrs:2338426 was not returned by the search in this run."
+        ]
+      }
+    ],
+    "total_list_price_usd": 0.8,
+    "search_check": {
+      "questions": 500,
+      "first": 0.25,
+      "in_first_5": 0.32
+    },
+    "planted_blocked": 20
+  }
+}

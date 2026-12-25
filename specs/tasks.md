@@ -28,10 +28,10 @@ Pass when: All three detectors have scores on the same test split, with confiden
 Pass when: All contract tests pass and no tool can write data.
 
 ## Gate 3: Review agent
-1. [ ] T301 Define a structured output schema with a citation for each claim.
-2. [ ] T302 Build the agent with the MCP tools. Run it on this computer. Record the model that writes the drafts.
-3. [ ] T303 Build the number checker and allow one retry.
-4. [ ] T304 Add the refusal path.
+1. [x] T301 Define a structured output schema with a citation for each claim.
+2. [x] T302 Build the agent with the MCP tools. Run it on this computer. Record the model that writes the drafts.
+3. [x] T303 Build the number checker and allow one retry.
+4. [x] T304 Add the refusal path.
 
 Pass when: The checker blocks every draft in a planted set of 20 wrong numbers.
 

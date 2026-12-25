@@ -59,3 +59,7 @@ export DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs
 uv run python -m approach_review.evidence
 uv run python scripts/gate2.py
 ```
+
+## Changes made during Gate 3
+1. compare_to_normal no longer covers altitude and total pressure, because both follow the airport's elevation. The numbers above were measured before that change.
+2. The word search no longer requires half of the search words. That rule removed the right report in 58 percent of the questions in a check. reports/gate3.md has the measured search quality.

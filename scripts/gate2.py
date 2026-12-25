@@ -35,7 +35,8 @@ async def measure():
         for i in map(int, rows):
             await call("get_approach_summary", approach_id=i)
             for v in evidence.WATCHED:
-                await call("compare_to_normal", approach_id=i, variable=v)
+                if v in evidence.COMPARED:
+                    await call("compare_to_normal", approach_id=i, variable=v)
                 s = await call("get_sensor_evidence", approach_id=i, variable=v, start_second=100, end_second=159)
                 for x in s["values"]:
                     checked += 1

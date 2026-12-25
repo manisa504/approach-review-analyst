@@ -48,3 +48,20 @@ Written on 2026-12-24, before any detector was trained.
 8. The frozen settings and model checksums are committed before the test run. The code refuses a second test run.
 9. Confidence intervals are 95 percent, from 2,000 resamples of whole flight days. Differences between detectors use the same resamples.
 10. Calibration error uses 15 groups of equal size and the probability of the most likely class. False alarms are nominal approaches that a detector flags, for each 1,000 approaches scored.
+
+## Gate 3 rules
+Written on 2026-12-24, before the refusal limit was computed and before any draft was written.
+
+1. Required sensors are altitude, airspeed, glide slope, localizer and flap position. A sensor counts as missing when it has a value that is not a number, or when it does not change during the whole window. Altitude also counts as missing when it jumps by more than 500 ft in one second. A flap position that does not change can be normal, but the agent still refuses, because the data cannot tell the two situations apart.
+2. The refusal limit for the top probability is the lowest limit, in steps of 0.01 from 0.50, at which at least 95 percent of flagged validation approaches at or above the limit have NASA's label. The same limit applies to approaches that the detector calls nominal. The agent also refuses when the detector's class is not the most probable class.
+3. Python code makes the refusal decision before any language model runs.
+4. A citation to a whole window, for example sensor:95000:airspeed:0-159, supports a count of seconds. Python code writes the detector's class and probability above the draft, so the agent does not state them.
+5. The planted set has 20 wrong numbers in real drafts of validation approaches. The checker must block all 20 and must pass the same drafts without the change. Changed drafts are used only to test the checker.
+6. Gate 3 uses validation approaches only. The test period stays reserved for Gate 4.
+7. The search check uses 500 random ASRS reports. The question is the report's own synopsis, cut to 300 characters, and the search covers narratives only. The search is good enough when the right report is in the first 5 results at least 80 percent of the time. Below that, a search by meaning is tested. This check measures finding a known report. It does not measure whether a similar report helps an analyst.
+
+Changes on 2026-12-24, after a first round of 12 drafts on validation approaches:
+1. The retry now keeps the ASRS reports that the first attempt found. Four drafts had been blocked on the retry only because that list was lost.
+2. Altitude and total pressure lost their normal range, for the reason given in specs/spec.md.
+3. The prompt now tells the agent to leave out aircraft models and to call the 95th percentile the high end.
+4. The same 12 approaches are drafted again. The report shows both rounds.
