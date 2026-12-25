@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "approach-review": { "command": "bash", "args": ["scripts/mcp.sh"] }
+  }
+}

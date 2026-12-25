@@ -20,17 +20,16 @@ Pass when: reports/gate0.json exists and the label question has a written answer
 Pass when: All three detectors have scores on the same test split, with confidence intervals.
 
 ## Gate 2: MCP server
-0. [ ] T200 Confirm the region, model names and budget with Manisha. Then create the budget alert and a small Bicep file for AI Search and Azure OpenAI.
-1. [ ] T201 Build the four read only tools with the Python MCP SDK.
-2. [ ] T202 Validate inputs, cap result sizes and log each call.
-3. [ ] T203 Load ASRS reports into Azure AI Search.
-4. [ ] T204 Write contract tests for normal, empty and invalid input.
+1. [x] T201 Build the four read only tools with the Python MCP SDK.
+2. [x] T202 Validate inputs, cap result sizes and log each call.
+3. [x] T203 Search the ASRS reports on this computer. This replaces Azure AI Search.
+4. [x] T204 Write contract tests for normal, empty and invalid input.
 
 Pass when: All contract tests pass and no tool can write data.
 
 ## Gate 3: Review agent
 1. [ ] T301 Define a structured output schema with a citation for each claim.
-2. [ ] T302 Build the agent on Azure OpenAI with the MCP tools.
+2. [ ] T302 Build the agent with the MCP tools. Run it on this computer. Record the model that writes the drafts.
 3. [ ] T303 Build the number checker and allow one retry.
 4. [ ] T304 Add the refusal path.
 
@@ -45,6 +44,7 @@ Pass when: The checker blocks every draft in a planted set of 20 wrong numbers.
 Pass when: The comparison table and the failure list are committed.
 
 ## Gate 5: Azure deployment
+0. [ ] T500 Agree with Manisha on which Azure services are needed, the region and the budget. Create the budget alert first.
 1. [ ] T501 Write Bicep for every resource, with managed identity and no stored keys.
 2. [ ] T502 Add Entra ID sign in and Application Insights.
 3. [ ] T503 Run live checks and save the evidence.

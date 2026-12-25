@@ -13,7 +13,10 @@ LightGBM needs the OpenMP library. Either run "brew install libomp", or point to
 export DYLD_LIBRARY_PATH=$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs
 uv run python -m approach_review.audit
 uv run python -m approach_review.detector train
+uv run python -m approach_review.evidence
 ```
+
+The MCP server runs on your computer and uses no cloud service. Open this folder in Claude Code and approve the server named approach-review.
 
 ## License
 The code and documents in this repository use the Apache License 2.0. See LICENSE. That license does not cover the NASA approach data or the ASRS reports. NASA lists the approach data license as N/A, so this repository links to the data and does not include it.

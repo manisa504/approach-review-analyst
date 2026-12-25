@@ -1,0 +1,50 @@
+{
+  "gate": 2,
+  "cloud_services": 0,
+  "asrs_reports": 3940,
+  "normal_range_rows": 65456,
+  "first_call_milliseconds": {
+    "get_approach_summary": 298,
+    "search_similar_reports": 1447
+  },
+  "sensor_values_checked": 15000,
+  "sensor_values_wrong": 0,
+  "tools": {
+    "get_approach_summary": {
+      "calls": 50,
+      "errors": 0,
+      "median_milliseconds": 5.8,
+      "slowest_milliseconds": 10.4,
+      "largest_result_characters": 688
+    },
+    "compare_to_normal": {
+      "calls": 250,
+      "errors": 0,
+      "median_milliseconds": 1.5,
+      "slowest_milliseconds": 7.5,
+      "largest_result_characters": 1614
+    },
+    "get_sensor_evidence": {
+      "calls": 250,
+      "errors": 0,
+      "median_milliseconds": 1.7,
+      "slowest_milliseconds": 5.0,
+      "largest_result_characters": 4905
+    },
+    "search_similar_reports": {
+      "calls": 5,
+      "errors": 0,
+      "median_milliseconds": 3.0,
+      "slowest_milliseconds": 3.4,
+      "largest_result_characters": 5171
+    }
+  },
+  "tests": {
+    "all": 43,
+    "gate2": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "data_files_checked": 10,
+  "data_files_unchanged": true
+}

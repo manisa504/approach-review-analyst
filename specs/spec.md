@@ -59,5 +59,8 @@ AC 04. Manisha has graded 50 drafts by hand, and the report shows how often the 
 12. FR 06 has a phrase test and a grading question.
 13. FR 07 checks the final text again.
 
+## Changes after approval
+1. 2026-12-24: Items 1 and 2 above no longer apply. Gate 2 runs on Manisha's computer with no cloud service, and a local word search replaces Azure AI Search. Manisha asked to use Azure only where it is needed and to keep the cost low. The region, the budget and the list of Azure services are decided before Gate 5.
+
 ## Known risk
 The labels may come from fixed limits on the same variables. If the audit shows that, a high model score only means the model relearned those limits. The story should then lead with trustworthy explanations.
