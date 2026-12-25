@@ -63,9 +63,9 @@ Pass when: Live checks pass, evidence is saved, and teardown is confirmed.
 Pass when: The Vercel URL opens in a private window with no login and no console errors.
 
 ## Gate 7: GitHub Pages story
-1. [ ] T701 Replace the starter in site with the project story from specs/showcase.md.
-2. [ ] T702 Lead with the user's problem, then the main result, then the three diagrams.
-3. [ ] T703 Link to the Vercel demo and the repository.
+1. [x] T701 Replace the starter in site with the project story from specs/showcase.md.
+2. [x] T702 Lead with the user's problem, then the main result, then the three diagrams.
+3. [x] T703 Link to the Vercel demo and the repository.
 4. [ ] T704 Publish through .github/workflows/pages.yml.
 
 Pass when: The Pages URL opens in a private window and every link works.

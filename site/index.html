@@ -1,5 +1,101 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Approach Review Analyst</title><style>body{margin:0;font:17px/1.5 system-ui,sans-serif;color:#16140d;background:#fff}header{background:#ffcf1a;padding:28px max(5vw,16px)}h1{margin:0 0 6px;font-size:32px;line-height:1.1}main{padding:24px max(5vw,16px);max-width:900px}button{min-height:44px;padding:0 16px;margin:0 8px 8px 0;font:inherit;border:2px solid #16140d;background:#fff;color:#16140d;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#16140d;color:#fff}pre{white-space:pre-wrap;background:#f4f3ec;padding:14px;border-radius:6px}small{display:block;margin-top:20px}</style></head>
-<body><header><h1>Approach Review Analyst</h1>Flags unusual approaches, explains each one with sensor evidence, and waits for a safety analyst to sign off.</header>
-<main><h2>The problem</h2><p>A safety analyst has thousands of recorded approaches and a few hours. A dashboard can say that an approach was unusual. It does not say which reading was unusual, how far it was from normal, or whether crews have reported the same situation before. This system answers those three questions and shows its evidence.</p><h2>Status</h2><p>This project is being built in gates. No results are published yet.</p>
-<h2>Limits</h2><p>The labels may come from fixed limits on the same variables. If the audit shows that, a high model score only means the model relearned those limits. The story should then lead with trustworthy explanations.</p><small>Built by Manisha Shah. This is a research demo and not an operational aviation tool.</small></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approach Review Analyst</title>
+<meta name="description" content="A research demo that flags unusual aircraft approaches, explains each one with sensor evidence, and waits for a safety analyst to sign off.">
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f4f5f7;--line:#d9dce1;--ink:#191919;--ink2:#5f6368;--blue:#1f6fd0;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#17191c;--soft:#22252a;--line:#3a3e45;--ink:#efefef;--ink2:#a6abb3;--blue:#6aa9f4;--on:#17191c}}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.6 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header,main,footer{max-width:800px;margin:0 auto;padding:0 20px}
+header{padding-top:64px}footer{padding-top:20px;padding-bottom:48px;border-top:1px solid var(--line);color:var(--ink2);font-size:15px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.12;margin:0 0 18px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:28px;line-height:1.25;margin:64px 0 12px;text-wrap:balance}h3{font-size:19px;margin:28px 0 4px}
+p{margin:0 0 16px}a{color:var(--blue)}.name{color:var(--ink2);margin:0 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 32px}
+.links a{display:flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--blue);border-radius:8px;font-weight:600;text-decoration:none}
+.links a:first-child{background:var(--blue);color:var(--on)}
+figure{margin:28px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{color:var(--ink2);font-size:15px;margin-top:8px}
+.wide{width:min(1120px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%)}
+.scroll{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font-size:15px}svg .q{fill:var(--ink2);font-size:13px}
+.grid{stroke:var(--line)}.range{stroke:var(--blue);stroke-width:2}.dot{fill:var(--blue);stroke:var(--bg);stroke-width:2}
+ol li,ul li{margin-bottom:12px}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:600px){header{padding-top:36px}svg text{font-size:21px}svg .q{font-size:19px}h2{margin-top:48px}}
+</style>
+</head>
+<body>
+<header>
+<p class="name">Approach Review Analyst, by Manisha Shah</p>
+<h1>A dashboard can flag an unusual landing approach. The analyst still has to find out why.</h1>
+<p>An airline records its flights. A safety analyst may have thousands of recorded approaches and a few hours. A flag says that one of them was unusual. It does not say which reading was unusual, how far it was from normal, or whether crews have reported the same situation before.</p>
+<p>This project answers those three questions. It flags an approach and drafts an explanation in which every number links to a sensor reading. The draft then waits for a person to approve, edit or reject it.</p>
+<div class="links"><a href="https://approach-review-analyst.vercel.app">Try the demo</a><a href="https://github.com/manisa504/approach-review-analyst">Read the code and reports</a></div>
+<p class="name">This is a research demo and not an operational aviation tool.</p>
+</header>
+<main>
+<figure class="wide"><img src="img/demo.png" width="2240" height="1520" alt="The demo shows a list of six cases and one open draft. The number checker has blocked the draft because one number does not match its reading."><figcaption>The demo blocks a draft with a wrong number. The demo uses synthetic sensor traces. The results on this page come from real NASA recordings.</figcaption></figure>
+
+<h2>The checker approved a wrong number</h2>
+<p>For approach 33621, the AI wrote that the glide slope reading was outside its normal range for 49 seconds. The recording says 48.</p>
+<p>The project has a checker, written in ordinary code, that blocks any draft with a wrong number. It let this one through. The checker and the tool that supplied the reading shared the same rounding error, so the checker confirmed the mistake.</p>
+<p>A separate counting script found it. In the first test, 3 of 56 drafts had a wrong number. After the repair, 0 of 55 drafts on new approaches had one.</p>
+<p><strong>The limit of this result:</strong> zero in 55 still allows a true error rate of up to about 6 percent. A single AI prompt with no tools and no checker had a wrong number in 2 of 56 drafts on the first test. These tests do not show that the full system writes more accurate drafts. They show that each number can be traced to its source.</p>
+
+<h2>What counts as unusual</h2>
+<p>NASA published 99,837 recorded approaches by regional jets. Each recording holds 160 seconds of 20 sensor readings, and NASA labeled each one as normal or as one of these types:</p>
+<ul>
+<li><strong>Speed high:</strong> the aircraft flew faster than expected on the way down.</li>
+<li><strong>Path high:</strong> the aircraft was above the expected path to the runway.</li>
+<li><strong>Flaps late:</strong> the crew extended the wing flaps for landing later than expected. Flaps let the wing carry the aircraft at a lower speed.</li>
+</ul>
+<p>NASA's documentation does not say how it assigned the labels. The descriptions above are plain language and not NASA's definitions.</p>
+
+<h2>How it works</h2>
+<p>A trained detector picks out unusual approaches. An AI agent then asks for evidence through four read only tools and writes a draft. Python code compares each number with its source. If the evidence is weak or a sensor is missing, the system refuses to explain and gives the reason.</p>
+<figure class="wide"><a href="img/decisions.png"><img loading="lazy" src="img/decisions.png" width="3086" height="1182" alt="Decision diagram. Python code loads readings, compares them with the normal range and checks every number. AI models score the approach and write the draft. A safety analyst reads it and approves, edits or rejects."></a><figcaption>Who decides at each step. A failed draft gets one retry and is then blocked. Select a diagram to open it at full size.</figcaption></figure>
+<figure class="wide"><a href="img/system.png"><img loading="lazy" src="img/system.png" width="2366" height="1468" alt="System diagram. The data, detector, agent and checker run on one computer. The review page ran on Azure with sign in, storage and monitoring, and was then deleted."></a><figcaption>What ran on the computer and what ran on Azure.</figcaption></figure>
+<figure class="wide"><a href="img/delivery.png"><img loading="lazy" src="img/delivery.png" width="2784" height="1144" alt="Delivery diagram. Claude Code builds one stage at a time from the specification. Manisha approves each stage before anything is deployed or published."></a><figcaption>How the project was built. Claude Code did the building, and Manisha approved each stage.</figcaption></figure>
+
+<h2>The simpler methods did well</h2>
+<p>Four detectors scored the same 12,217 approaches, all flown after the ones used for training. The score is macro F1, which averages the result over the four labels. A perfect score is 1.</p>
+<figure><svg viewBox="0 0 760 230" role="img" aria-label="Macro F1 with 95 percent intervals for four detectors. The table below has the same values."><line class="grid" x1="230" x2="230" y1="8" y2="196"/><text class="q" x="230" y="220" text-anchor="middle">0.80</text><line class="grid" x1="387" x2="387" y1="8" y2="196"/><text class="q" x="387" y="220" text-anchor="middle">0.85</text><line class="grid" x1="543" x2="543" y1="8" y2="196"/><text class="q" x="543" y="220" text-anchor="middle">0.90</text><line class="grid" x1="700" x2="700" y1="8" y2="196"/><text class="q" x="700" y="220" text-anchor="middle">0.95</text><g><title>Fixed limits: 0.848, interval 0.833 to 0.862</title><rect x="0" y="10" width="760" height="44" fill="transparent"/><text x="0" y="37">Fixed limits</text><line class="range" x1="333.3" x2="423.8" y1="32" y2="32"/><circle class="dot" cx="379.5" cy="32" r="7"/><text x="379.5" y="20" text-anchor="middle">0.848</text></g><g><title>Small decision trees: 0.886, interval 0.873 to 0.898</title><rect x="0" y="57" width="760" height="44" fill="transparent"/><text x="0" y="84">Small decision trees</text><line class="range" x1="459.1" x2="536.5" y1="79" y2="79"/><circle class="dot" cx="498.6" cy="79" r="7"/><text x="498.6" y="67" text-anchor="middle">0.886</text></g><g><title>Logistic regression: 0.926, interval 0.914 to 0.937</title><rect x="0" y="104" width="760" height="44" fill="transparent"/><text x="0" y="131">Logistic regression</text><line class="range" x1="587.4" x2="658.9" y1="126" y2="126"/><circle class="dot" cx="624.6" cy="126" r="7"/><text x="624.6" y="114" text-anchor="middle">0.926</text></g><g><title>LightGBM: 0.934, interval 0.923 to 0.944</title><rect x="0" y="151" width="760" height="44" fill="transparent"/><text x="0" y="178">LightGBM</text><line class="range" x1="615.9" x2="681.6" y1="173" y2="173"/><circle class="dot" cx="649.7" cy="173" r="7"/><text x="649.7" y="161" text-anchor="middle">0.934</text></g></svg><figcaption>Dots show the score and lines show the 95 percent interval. The scale starts at 0.80.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>Detector</th><th>Macro F1</th><th>95 percent interval</th><th>False alarms per 1,000</th></tr></thead><tbody><tr><td>Fixed limits</td><td>0.848</td><td>0.833 to 0.862</td><td>19.2</td></tr><tr><td>Small decision trees</td><td>0.886</td><td>0.873 to 0.898</td><td>14.9</td></tr><tr><td>Logistic regression</td><td>0.926</td><td>0.914 to 0.937</td><td>11.1</td></tr><tr><td>LightGBM</td><td>0.934</td><td>0.923 to 0.944</td><td>9.2</td></tr></tbody></table></div>
+<p>LightGBM is the detector in use. It is not clearly better than logistic regression, which is simpler. For flaps late, one fixed limit on the flap position did as well as either of them.</p>
+<p><strong>The limit of this result:</strong> rules on the same readings probably produced NASA's labels. The scores show how well a detector recovers those labels. They do not show that it finds unsafe approaches.</p>
+<h3>The AI drafts</h3>
+<div class="scroll"><table><thead><tr><th>Measure</th><th>Agent, first test</th><th>One prompt, no tools</th><th>Agent after the repair</th></tr></thead><tbody>
+<tr><td>Drafts with a wrong number</td><td>3 of 56</td><td>2 of 56</td><td>0 of 55</td></tr>
+<tr><td>Median time for a draft</td><td>18 seconds</td><td>21 seconds</td><td>18 seconds</td></tr>
+<tr><td>Mean list price for a draft</td><td>0.057 USD</td><td>0.084 USD</td><td>0.051 USD</td></tr>
+</tbody></table></div>
+<p>The first two columns use the same cases. The last column uses new cases, and the single prompt did not run on them. The single prompt received evidence that the project's code had already prepared, so it is a strong comparison.</p>
+
+<h2>Three design decisions and what they cost</h2>
+<h3>Code checks the numbers, and AI does not</h3>
+<p>Every number needs a source that code can look up. In a separate test, the checker blocked 20 of 20 planted errors. The cost is false alarms. It would have blocked 10 of the 56 drafts from the single prompt, and most of those had only a harmless phrase.</p>
+<h3>The system refuses when the detector is unsure</h3>
+<p>It gives no explanation when the detector's top probability is below 0.76. On the validation data, this refused 152 of 1,121 flagged approaches. The analyst has to review those without help.</p>
+<h3>Only the review page ran on Azure</h3>
+<p>The detector and the agent ran on one computer, which kept the estimated Azure cost at about 0.17 USD a day. The cost of this choice is that the project does not show the whole system running in the cloud. The page was tested on Azure and deleted the same day.</p>
+
+<h2>What did not work</h2>
+<ul>
+<li><strong>The search for similar crew reports missed its target.</strong> It found the right report in the first five results for 51 percent of 500 test questions. The target was 80 percent.</li>
+<li><strong>The AI grader could not replace a person.</strong> On 10 drafts, it chose the same decision as the human grader 2 times. Chance alone would give about 4.4.</li>
+<li><strong>The human check was small.</strong> The plan was 50 graded drafts. One person graded 10, and that person built the project.</li>
+<li><strong>The first Azure launch had a security fault.</strong> The page was online for a short time before the sign in was active. A test request read the queue in that time. No decision had been stored yet. The launch script now keeps the page offline until the sign in works.</li>
+<li><strong>Some of NASA's labels look wrong.</strong> All 2,036 approaches by one aircraft in 2001 and 2002 are labeled speed high, at normal speeds. The project left that aircraft out of training.</li>
+</ul>
+
+<h2>Data credits</h2>
+<p>The recordings are the <a href="https://c3.ndc.nasa.gov/dashlink/resources/1018/">four class approach data on NASA DASHlink</a>. The crew reports come from the <a href="https://asrs.arc.nasa.gov/">Aviation Safety Reporting System</a>. Those reports are voluntary and unverified, and they cannot show how often something happens. The repository contains neither data set.</p>
+<p>NASA and the reporting system did not take part in this project and do not endorse it. No employer took part in it either.</p>
+</main>
+<footer>Built by Manisha Shah with Claude Code. This is a research demo and not an operational aviation tool.</footer>
+</body></html>
