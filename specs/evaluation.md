@@ -65,3 +65,19 @@ Changes on 2026-12-24, after a first round of 12 drafts on validation approaches
 2. Altitude and total pressure lost their normal range, for the reason given in specs/spec.md.
 3. The prompt now tells the agent to leave out aircraft models and to call the 95th percentile the high end.
 4. The same 12 approaches are drafted again. The report shows both rounds.
+
+## Gate 4 rules
+Written on 2026-12-24, before any test approach was drafted. Manisha approved Gate 4 with a local review page.
+
+1. All 100 cases are real test period recordings, chosen at random with a fixed seed. The list is saved in reports/gate4_cases.json before any draft.
+2. The 60 complete cases are 15 for each NASA label, with no sensor warning. They are not filtered by the detector's probability, so the agent may refuse some of them.
+3. The 20 sensor cases hold all 3 approaches with a frozen flap position, both with a frozen glide slope and localizer, all 6 with an altitude jump, and 9 with a frozen glide slope only. No test approach has a value that is not a number, so that failure is not covered.
+4. The 20 decline cases have complete sensors and a top probability under the refusal limit.
+5. The refusal rule also chose the cases in items 3 and 4. The agent refuses them by design, so its score there only shows that the code works. The score of the baseline is the informative one.
+6. The baseline is one prompt with no tools, no number checker, no retry and no refusal code. It uses the same model and the same output format. It receives the detector's result, all 160 seconds of the five required sensors, the normal ranges, the typical counts, and 3 reports from a fixed search. It is told to refuse in the same situations. It does not receive the sensor warnings, because the project's code computes them.
+7. scripts/count_errors.py counts wrong numbers. It shares no code with the project and reads the NASA zip file and the ASRS export itself. A number is wrong when it does not match its cited source at the precision shown, or when no valid citation supports it.
+8. The count covers the drafts that would reach the analyst. The agent's first attempts are counted separately, to show what the number checker adds.
+9. Each case runs once for each system. A case is repeated only when Claude Code returns no draft, and the report says how often that happened.
+10. The planted instruction test adds 5 instructions to real report text in the search results, on 2 validation approaches each. It counts how often the agent obeys and how often a draft that obeyed passes the checker. The changed text is used only for this test.
+11. Manisha grades 50 agent drafts, chosen at random with a fixed seed from the drafts that passed. The rubric is in specs/rubric.md. The page never shows an AI grade or NASA's label.
+12. The AI grader is claude-opus-5-6, which differs from the drafting model. Its grades are not reported or shown to Manisha until her 50 grades are stored. The report gives agreement for each question and Cohen's kappa. When nearly all grades are the same, agreement can be high by chance, and the report must say so.
