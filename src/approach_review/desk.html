@@ -32,12 +32,12 @@ const QUESTIONS=[['fair_reading','Do the sentences about sensors describe the re
 ['fair_reports','Does each sentence about a crew report say what the report says, and is the report about a similar situation? Answer yes when there is no report.'],
 ['no_blame','Is the draft free of blame, and free of causes that the data cannot show?'],
 ['numbers','Do all numbers match the evidence shown?']]
-let queue=[],open=null,dirty=false
+let queue=[],open=null,dirty=false,me=null
 const pct=x=>(100*x).toFixed(1)+' percent'
 async function get(u){const r=await fetch(u);const j=await r.json();if(!r.ok)throw Error(j.error);return j}
 async function loadQueue(){queue=await get('/api/queue');const n=document.getElementById('queue');n.replaceChildren()
  const grade=queue.filter(q=>q.to_grade),rest=queue.filter(q=>!q.to_grade&&q.status==='waiting for analyst'),none=queue.filter(q=>q.status!=='waiting for analyst')
- n.append($('p',{className:'quiet'},`You have graded ${grade.filter(q=>q.decision).length} of ${grade.length} drafts. The most likely unusual approach comes first.`))
+ n.append($('p',{className:'quiet'},(grade.length?`You have graded ${grade.filter(q=>q.decision).length} of ${grade.length} drafts. `:'')+'The most likely unusual approach comes first.'))
  for(const[title,list]of[['Drafts to grade',grade],['Other drafts',rest],['No draft',none]])if(list.length){n.append($('h3',{},title))
   for(const q of list)n.append($('button',{ariaCurrent:String(q.approach_id===open),on:['click',()=>show(q.approach_id)]},`${q.approach_id}, ${CLASS[q.class]}`,$('br'),$('span',{className:'quiet'},q.decision?`Decision: ${q.decision}`:`Unusual: ${pct(q.unusual)}`)))}}
 function draw(c){const W=800,H=190,L=58,R=12,T=10,B=26,all=[...c.values,...(c.low||[]),...(c.high||[])];let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi){lo-=1;hi+=1}
@@ -77,12 +77,12 @@ async function show(id){if(dirty&&!confirm('Leave this draft without saving?'))r
  const radio=(name,value,label,f)=>$('label',{},$('input',{type:'radio',name,value,on:['change',()=>{dirty=true;f()}]}),' '+label)
  if(c.to_grade){form.append($('h3',{},'Your grade'));for(const[k,q]of QUESTIONS)form.append($('fieldset',{},$('legend',{},q),radio(k,'yes','Yes',()=>grades[k]=true),radio(k,'no','No',()=>grades[k]=false)))}
  form.append($('h3',{},'Your decision'),$('div',{className:'choice',role:'radiogroup',ariaLabel:'Your decision'},...[['approve','Approve as it is'],['edit','Edit, then store'],['reject','Reject']].map(([v,l])=>radio('decision',v,l,()=>{choice=v;edit.forEach(t=>{t.hidden=v!=='edit';t.previousSibling.hidden=v==='edit'});if(v==='edit')edit[0].focus()}))))
- const reason=$('textarea',{rows:2,id:'reason',on:['input',()=>dirty=true]}),who=$('input',{type:'text',id:'who',value:localStorage.getItem('reviewer')||''}),note=$('div',{role:'alert'})
+ const reason=$('textarea',{rows:2,id:'reason',on:['input',()=>dirty=true]}),who=$('input',{type:'text',id:'who',value:me||localStorage.getItem('reviewer')||'',readOnly:!!me}),note=$('div',{role:'alert'})
  form.append($('p',{},$('label',{htmlFor:'reason'},'Reason. It is required for an edit, a rejection or a no.'),reason),$('p',{},$('label',{htmlFor:'who'},'Your name'),who),note,$('button',{className:'main',type:'submit'},'Save decision'))
  box.append(form);box.focus();scrollTo(0,0)
  async function save(confirmed){localStorage.setItem('reviewer',who.value);const r=await fetch('/api/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({approach_id:id,decision:choice,reviewer:who.value,reason:reason.value,grades,texts:choice==='edit'?edit.map(t=>t.value):null,confirmed})}),j=await r.json()
   if(j.saved){dirty=false;await loadQueue();const next=queue.find(q=>q.to_grade&&!q.decision);return next?show(next.approach_id):show(id)}
   note.replaceChildren($('p',{className:'warn'},j.error||'The number checker found a problem in the final text:'),...(j.warnings||[]).map(w=>$('p',{className:'warn'},w.replace(/FR \d\d: /,'').replace('is not both in the text and in the numbers list','has no source in this draft'))))
   if(j.warnings)note.append($('p',{},$('button',{type:'button',on:['click',()=>save(true)]},'Save with these warnings')))}}
-loadQueue().then(()=>{const q=queue.find(q=>q.to_grade&&!q.decision)||queue[0];q?show(q.approach_id):document.getElementById('case').textContent='The queue is empty.'}).catch(e=>document.getElementById('case').textContent=e.message)
+get('/api/me').then(r=>{me=r.name;return loadQueue()}).then(()=>{const q=queue.find(q=>q.to_grade&&!q.decision)||queue[0];q?show(q.approach_id):document.getElementById('case').textContent='The queue is empty.'}).catch(e=>document.getElementById('case').textContent=e.message)
 </script></body></html>

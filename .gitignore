@@ -18,3 +18,5 @@ video/out/
 *.egg-info/
 logs/
 data/reviews/
+data/cloud/
+data/cloud_build/

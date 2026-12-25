@@ -45,7 +45,7 @@ Pass when: The checker blocks every draft in a planted set of 20 wrong numbers.
 Pass when: The comparison table and the failure list are committed.
 
 ## Gate 5: Azure deployment
-0. [ ] T500 Agree with Manisha on which Azure services are needed, the region and the budget. Create the budget alert first.
+0. [x] T500 Agree with Manisha on which Azure services are needed, the region and the budget. Create the budget alert first.
 1. [ ] T501 Write Bicep for every resource, with managed identity and no stored keys.
 2. [ ] T502 Add Entra ID sign in and Application Insights.
 3. [ ] T503 Run live checks and save the evidence.

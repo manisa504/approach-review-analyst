@@ -8,6 +8,7 @@ import re
 import sqlite3
 import threading
 from collections import Counter
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,6 +20,8 @@ STORE = ROOT / "data" / "reviews" / "reviews.sqlite"
 PAGE = Path(__file__).with_name("desk.html")
 QUESTIONS = ["fair_reading", "explains_flag", "fair_reports", "no_blame", "numbers"]
 SHOWN = ["airspeed", "glideslope", "flap_position"]
+COLUMNS = ["approach_id", "decision", "original", "final", "reviewer", "time", "reason", "warnings", "grades"]
+PACKED = {"original", "final", "warnings", "grades"}
 TABLES = """
 CREATE TABLE IF NOT EXISTS cases (approach_id INTEGER PRIMARY KEY, unusual REAL NOT NULL, to_grade INTEGER NOT NULL,
     review TEXT NOT NULL);
@@ -81,7 +84,7 @@ class Store:
     def decision(self, approach_id):
         with self.lock:
             row = self.db.execute("SELECT * FROM decisions WHERE approach_id = ?", (approach_id,)).fetchone()
-        return row and {k: json.loads(row[k]) if k in ("original", "final", "warnings", "grades") else row[k] for k in row.keys()}
+        return row and {k: json.loads(row[k]) if k in PACKED else row[k] for k in row.keys()}
 
     def decide(self, approach_id, decision, reviewer, texts=None, grades=None, reason="", confirmed=False):
         """Check the final text again and store the decision. A mismatch needs a second confirmation."""
@@ -106,11 +109,15 @@ class Store:
         warnings = [] if decision == "reject" else checker.check(final, approach_id, found)
         if warnings and not confirmed:
             return {"saved": False, "warnings": warnings}
-        with self.lock, self.db:
-            self.db.execute("INSERT INTO decisions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (
-                approach_id, decision, json.dumps(review["draft"]), json.dumps(final), reviewer,
-                datetime.now(timezone.utc).isoformat(timespec="seconds"), reason, json.dumps(warnings), json.dumps(grades)))
+        self.write({"approach_id": approach_id, "decision": decision, "original": review["draft"], "final": final,
+                    "reviewer": reviewer, "time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "reason": reason,
+                    "warnings": warnings, "grades": grades})
         return {"saved": True, "warnings": warnings}
+
+    def write(self, record):
+        row = [record[k] if k not in PACKED else json.dumps(record[k]) for k in COLUMNS]
+        with self.lock, self.db:
+            self.db.execute("INSERT INTO decisions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", row)
 
 
 def chart(approach_id, variable, seconds):
@@ -135,9 +142,9 @@ def facts(claim, approach_id):
 def page_case(store, approach_id):
     """Everything that the page shows. It leaves out NASA's label and any AI grade."""
     review, to_grade = store.case(approach_id)
-    s = evidence.summary(approach_id)
+    place = evidence.sources()[1].loc[approach_id]
     out = {"approach_id": approach_id, "status": review["status"], "reason": review.get("reason"), "to_grade": to_grade,
-           "airport": s["arrival_airport"], "runway": s["arrival_runway"], "detector": review["detector"], "claims": []}
+           "airport": place.arrival_airport, "runway": place.arrival_runway, "detector": review["detector"], "claims": []}
     cited = {v: set() for v in SHOWN}
     for c in review.get("draft", {}).get("claims", []):
         for citation in c["citations"]:
@@ -153,10 +160,12 @@ def page_case(store, approach_id):
     return out
 
 
-def serve(store, port=8765):
+def serve(store, port=8765, public=None, watch=lambda method, route: nullcontext({})):
+    """Serve the page to this computer only, or behind Azure sign in when public holds the web address of the page."""
     class Handler(BaseHTTPRequestHandler):
         def send(self, body, kind="application/json", code=200):
             body = body if isinstance(body, bytes) else json.dumps(body).encode()
+            self.seen["code"] = code
             self.send_response(code)
             for k, v in {"Content-Type": f"{kind}; charset=utf-8", "Content-Length": len(body), "Cache-Control": "no-store",
                          "X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff"}.items():
@@ -166,15 +175,34 @@ def serve(store, port=8765):
 
         def local(self):
             """Other websites open in the same browser must not read or save anything."""
-            hosts = {f"{h}:{self.server.server_address[1]}" for h in ("127.0.0.1", "localhost")}
+            hosts = {public} if public else {f"{h}:{self.server.server_address[1]}" for h in ("127.0.0.1", "localhost")}
             host, origin = self.headers.get("Host"), self.headers.get("Origin")
-            return host in hosts and origin in (None, f"http://{host}")
+            return host in hosts and origin in (None, f"{'https' if public else 'http'}://{host}")
+
+        def user(self):
+            """Azure sets this header after sign in and refuses it from outside. On this computer there is no sign in."""
+            return self.headers.get("X-MS-CLIENT-PRINCIPAL-NAME", "").strip() if public else None
+
+        def answer(self, run):
+            route = re.sub(r"\d+", "{id}", self.path) if re.fullmatch(r"/|/api/(queue|me|decide|case/\d+)", self.path) else "other"
+            with watch(self.command, route) as self.seen:
+                if public and not self.user():
+                    return self.send({"error": "Sign in first."}, code=401)
+                run()
 
         def do_GET(self):
+            self.answer(self.get)
+
+        def do_POST(self):
+            self.answer(self.post)
+
+        def get(self):
             if not self.local():
                 return self.send({"error": "Refused."}, code=403)
             if self.path == "/":
                 return self.send(PAGE.read_bytes(), "text/html")
+            if self.path == "/api/me":
+                return self.send({"name": self.user()})
             if self.path == "/api/queue":
                 return self.send(store.queue())
             if m := re.fullmatch(r"/api/case/(\d+)", self.path):
@@ -184,7 +212,7 @@ def serve(store, port=8765):
                     return self.send({"error": str(error)}, code=404)
             self.send({"error": "Not found."}, code=404)
 
-        def do_POST(self):
+        def post(self):
             if not self.local() or self.headers.get("Content-Type") != "application/json" or self.path != "/api/decide":
                 return self.send({"error": "Refused."}, code=403)
             try:
@@ -192,14 +220,14 @@ def serve(store, port=8765):
                 if size > 100_000:
                     raise ValueError("The text is too long.")
                 b = json.loads(self.rfile.read(size))
-                self.send(store.decide(int(b["approach_id"]), b.get("decision"), b.get("reviewer"), b.get("texts"),
+                self.send(store.decide(int(b["approach_id"]), b.get("decision"), self.user() or b.get("reviewer"), b.get("texts"),
                                        b.get("grades"), b.get("reason"), b.get("confirmed") is True))
             except (ValueError, KeyError, TypeError, AttributeError) as error:
                 self.send({"error": str(error)}, code=400)
 
         def log_message(self, *args):
             pass
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return ThreadingHTTPServer(("0.0.0.0" if public else "127.0.0.1", port), Handler)
 
 
 if __name__ == "__main__":
