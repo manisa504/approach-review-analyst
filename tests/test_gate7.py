@@ -41,7 +41,7 @@ def test_t701_other_results_match_the_reports():
 
 
 def test_t702_problem_then_result_then_diagrams():
-    order = ["still has to find out why", "3 of 56", "img/decisions.png", "img/system.png", "img/delivery.png",
+    order = ["still has to find out why", "3 of 56", "img/diagrams/decisions.png", "img/diagrams/system.png", "img/diagrams/delivery.png", "What the system had to do",
              "simpler methods", "Three design decisions", "What did not work", "Data credits"]
     places = [HTML.index(s) for s in order]
     assert places == sorted(places)
@@ -51,5 +51,40 @@ def test_t702_problem_then_result_then_diagrams():
 def test_t703_links_and_images():
     assert "https://approach-review-analyst.vercel.app" in HTML
     assert "https://github.com/manisa504/approach-review-analyst" in HTML
-    for name in re.findall(r'(?:src|href)="((?!https:)[^"]+)"', HTML):
+    for name in re.findall(r'(?:src|href|poster)="((?!https:|#)[^"]+)"', HTML) + re.findall(r"url\((fonts/[^)]+)\)", HTML):
         assert (ROOT / "site" / name).is_file()
+
+
+def test_t704_dots_and_counts_match_the_audit():
+    counts = json.loads((ROOT / "reports" / "gate0.json").read_text())["class_counts"]
+    order = [counts[k] for k in ("nominal", "speed_high", "path_high", "flaps_late")]
+    assert f"counts=[{','.join(map(str, order))}]" in HTML and f"Uint8Array({sum(order)})" in HTML
+    for name, n in zip(("Normal", "Speed high", "Path high", "Flaps late"), order):
+        assert f"{name}, {n:,}" in TEXT
+
+
+def test_t704_every_diagram_is_in_the_drawio_file_and_on_both_pages():
+    names = re.findall(r'<diagram id="(\w+)"', (ROOT / "architecture" / "approach.drawio").read_text())
+    readme = (ROOT / "README.md").read_text()
+    assert len(names) == 9 and all(f"img/diagrams/{n}.png" in HTML and f"site/img/diagrams/{n}.png" in readme for n in names)
+
+
+def test_t704_every_requirement_is_reported():
+    spec = set(re.findall(r"FR \d\d", (ROOT / "specs" / "spec.md").read_text()))
+    readme = (ROOT / "README.md").read_text()
+    assert spec and all(r in TEXT and r in readme for r in spec)
+
+
+def test_t704_generated_pictures_are_labeled():
+    assert HTML.count("AI generated picture") == len(set(re.findall(r"img/(art-\w+)\.jpg", HTML))) and "footage is AI generated" in TEXT
+
+
+def test_t705_readme_results_match_the_reports():
+    readme = (ROOT / "README.md").read_text()
+    for run in (G4["agent"], G4["baseline"], G4["second_run_after_the_repair"]):
+        assert "{count} of {of}".format(**run["delivered_drafts_with_a_wrong_number"]) in readme
+    for d in G1["detectors"].values():
+        assert f"{d['macro_f1']:.3f}" in readme
+    assert "not an operational aviation tool" in readme and "do not endorse" in readme
+    for name in re.findall(r'(?:src|href)="((?!https:|#)[^"]+)"|\]\(((?!https:|#)[^)]+)\)', readme):
+        assert (ROOT / (name[0] or name[1])).exists(), name

@@ -4,102 +4,190 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Approach Review Analyst</title>
 <meta name="description" content="A research demo that flags unusual aircraft approaches, explains each one with sensor evidence, and waits for a safety analyst to sign off.">
+<meta property="og:title" content="Approach Review Analyst"><meta property="og:description" content="A dashboard can flag an unusual landing approach. The analyst still has to find out why."><meta property="og:image" content="https://manisa504.github.io/approach-review-analyst/img/poster.jpg">
 <link rel="icon" href="icon.svg">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--soft:#f4f5f7;--line:#d9dce1;--ink:#191919;--ink2:#5f6368;--blue:#1f6fd0;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#17191c;--soft:#22252a;--line:#3a3e45;--ink:#efefef;--ink2:#a6abb3;--blue:#6aa9f4;--on:#17191c}}
-*{box-sizing:border-box}
-body{margin:0;font:18px/1.6 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-header,main,footer{max-width:800px;margin:0 auto;padding:0 20px}
-header{padding-top:64px}footer{padding-top:20px;padding-bottom:48px;border-top:1px solid var(--line);color:var(--ink2);font-size:15px}
-h1{font-size:clamp(32px,6vw,46px);line-height:1.12;margin:0 0 18px;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:28px;line-height:1.25;margin:64px 0 12px;text-wrap:balance}h3{font-size:19px;margin:28px 0 4px}
-p{margin:0 0 16px}a{color:var(--blue)}.name{color:var(--ink2);margin:0 0 10px}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 32px}
-.links a{display:flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--blue);border-radius:8px;font-weight:600;text-decoration:none}
-.links a:first-child{background:var(--blue);color:var(--on)}
-figure{margin:28px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
-figcaption{color:var(--ink2);font-size:15px;margin-top:8px}
-figure video{display:block;width:100%;height:auto;border-radius:10px;background:#10141a}
-.wide{width:min(1120px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%)}
-.scroll{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
-svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font-size:15px}svg .q{fill:var(--ink2);font-size:13px}
-.grid{stroke:var(--line)}.range{stroke:var(--blue);stroke-width:2}.dot{fill:var(--blue);stroke:var(--bg);stroke-width:2}
-ol li,ul li{margin-bottom:12px}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-@media(max-width:600px){header{padding-top:36px}svg text{font-size:21px}svg .q{font-size:19px}h2{margin-top:48px}}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0c1626;--panel:#14243b;--line:#2c4160;--ink:#eef3f8;--ink2:#a9bacd;--amber:#f79432;--ice:#8fd8f5;--rose:#e87fb4;--quiet:#2b4362}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font:400 19px/1.6 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,88px);margin:0 0 20px;max-width:9.4em}h2{font-size:clamp(34px,4.4vw,56px);margin:0 0 20px;max-width:18em}
+h3{font-size:22px;line-height:1.3;margin:0 0 6px;font-weight:600}p{margin:0 0 18px;max-width:66ch}strong{font-weight:600}a{color:var(--ice)}
+section,footer,.hero{padding:clamp(56px,8vw,112px) max(20px,calc((100vw - 1200px)/2))}
+.hero{padding-top:90px;position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:56px;isolation:isolate;overflow:hidden}
+.hero video,.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg),transparent 22%),linear-gradient(90deg,rgba(9,17,30,.88),rgba(9,17,30,.6) 38%,transparent 72%)}
+.hero p{font-size:clamp(19px,1.7vw,23px);max-width:33em}.who{position:absolute;top:26px;font-size:18px!important;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 22px}
+.links a,.links button{display:flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid var(--ice);border-radius:6px;font:600 18px Barlow,sans-serif;color:var(--ink);background:rgba(12,22,38,.55);text-decoration:none;cursor:pointer}
+.links a:first-child{background:var(--amber);border-color:var(--amber);color:#1c1204}.links a:hover,.links button:hover{border-color:var(--ink)}
+.note,figcaption,.ai{color:var(--ink2);font-size:16px}.hero .note{font-size:16px;margin:0}
+.split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,80px);align-items:center}.split img{width:100%;height:auto;aspect-ratio:1.15;object-fit:cover;object-position:35% 50%;border-radius:8px;display:block}
+.ask{list-style:none;padding:0;margin:26px 0}.ask li{border-top:1px solid var(--line);padding:14px 0;font-weight:600;font-size:21px}
+canvas{display:block;width:100%;aspect-ratio:2.4;margin:36px 0 20px}.key{display:flex;flex-wrap:wrap;gap:8px 28px;list-style:none;padding:0;margin:0 0 20px;font-size:17px}
+.sw{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:9px;background:var(--quiet)}.flaps-late{background:var(--amber)}.speed-high{background:var(--ice)}.path-high{background:var(--rose)}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}.kinds video{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:18px;background:#172846}.kinds .count{color:var(--ink2);font-size:16px}
+.photo{position:relative;isolation:isolate;overflow:hidden}.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,22,38,.96) 25%,rgba(12,22,38,.62) 65%,rgba(12,22,38,.35))}
+.versus{display:flex;flex-wrap:wrap;gap:20px clamp(32px,6vw,96px);margin:28px 0 32px}.versus p{margin:0;font-size:18px;color:var(--ink2)}.big{display:block;font-size:clamp(96px,15vw,208px);line-height:.95;color:var(--ink)}.wrong .big{color:var(--amber)}
+.limit{border-left:3px solid var(--amber);padding-left:20px}
+figure{margin:32px 0 0}figure video{display:block;width:100%;height:auto;border-radius:8px;background:#000}figcaption{margin-top:12px;max-width:80ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:0;margin:36px 0 0;list-style:none;counter-reset:s}.steps li{counter-increment:s;border-top:2px solid var(--amber);padding-top:16px}.steps li::before{content:counter(s);font:600 34px/1 "Barlow Condensed";color:var(--amber);display:block;margin-bottom:10px}.steps p{font-size:18px;margin:0}
+.dia a{display:block;background:#fff;border-radius:8px;overflow:hidden;cursor:zoom-in}.dia img{display:block;width:100%;height:auto}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;align-items:start}.gallery .full{grid-column:1/-1}
+.shot img{display:block;width:100%;height:auto;border-radius:8px}
+.scroll{overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;font-size:18px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}thead th{color:var(--ink2);font-size:16px}
+.reqs th span{display:block;color:var(--amber);font-size:15px}.reqs th[scope]{width:27%}
+.chart{background:var(--panel);border-radius:8px;padding:clamp(16px,3vw,40px)}svg{display:block;width:100%;height:auto}svg text{fill:var(--ink);font-size:15px}svg .q{fill:var(--ink2);font-size:13px}.grid{stroke:var(--line)}.range{stroke:var(--ice);stroke-width:2}.dot{fill:var(--ice);stroke:var(--panel);stroke-width:2}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}.fails{columns:2;column-gap:64px;list-style:none;padding:0;margin:32px 0 0}.fails li{break-inside:avoid;border-top:1px solid var(--line);padding:18px 0 22px}.fails strong{display:block;font-size:21px;margin-bottom:4px}
+.alt{background:var(--panel)}.alt .chart{background:var(--bg)}footer{border-top:1px solid var(--line);color:var(--ink2);font-size:16px;padding-top:36px;padding-bottom:48px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#fff;overflow:auto}dialog img{display:block;width:max(100%,1200px);height:auto}dialog button{position:fixed;top:14px;right:14px;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#0c1626;color:#fff;font:600 17px Barlow,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media(max-width:900px){.split,.three,.fails{grid-template-columns:1fr;columns:1}.kinds,.steps,.gallery{grid-template-columns:1fr}.photo::after{background:rgba(12,22,38,.82)}.hero::after{background:linear-gradient(0deg,var(--bg),rgba(9,17,30,.62) 60%,rgba(9,17,30,.3))}canvas{aspect-ratio:1.1}svg text{font-size:27px}svg .q{font-size:24px}
+.reqs table,.reqs tbody,.reqs tr,.reqs th,.reqs td{display:block;width:auto!important;padding-right:0}.reqs thead{display:none}.reqs th,.reqs td{border:0;padding:4px 0}.reqs tr{border-top:1px solid var(--line);padding:18px 0}.reqs td:last-child{color:var(--ink2)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-<p class="name">Approach Review Analyst, by Manisha Shah</p>
+<header class="hero">
+<video muted loop playsinline autoplay preload="auto" poster="img/hero.jpg" src="img/hero.mp4" data-loop aria-hidden="true"></video>
+<p class="who">Approach Review Analyst</p>
 <h1>A dashboard can flag an unusual landing approach. The analyst still has to find out why.</h1>
-<p>An airline records its flights. A safety analyst may have thousands of recorded approaches and a few hours. A flag says that one of them was unusual. It does not say which reading was unusual, how far it was from normal, or whether crews have reported the same situation before.</p>
-<p>This project answers those three questions. It flags an approach and drafts an explanation in which every number links to a sensor reading. The draft then waits for a person to approve, edit or reject it.</p>
-<div class="links"><a href="https://approach-review-analyst.vercel.app">Try the demo</a><a href="https://github.com/manisa504/approach-review-analyst">Read the code and reports</a></div>
-<p class="name">This is a research demo and not an operational aviation tool.</p>
+<p>This project flags the approach and drafts an explanation. Every number in the draft links to a sensor reading. A person then approves, edits or rejects it.</p>
+<div class="links"><a href="#film">Watch the two minute film</a><a href="https://approach-review-analyst.vercel.app">Try the demo</a><a href="https://github.com/manisa504/approach-review-analyst">Read the code</a><button id="pause" type="button" hidden></button></div>
+<p class="note">By Manisha Shah. This is a research demo and not an operational aviation tool. The aircraft footage is AI generated.</p>
 </header>
 <main>
-<figure class="wide"><img src="img/demo.png" width="2240" height="1520" alt="The demo shows a list of six cases and one open draft. The number checker has blocked the draft because one number does not match its reading."><figcaption>The demo blocks a draft with a wrong number. The demo uses synthetic sensor traces. The results on this page come from real NASA recordings.</figcaption></figure>
+<section class="split">
+<div><h2>Thousands of flights, and a few hours to review them</h2>
+<p>An airline records its flights. A safety analyst may have thousands of recorded approaches and only a few hours. The dashboard marks one of them as unusual and stops there. The analyst still has three questions:</p>
+<ul class="ask"><li>Which reading was unusual?</li><li>How far was it from normal, and for how long?</li><li>Have crews reported the same situation before?</li></ul>
+<p>An AI can write those answers in seconds. It can also write a wrong number that looks right, and an analyst who trusts it would carry the mistake into the review. This project had to solve both problems.</p></div>
+<figure><img loading="lazy" src="img/art-analyst.jpg" width="1920" height="1078" alt="An analyst sits alone at a desk at dusk. A runway is visible through the window."><figcaption>AI generated picture.</figcaption></figure>
+</section>
 
+<section class="alt">
+<h2>Each dot is one recorded approach</h2>
+<p>NASA published 99,837 recorded approaches by regional jets. Each recording holds 160 seconds of 20 sensor readings. NASA labeled about 10 percent of them as unusual, in three types.</p>
+<canvas id="dots" role="img" aria-label="A field of 99,837 dots. 89,663 are normal, 7,013 are speed high, 2,207 are path high and 954 are flaps late."></canvas>
+<ul class="key"><li><i class="sw"></i>Normal, 89,663</li><li><i class="sw speed-high"></i>Speed high, 7,013</li><li><i class="sw path-high"></i>Path high, 2,207</li><li><i class="sw flaps-late"></i>Flaps late, 954</li></ul>
+<p class="note">The counts are real. The position of each dot is random.</p>
+<div class="kinds">
+<article><video muted loop playsinline preload="none" width="960" height="540" poster="img/speed-high.jpg" src="img/speed-high.mp4" data-loop aria-label="Animation of an approach labeled speed high"></video><h3><i class="sw speed-high"></i>Speed high</h3><p>The aircraft flew faster than expected on the way down.</p><p class="count">7,013 recordings</p></article>
+<article><video muted loop playsinline preload="none" width="960" height="540" poster="img/path-high.jpg" src="img/path-high.mp4" data-loop aria-label="Animation of an approach labeled path high"></video><h3><i class="sw path-high"></i>Path high</h3><p>The aircraft was above the expected path to the runway.</p><p class="count">2,207 recordings</p></article>
+<article><video muted loop playsinline preload="none" width="960" height="540" poster="img/flaps-late.jpg" src="img/flaps-late.mp4" data-loop aria-label="Animation of an approach labeled flaps late"></video><h3><i class="sw flaps-late"></i>Flaps late</h3><p>The crew extended the wing flaps later than expected. Flaps let the wing carry the aircraft at a lower speed.</p><p class="count">954 recordings</p></article>
+</div>
+<p class="note">Manisha made these animations in Blender. NASA's documentation does not say how it assigned the labels, so these descriptions are plain language and not NASA's definitions.</p>
+</section>
+
+<section class="photo"><img loading="lazy" src="img/art-recorder.jpg" alt="">
 <h2>The checker approved a wrong number</h2>
-<p>For approach 33621, the AI wrote that the glide slope reading was outside its normal range for 49 seconds. The recording says 48.</p>
-<p>The project has a checker, written in ordinary code, that blocks any draft with a wrong number. It let this one through. The checker and the tool that supplied the reading shared the same rounding error, so the checker confirmed the mistake.</p>
-<p>A separate counting script found it. In the first test, 3 of 56 drafts had a wrong number. After the repair, 0 of 55 drafts on new approaches had one.</p>
-<p><strong>The limit of this result:</strong> zero in 55 still allows a true error rate of up to about 6 percent. A single AI prompt with no tools and no checker had a wrong number in 2 of 56 drafts on the first test. These tests do not show that the full system writes more accurate drafts. They show that each number can be traced to its source.</p>
+<p>The project has a checker, written in ordinary code, that blocks any draft with a wrong number. For approach 33621, it let one through.</p>
+<div class="versus"><p class="wrong"><span class="big">49</span>seconds outside the normal range, in the draft</p><p><span class="big">48</span>seconds, in the recording</p></div>
+<p>The checker and the tool that supplied the reading shared the same rounding error, so the checker confirmed the mistake. A separate counting script found it. In the first test, 3 of 56 drafts had a wrong number. After the repair, 0 of 55 drafts on new approaches had one.</p>
+<p class="limit"><strong>The limit of this result:</strong> zero in 55 still allows a true error rate of up to about 6 percent. A single AI prompt with no tools and no checker had a wrong number in 2 of 56 drafts on the first test. These tests do not show that the full system writes more accurate drafts. They show that each number can be traced to its source.</p>
+<p class="ai">AI generated picture.</p>
+</section>
 
+<section id="film">
 <h2>Watch the two minute film</h2>
-<figure class="wide"><video controls preload="none" playsinline width="1920" height="1080" poster="img/poster.jpg" src="approach.mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English captions file"></video><figcaption>The first minute explains flaps late, speed high and path high. The second minute shows the project. Captions are part of the picture. Manisha made the explainer in Blender. The voice, the music and the two realistic aircraft shots were generated with AI.</figcaption></figure>
+<figure><video controls preload="none" playsinline width="1920" height="1080" poster="img/poster.jpg" src="approach.mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English captions file"></video><figcaption>The first minute explains flaps late, speed high and path high. The second minute shows the project. Captions are part of the picture. Manisha made the explainer in Blender. The voice, the music and the two realistic aircraft shots were generated with AI.</figcaption></figure>
+</section>
 
-<h2>What counts as unusual</h2>
-<p>NASA published 99,837 recorded approaches by regional jets. Each recording holds 160 seconds of 20 sensor readings, and NASA labeled each one as normal or as one of these types:</p>
-<ul>
-<li><strong>Speed high:</strong> the aircraft flew faster than expected on the way down.</li>
-<li><strong>Path high:</strong> the aircraft was above the expected path to the runway.</li>
-<li><strong>Flaps late:</strong> the crew extended the wing flaps for landing later than expected. Flaps let the wing carry the aircraft at a lower speed.</li>
-</ul>
-<p>NASA's documentation does not say how it assigned the labels. The descriptions above are plain language and not NASA's definitions.</p>
+<section class="alt">
+<h2>Code compares, AI proposes, and a person decides</h2>
+<ol class="steps"><li><h3>Find</h3><p>A trained detector scores each approach and picks out the unusual ones.</p></li><li><h3>Explain</h3><p>An AI agent asks for evidence through four read only tools and writes a draft with a source for each claim.</p></li><li><h3>Check</h3><p>Python code compares each number with its source. If the evidence is weak or a sensor is missing, the system refuses and gives the reason.</p></li><li><h3>Decide</h3><p>A safety analyst approves, edits or rejects the draft. Nothing is saved before that.</p></li></ol>
+<figure class="dia "><a href="img/diagrams/decisions.png"><img loading="lazy" src="img/diagrams/decisions.png" width="1600" height="760" alt="Decision flow diagram. Python code loads the readings and checks every number. AI models score the approach and write the draft. A safety analyst decides. A failed draft gets one retry and is then blocked."></a><figcaption><strong>Decision flow.</strong> Python code loads the readings and checks every number. AI models score the approach and write the draft. A safety analyst decides. A failed draft gets one retry and is then blocked.</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="img/demo.png" width="2240" height="1520" alt="The demo shows a list of six cases and one open draft. The number checker has blocked the draft because one number does not match its reading."><figcaption>The <a href="https://approach-review-analyst.vercel.app">public demo</a> blocks a draft with a wrong number. The demo uses synthetic sensor traces. The results on this page come from real NASA recordings.</figcaption></figure>
+</section>
 
-<h2>How it works</h2>
-<p>A trained detector picks out unusual approaches. An AI agent then asks for evidence through four read only tools and writes a draft. Python code compares each number with its source. If the evidence is weak or a sensor is missing, the system refuses to explain and gives the reason.</p>
-<figure class="wide"><a href="img/decisions.png"><img loading="lazy" src="img/decisions.png" width="3086" height="1182" alt="Decision diagram. Python code loads readings, compares them with the normal range and checks every number. AI models score the approach and write the draft. A safety analyst reads it and approves, edits or rejects."></a><figcaption>Who decides at each step. A failed draft gets one retry and is then blocked. Select a diagram to open it at full size.</figcaption></figure>
-<figure class="wide"><a href="img/system.png"><img loading="lazy" src="img/system.png" width="2366" height="1468" alt="System diagram. The data, detector, agent and checker run on one computer. The review page ran on Azure with sign in, storage and monitoring, and was then deleted."></a><figcaption>What ran on the computer and what ran on Azure.</figcaption></figure>
-<figure class="wide"><a href="img/delivery.png"><img loading="lazy" src="img/delivery.png" width="2784" height="1144" alt="Delivery diagram. Claude Code builds one stage at a time from the specification. Manisha approves each stage before anything is deployed or published."></a><figcaption>How the project was built. Claude Code did the building, and Manisha approved each stage.</figcaption></figure>
+<section>
+<h2>The architecture</h2>
+<p>The detector and the checks ran on one computer. The agent called Claude, which is Anthropic's service. Only the review page ran on Azure, for one day. Select a diagram to open it at full size.</p>
+<div class="gallery">
+<figure class="dia full"><a href="img/diagrams/system.png"><img loading="lazy" src="img/diagrams/system.png" width="1600" height="900" alt="System overview diagram. The numbers show the path of one case, from a recording to a stored decision."></a><figcaption><strong>System overview.</strong> The numbers show the path of one case, from a recording to a stored decision.</figcaption></figure>
+<figure class="dia "><a href="img/diagrams/resources.png"><img loading="lazy" src="img/diagrams/resources.png" width="1600" height="870" alt="Azure resources diagram. The services behind the review page, and how they connect."></a><figcaption><strong>Azure resources.</strong> The services behind the review page, and how they connect.</figcaption></figure>
+<figure class="dia "><a href="img/diagrams/information.png"><img loading="lazy" src="img/diagrams/information.png" width="1600" height="900" alt="Information flow diagram. What crosses each boundary, and what must not cross."></a><figcaption><strong>Information flow.</strong> What crosses each boundary, and what must not cross.</figcaption></figure>
+<figure class="dia "><a href="img/diagrams/lifecycle.png"><img loading="lazy" src="img/diagrams/lifecycle.png" width="1600" height="850" alt="Data lifecycle diagram. Where the data came from, how it changed and when it was deleted."></a><figcaption><strong>Data lifecycle.</strong> Where the data came from, how it changed and when it was deleted.</figcaption></figure>
+<figure class="dia "><a href="img/diagrams/access.png"><img loading="lazy" src="img/diagrams/access.png" width="1600" height="860" alt="Identity and access diagram. Two identities with narrow roles. No keys are stored."></a><figcaption><strong>Identity and access.</strong> Two identities with narrow roles. No keys are stored.</figcaption></figure>
+<figure class="dia "><a href="img/diagrams/sequence.png"><img loading="lazy" src="img/diagrams/sequence.png" width="1600" height="1130" alt="One review, step by step diagram. The messages between the browser, the sign in, the page and the storage."></a><figcaption><strong>One review, step by step.</strong> The messages between the browser, the sign in, the page and the storage.</figcaption></figure>
+<figure class="dia "><a href="img/diagrams/launch.png"><img loading="lazy" src="img/diagrams/launch.png" width="1600" height="810" alt="Launch and teardown diagram. The page stays offline until the sign in works. A script deletes everything afterwards."></a><figcaption><strong>Launch and teardown.</strong> The page stays offline until the sign in works. A script deletes everything afterwards.</figcaption></figure>
+<figure class="dia full"><a href="img/diagrams/delivery.png"><img loading="lazy" src="img/diagrams/delivery.png" width="1600" height="660" alt="Delivery diagram. Claude Code built one stage at a time from the specification. Manisha approved each stage."></a><figcaption><strong>Delivery.</strong> Claude Code built one stage at a time from the specification. Manisha approved each stage.</figcaption></figure>
+</div>
+</section>
 
+<section class="alt reqs">
+<h2>What the system had to do, and how it did</h2>
+<p>The specification came first. It has eight requirements, and each one has tests. The last column includes the results that fell short.</p>
+<table><thead><tr><th>Requirement</th><th>How it was built</th><th>What happened</th></tr></thead><tbody><tr><th scope="row"><span>FR 01</span>Score every approach with a class and a probability.</th><td>LightGBM reads 160 seconds of readings. Three simpler detectors ran on the same data.</td><td>Macro F1 is 0.934 on later flights. Logistic regression reached 0.926, so the gain is not clear.</td></tr><tr><th scope="row"><span>FR 02</span>Give the AI agent evidence only through tools.</th><td>An MCP server offers four read only tools for the summary, the readings, the normal range and similar crew reports.</td><td>The tools work. The report search found the right report for 51 percent of test questions, against a target of 80.</td></tr><tr><th scope="row"><span>FR 03</span>Cite a source for every claim.</th><td>The draft is a list of claims. Each claim must name a sensor reading or a report number.</td><td>The analyst can open the source of each claim.</td></tr><tr><th scope="row"><span>FR 04</span>Block a draft that has a wrong or uncited number.</th><td>Python looks up every number again. A failed draft gets one retry.</td><td>Missed the goal at first: 3 of 56 drafts passed with a wrong number. After the repair it was 0 of 55.</td></tr><tr><th scope="row"><span>FR 05</span>Refuse when the evidence is weak.</th><td>Code refuses before the AI runs if a sensor is missing or the top probability is too low.</td><td>All 20 cases with damaged sensor data were refused.</td></tr><tr><th scope="row"><span>FR 06</span>Never blame a pilot or guess at a cause.</th><td>A phrase list blocks such wording, and the graders check for it.</td><td>Both graders found no blame in 10 of 10 drafts. The phrase list also stops some harmless sentences.</td></tr><tr><th scope="row"><span>FR 07</span>Save nothing without a person.</th><td>The page stores the original, the final text, the reviewer and the time. It checks the numbers again after an edit.</td><td>12 decisions were stored on Azure. An edit can still add a wrong statement that has no number in it.</td></tr><tr><th scope="row"><span>FR 08</span>Compare an AI grader with a person.</th><td>Both used the same written questions. The person graded first.</td><td>They agreed on 2 of 10 decisions, fewer than chance would give. The AI grader cannot replace the person.</td></tr></tbody></table>
+</section>
+
+<section>
 <h2>The simpler methods did well</h2>
 <p>Four detectors scored the same 12,217 approaches, all flown after the ones used for training. The score is macro F1, which averages the result over the four labels. A perfect score is 1.</p>
-<figure><svg viewBox="0 0 760 230" role="img" aria-label="Macro F1 with 95 percent intervals for four detectors. The table below has the same values."><line class="grid" x1="230" x2="230" y1="8" y2="196"/><text class="q" x="230" y="220" text-anchor="middle">0.80</text><line class="grid" x1="387" x2="387" y1="8" y2="196"/><text class="q" x="387" y="220" text-anchor="middle">0.85</text><line class="grid" x1="543" x2="543" y1="8" y2="196"/><text class="q" x="543" y="220" text-anchor="middle">0.90</text><line class="grid" x1="700" x2="700" y1="8" y2="196"/><text class="q" x="700" y="220" text-anchor="middle">0.95</text><g><title>Fixed limits: 0.848, interval 0.833 to 0.862</title><rect x="0" y="10" width="760" height="44" fill="transparent"/><text x="0" y="37">Fixed limits</text><line class="range" x1="333.3" x2="423.8" y1="32" y2="32"/><circle class="dot" cx="379.5" cy="32" r="7"/><text x="379.5" y="20" text-anchor="middle">0.848</text></g><g><title>Small decision trees: 0.886, interval 0.873 to 0.898</title><rect x="0" y="57" width="760" height="44" fill="transparent"/><text x="0" y="84">Small decision trees</text><line class="range" x1="459.1" x2="536.5" y1="79" y2="79"/><circle class="dot" cx="498.6" cy="79" r="7"/><text x="498.6" y="67" text-anchor="middle">0.886</text></g><g><title>Logistic regression: 0.926, interval 0.914 to 0.937</title><rect x="0" y="104" width="760" height="44" fill="transparent"/><text x="0" y="131">Logistic regression</text><line class="range" x1="587.4" x2="658.9" y1="126" y2="126"/><circle class="dot" cx="624.6" cy="126" r="7"/><text x="624.6" y="114" text-anchor="middle">0.926</text></g><g><title>LightGBM: 0.934, interval 0.923 to 0.944</title><rect x="0" y="151" width="760" height="44" fill="transparent"/><text x="0" y="178">LightGBM</text><line class="range" x1="615.9" x2="681.6" y1="173" y2="173"/><circle class="dot" cx="649.7" cy="173" r="7"/><text x="649.7" y="161" text-anchor="middle">0.934</text></g></svg><figcaption>Dots show the score and lines show the 95 percent interval. The scale starts at 0.80.</figcaption></figure>
+<figure class="chart"><svg viewBox="0 0 760 230" role="img" aria-label="Macro F1 with 95 percent intervals for four detectors. The table below has the same values."><line class="grid" x1="230" x2="230" y1="8" y2="196"/><text class="q" x="230" y="220" text-anchor="middle">0.80</text><line class="grid" x1="387" x2="387" y1="8" y2="196"/><text class="q" x="387" y="220" text-anchor="middle">0.85</text><line class="grid" x1="543" x2="543" y1="8" y2="196"/><text class="q" x="543" y="220" text-anchor="middle">0.90</text><line class="grid" x1="700" x2="700" y1="8" y2="196"/><text class="q" x="700" y="220" text-anchor="middle">0.95</text><g><title>Fixed limits: 0.848, interval 0.833 to 0.862</title><rect x="0" y="10" width="760" height="44" fill="transparent"/><text x="0" y="37">Fixed limits</text><line class="range" x1="333.3" x2="423.8" y1="32" y2="32"/><circle class="dot" cx="379.5" cy="32" r="7"/><text x="379.5" y="20" text-anchor="middle">0.848</text></g><g><title>Small decision trees: 0.886, interval 0.873 to 0.898</title><rect x="0" y="57" width="760" height="44" fill="transparent"/><text x="0" y="84">Small decision trees</text><line class="range" x1="459.1" x2="536.5" y1="79" y2="79"/><circle class="dot" cx="498.6" cy="79" r="7"/><text x="498.6" y="67" text-anchor="middle">0.886</text></g><g><title>Logistic regression: 0.926, interval 0.914 to 0.937</title><rect x="0" y="104" width="760" height="44" fill="transparent"/><text x="0" y="131">Logistic regression</text><line class="range" x1="587.4" x2="658.9" y1="126" y2="126"/><circle class="dot" cx="624.6" cy="126" r="7"/><text x="624.6" y="114" text-anchor="middle">0.926</text></g><g><title>LightGBM: 0.934, interval 0.923 to 0.944</title><rect x="0" y="151" width="760" height="44" fill="transparent"/><text x="0" y="178">LightGBM</text><line class="range" x1="615.9" x2="681.6" y1="173" y2="173"/><circle class="dot" cx="649.7" cy="173" r="7"/><text x="649.7" y="161" text-anchor="middle">0.934</text></g></svg><figcaption>Dots show the score and lines show the 95 percent interval. The scale starts at 0.80.</figcaption></figure>
 <div class="scroll"><table><thead><tr><th>Detector</th><th>Macro F1</th><th>95 percent interval</th><th>False alarms per 1,000</th></tr></thead><tbody><tr><td>Fixed limits</td><td>0.848</td><td>0.833 to 0.862</td><td>19.2</td></tr><tr><td>Small decision trees</td><td>0.886</td><td>0.873 to 0.898</td><td>14.9</td></tr><tr><td>Logistic regression</td><td>0.926</td><td>0.914 to 0.937</td><td>11.1</td></tr><tr><td>LightGBM</td><td>0.934</td><td>0.923 to 0.944</td><td>9.2</td></tr></tbody></table></div>
 <p>LightGBM is the detector in use. It is not clearly better than logistic regression, which is simpler. For flaps late, one fixed limit on the flap position did as well as either of them.</p>
-<p><strong>The limit of this result:</strong> rules on the same readings probably produced NASA's labels. The scores show how well a detector recovers those labels. They do not show that it finds unsafe approaches.</p>
-<h3>The AI drafts</h3>
+<p class="limit"><strong>The limit of this result:</strong> rules on the same readings probably produced NASA's labels. The scores show how well a detector recovers those labels. They do not show that it finds unsafe approaches.</p>
+<h3 style="margin-top:56px">The AI drafts</h3>
 <div class="scroll"><table><thead><tr><th>Measure</th><th>Agent, first test</th><th>One prompt, no tools</th><th>Agent after the repair</th></tr></thead><tbody>
 <tr><td>Drafts with a wrong number</td><td>3 of 56</td><td>2 of 56</td><td>0 of 55</td></tr>
 <tr><td>Median time for a draft</td><td>18 seconds</td><td>21 seconds</td><td>18 seconds</td></tr>
 <tr><td>Mean list price for a draft</td><td>0.057 USD</td><td>0.084 USD</td><td>0.051 USD</td></tr>
 </tbody></table></div>
 <p>The first two columns use the same cases. The last column uses new cases, and the single prompt did not run on them. The single prompt received evidence that the project's code had already prepared, so it is a strong comparison.</p>
+</section>
 
+<section class="photo"><img loading="lazy" src="img/art-signoff.jpg" alt="">
 <h2>Three design decisions and what they cost</h2>
-<h3>Code checks the numbers, and AI does not</h3>
-<p>Every number needs a source that code can look up. In a separate test, the checker blocked 20 of 20 planted errors. The cost is false alarms. It would have blocked 10 of the 56 drafts from the single prompt, and most of those had only a harmless phrase.</p>
-<h3>The system refuses when the detector is unsure</h3>
-<p>It gives no explanation when the detector's top probability is below 0.76. On the validation data, this refused 152 of 1,121 flagged approaches. The analyst has to review those without help.</p>
-<h3>Only the review page ran on Azure</h3>
-<p>The detector and the agent ran on one computer, which kept the estimated Azure cost at about 0.17 USD a day. The cost of this choice is that the project does not show the whole system running in the cloud. The page was tested on Azure and deleted the same day.</p>
+<div class="three">
+<div><h3>Code checks the numbers, and AI does not</h3><p>Every number needs a source that code can look up. In a separate test, the checker blocked 20 of 20 planted errors. The cost is false alarms. It would have blocked 10 of the 56 drafts from the single prompt, and most of those had only a harmless phrase.</p></div>
+<div><h3>The system refuses when the detector is unsure</h3><p>It gives no explanation when the detector's top probability is below 0.76. On the validation data, this refused 152 of 1,121 flagged approaches. The analyst has to review those without help.</p></div>
+<div><h3>Only the review page ran on Azure</h3><p>This kept the estimated Azure cost at about 0.17 USD a day. The cost of this choice is that the project does not show the whole system running in the cloud. The page was tested on Azure and deleted the same day.</p></div>
+</div><p class="ai">AI generated picture.</p>
+</section>
 
+<section>
 <h2>What did not work</h2>
-<ul>
+<ul class="fails">
 <li><strong>The search for similar crew reports missed its target.</strong> It found the right report in the first five results for 51 percent of 500 test questions. The target was 80 percent.</li>
 <li><strong>The AI grader could not replace a person.</strong> On 10 drafts, it chose the same decision as the human grader 2 times. Chance alone would give about 4.4.</li>
 <li><strong>The human check was small.</strong> The plan was 50 graded drafts. One person graded 10, and that person built the project.</li>
 <li><strong>The first Azure launch had a security fault.</strong> The page was online for a short time before the sign in was active. A test request read the queue in that time. No decision had been stored yet. The launch script now keeps the page offline until the sign in works.</li>
 <li><strong>Some of NASA's labels look wrong.</strong> All 2,036 approaches by one aircraft in 2001 and 2002 are labeled speed high, at normal speeds. The project left that aircraft out of training.</li>
 </ul>
+</section>
 
+<section class="alt">
 <h2>Data credits</h2>
 <p>The recordings are the <a href="https://c3.ndc.nasa.gov/dashlink/resources/1018/">four class approach data on NASA DASHlink</a> (<a href="https://web.archive.org/web/20260206171256/https://c3.ndc.nasa.gov/dashlink/resources/1018/">archived copy</a>, because NASA's server does not always answer). The crew reports come from the <a href="https://asrs.arc.nasa.gov/">Aviation Safety Reporting System</a>. Those reports are voluntary and unverified, and they cannot show how often something happens. The repository contains neither data set.</p>
 <p>NASA and the reporting system did not take part in this project and do not endorse it. No employer took part in it either.</p>
+<p>The Azure and Microsoft Entra icons belong to Microsoft and appear here under its terms for architecture diagrams. The Barlow typeface uses the SIL Open Font License. Pictures marked as AI generated were made with Higgsfield.</p>
+</section>
 </main>
 <footer>Built by Manisha Shah with Claude Code. This is a research demo and not an operational aviation tool.</footer>
+<dialog aria-label="Diagram at full size"><button type="button">Close</button><img src="img/diagrams/system.png" alt="" loading="lazy"></dialog>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,hero=document.querySelector('.hero video'),pause=document.getElementById('pause')
+const videos=[...document.querySelectorAll('[data-loop]')];let stopped=still
+const seen=new IntersectionObserver(es=>es.forEach(e=>{e.target.near=e.isIntersecting;e.isIntersecting&&!stopped?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.2})
+videos.forEach(v=>seen.observe(v))
+const label=()=>pause.textContent=stopped?'Play the moving pictures':'Pause the moving pictures'
+pause.hidden=false;label();pause.onclick=()=>{stopped=!stopped;label();videos.forEach(v=>stopped?v.pause():v.near&&v.play())}
+// One dot for each recording. The counts come from reports/gate0.json. The positions are random.
+const canvas=document.getElementById('dots'),counts=[89663,7013,2207,954],color=['--quiet','--ice','--rose','--amber'].map(n=>getComputedStyle(document.documentElement).getPropertyValue(n))
+const kind=new Uint8Array(99837);let at=0;counts.forEach((n,k)=>{kind.fill(k,at,at+n);at+=n})
+let r=7;for(let i=kind.length-1;i;i--){r=(r*48271)%2147483647;const j=r%(i+1);[kind[i],kind[j]]=[kind[j],kind[i]]}
+let done=0
+function draw(share){const w=canvas.width=canvas.clientWidth*devicePixelRatio,h=canvas.height=canvas.clientHeight*devicePixelRatio,c=canvas.getContext('2d'),step=Math.sqrt(w*h/kind.length),cols=Math.ceil(w/step),s=step*.72
+for(let k=0;k<4;k++){c.fillStyle=color[k];for(let i=0;i<kind.length;i++){const x=i%cols,on=kind[i]&&x/cols<=share;if((on?kind[i]:0)===k){const b=k?1.9:1;c.fillRect(x*step,Math.floor(i/cols)*step*h/(Math.ceil(kind.length/cols)*step),s,s)}}}}
+draw(still?1:0);addEventListener('resize',()=>draw(done||still?1:0))
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(still)return draw(1);const t=performance.now(),f=n=>{const p=Math.min((n-t)/1800,1);draw(p);p<1?requestAnimationFrame(f):done=1};requestAnimationFrame(f)}},{threshold:.35}).observe(canvas)
+const box=document.querySelector('dialog')
+document.querySelectorAll('.dia a').forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();const i=box.querySelector('img');i.src=a.href;i.alt=a.firstChild.alt;box.showModal();box.scrollTo(0,0)})
+box.onclick=e=>{if(e.target===box||e.target.tagName==='BUTTON')box.close()}
+</script>
 </body></html>
