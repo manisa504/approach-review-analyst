@@ -26,7 +26,8 @@ Left out: Azure OpenAI, Azure Machine Learning, AI Search, Cosmos DB and Key Vau
 
 1. Region: East US 2. Check in the account that every service is available there.
 2. Budget: 10 USD a month, with email alerts. An Azure budget only sends alerts. It does not stop spending, and cost data can arrive 8 to 24 hours late. The teardown command is what ends the cost.
-3. Open question: Microsoft's documented sign in setup stores a client secret in the container app. It also documents a setup with no secret that returns only an ID token. T501 asks for no stored keys, so test the setup with no secret first.
+3. Account check on 2026-12-25: the subscription is an Azure free trial with its spending limit turned on. It holds no resources. East US 2 offers all five services. The code for the budget alert is infra/budget.bicep, and a preview of it passed.
+4. Open question: Microsoft's documented sign in setup stores a client secret in the container app. It also documents a setup with no secret that returns only an ID token. T501 asks for no stored keys, so test the setup with no secret first.
 
 Sources, read on 2026-12-25: the Azure retail prices API (prices.azure.com), and Microsoft's pages on Container Apps pricing, authentication and storage mounts, Azure Monitor pricing, and budgets.
 
