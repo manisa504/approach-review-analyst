@@ -8,7 +8,7 @@ This is a research demo and not an operational aviation tool.
 1. site/index.html tells the project story in the order of specs/showcase.md. It opens with the analyst's problem and then gives the main result with its limit.
 2. tests/test_gate7.py compares the main results on the page with the Gate 1, Gate 3 and Gate 4 JSON files.
 3. In Chrome the page had no sideways scrolling at 1200 and 360 pixels, in light and dark mode. All images loaded.
-4. The delivery diagram said that GitHub publishes the demo to Vercel. That was wrong, because the demo was deployed from the computer. The diagram is corrected.
+4. The first demo deployment came from the computer. Vercel was later connected to the GitHub repository, as the delivery diagram shows, and it builds the demo folder on each push to main.
 5. A search of the Git history found no email address of a person, no key and no raw data file.
 
 ## Live checks
