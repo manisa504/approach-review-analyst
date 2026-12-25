@@ -6,5 +6,9 @@
   "height": 1080,
   "loudness_lufs": -16.4,
   "generated_shots": 2,
-  "generated_shots_list_price_usd": 1.05
+  "generated_shots_list_price_usd": 1.05,
+  "full_film": {
+    "seconds": 116.8,
+    "loudness_lufs": -16.0
+  }
 }

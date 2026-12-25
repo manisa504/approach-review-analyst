@@ -38,6 +38,7 @@ function zoom(id,s,x,y){$(id).style.transform=`translate(${-x*s}px,${96-y*s}px) 
 async function seek(t){
  let n=D.timing.findIndex(s=>t<s.start+s.seconds);if(n<0)n=6;const u=t-D.timing[n].start,L=D.timing[n].seconds
  S.forEach((s,i)=>s.style.opacity=i===n?e(u/.35)*(n===6?1:1-e((u-L+.25)/.25)):0)
+ document.body.style.background=t<4||t>49.5?'#10141a':'#fff'
  const img=async(id,p)=>{const i=$(id);if(i.dataset.p!==p){i.dataset.p=p;i.src=p;await i.decode()}},f=(k,m)=>String(c(k,1,m)).padStart(4,'0')
  if(n===0){await img('v1',`out/f/o${f(Math.floor(u*30)+1,D.o)}.jpg`);up($('a1'),(u-1.2)/.6);up($('a2'),(u-3.6)/.6)}
  if(n===1){document.querySelectorAll('.cell').forEach((g,i)=>g.style.opacity=e((u-(i%12)*.05)/.4)*(1-.55*e((u-1.3)/.5)));document.querySelector('.hot').style.opacity=e((u-.35)/.4);$('tip').style.opacity=e((u-1.5)/.4);$('why').style.opacity=e((u-2.7)/.4)}

@@ -1,0 +1,17 @@
+[
+  {"at": 0.3, "until": 3.8, "text": "A good landing starts minutes before touchdown."},
+  {"at": 4.3, "until": 10.0, "text": "The plane must be at the right speed, on the right path, with its flaps set."},
+  {"at": 10.3, "until": 13.8, "text": "Flaps are panels on the back of the wing."},
+  {"at": 14.3, "until": 17.9, "text": "Flaps down gives more lift and more drag,"},
+  {"at": 18.2, "until": 22.0, "text": "so the plane can fly safely at a slower speed."},
+  {"at": 22.6, "until": 32.0, "text": "Flaps late means the flaps reached their landing position later than on most flights."},
+  {"at": 32.3, "until": 35.9, "text": "Speed high: faster than normal."},
+  {"at": 36.3, "until": 40.0, "text": "Path high: above the normal path down."},
+  {"at": 40.3, "until": 44.0, "text": "NASA shared about 100,000 recorded approaches."},
+  {"at": 44.4, "until": 47.8, "text": "About 1 in 10 is labeled unusual."},
+  {"at": 48.2, "until": 52.0, "text": "A person has only a few hours to review them."},
+  {"at": 52.4, "until": 53.8, "text": "What was unusual?"},
+  {"at": 53.8, "until": 55.0, "text": "By how much?"},
+  {"at": 55.0, "until": 56.8, "text": "Has it happened before?"},
+  {"at": 57.3, "until": 61.3, "text": "Unusual does not mean unsafe. Someone still has to look."}
+]

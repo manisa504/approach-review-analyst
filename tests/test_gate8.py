@@ -41,3 +41,18 @@ def test_t803_captions_keep_every_word_and_stay_short():
 def test_t804_generated_footage_and_demo_data_are_labeled():
     assert HTML.count("AI generated footage") == 2 and "synthetic data" in HTML
     assert "not an operational aviation tool" in HTML
+
+
+def test_t801_explainer_numbers_match_the_gate_0_counts():
+    text = " ".join(p["text"] for p in json.loads((ROOT / "video" / "explainer.json").read_text()))
+    assert re.findall(r"[\d,]*\d", text) == ["100,000", "1", "10"]
+    rows = re.search(r"The file has ([\d,]+) windows", (ROOT / "reports" / "gate0.md").read_text()).group(1)
+    table = (ROOT / "reports" / "gate0.md").read_text()
+    nominal = sum(int(re.search(rf"\| {p} \|[^|]+\|[^|]+\| ([\d,]+)", table).group(1).replace(",", "")) for p in ("Training", "Validation", "Test", "Excluded"))
+    total = int(rows.replace(",", ""))
+    assert round(total, -3) == 100000 and round((total - nominal) / total, 1) == 0.1
+
+
+def test_t803_explainer_parts_do_not_overlap():
+    parts = json.loads((ROOT / "video" / "explainer.json").read_text())
+    assert all(a["at"] < a["until"] <= b["at"] for a, b in zip(parts, parts[1:]))
