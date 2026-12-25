@@ -152,3 +152,11 @@ def test_fr_03_report_number_inside_report_text_does_not_count_as_found():
     assert agent.cited_reports(part) == {"asrs:111"}
     assert agent.cited_reports({"type": "tool_result", "content": json.dumps(result)}) == {"asrs:111"}
     assert agent.cited_reports({"type": "tool_result", "content": "not json asrs:444"}) == set()
+
+
+def test_ac_01_counter_accepts_a_count_made_from_the_three_decimals_that_were_shown(draft):
+    count = script("count_errors")
+    draft["claims"][0] |= {"citations": ["w"], "text": "It was outside for 4 seconds.",
+                           "numbers": [{"written": "4", "citation": "w", "field": "seconds_outside_normal"}]}
+    assert count.wrong_numbers(draft, lambda c: {"seconds_outside_normal": (5, 4)}) == []
+    assert count.wrong_numbers(draft, lambda c: {"seconds_outside_normal": (5, 5)})

@@ -32,8 +32,9 @@ def plain(token):
 
 def agrees(token, truth):
     """The token may be rounded from the recorded value, or from that value at 3 decimals, which is what the drafts were given."""
+    truths = truth if isinstance(truth, tuple) else (truth,)
     decimals = len(plain(token).split(".")[1]) if "." in token else 0
-    return any(abs(float(plain(token)) - t) <= 0.5 / 10 ** decimals + 1e-6 for t in (truth, round(truth, 3)))
+    return any(abs(float(plain(token)) - t) <= 0.5 / 10 ** decimals + 1e-6 for v in truths for t in (v, round(v, 3)))
 
 
 def wrong_numbers(draft, facts):
@@ -51,7 +52,7 @@ def wrong_numbers(draft, facts):
             right = plain(n["written"]) in truth if isinstance(truth, set) else agrees(n["written"], truth)
             if not right:
                 out.append({"claim": i, "number": n["written"], "field": n["field"], "citation": n["citation"], "problem": "wrong value",
-                            "source": None if isinstance(truth, set) else round(truth, 4)})
+                            "source": None if isinstance(truth, set) else truth})
             good[plain(n["written"])] += 1
         for token in map(plain, DIGITS.findall(claim["text"])):
             if good[token] > 0:
@@ -120,7 +121,9 @@ def fact_finder(approach_id, windows, ranges, reports):
             if limits is None:
                 return None
             x32 = x.astype("float32")
-            return {"seconds_outside_normal": int(((x32 < limits[0]) | (x32 > limits[1])).sum()),
+            shown, low, high = numpy.round(x, 3), numpy.round(limits[0], 3), numpy.round(limits[1], 3)
+            return {"seconds_outside_normal": (int(((x32 < limits[0]) | (x32 > limits[1])).sum()),
+                                               int(((shown < low) | (shown > high)).sum())),
                     "typical_median": float(limits[2][0]), "typical_95th_percentile": float(limits[2][1])}
         if not rest[2].isdigit() or int(rest[2]) > 159:
             return None
@@ -128,7 +131,8 @@ def fact_finder(approach_id, windows, ranges, reports):
         out = {"value": float(x[s]), "second": s}
         if limits is not None:
             low, high = float(limits[0][s]), float(limits[1][s])
-            out |= {"normal_low": low, "normal_high": high, "gap": max(0.0, low - x[s], x[s] - high)}
+            out |= {"normal_low": low, "normal_high": high, "gap": tuple(
+                max(0.0, lo - v, v - hi) for lo, v, hi in ((low, float(x[s]), high), (round(low, 3), round(float(x[s]), 3), round(high, 3))))}
         return out
     return facts
 
