@@ -2,6 +2,8 @@
 
 Flags unusual approaches, explains each one with sensor evidence, and waits for a safety analyst to sign off.
 
+Read the project story: https://manisa504.github.io/approach-review-analyst/
+
 Try the demo: https://approach-review-analyst.vercel.app. It uses synthetic sensor traces.
 
 The results are in the reports folder, with one report for each gate.

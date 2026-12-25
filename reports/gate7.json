@@ -1,8 +1,15 @@
 {
   "gate": 7,
-  "status": "built, not published",
-  "published": false,
-  "widths_checked_px": [1200, 360],
+  "status": "closed",
+  "published": true,
+  "widths_checked_px": [
+    1200,
+    360
+  ],
   "sideways_overflow_px": 0,
-  "video_embedded": false
+  "video_embedded": false,
+  "url": "https://manisa504.github.io/approach-review-analyst/",
+  "links_without_an_answer": [
+    "https://c3.ndc.nasa.gov/dashlink/resources/1018/"
+  ]
 }
