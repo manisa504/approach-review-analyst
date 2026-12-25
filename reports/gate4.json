@@ -295,8 +295,111 @@
     ]
   },
   "hand_grading": {
-    "status": "waiting for Manisha",
-    "graded": 0,
-    "of": 50
+    "status": "decisions only, no answers to the five questions",
+    "first_goal": 50,
+    "reviewed": 12,
+    "manisha": {
+      "approve": 8,
+      "edit": 4
+    },
+    "also_graded_by_ai": 12,
+    "same_decision": 7,
+    "same_decision_expected_by_chance": 6.3,
+    "manisha_then_ai": {
+      "approve, approve": 5,
+      "edit, edit": 2,
+      "approve, edit": 3,
+      "edit, approve": 2
+    },
+    "each": [
+      {
+        "approach_id": 99249,
+        "class": "flaps_late",
+        "manisha": "approve",
+        "ai": "approve",
+        "warnings": []
+      },
+      {
+        "approach_id": 99348,
+        "class": "flaps_late",
+        "manisha": "approve",
+        "ai": "approve",
+        "warnings": []
+      },
+      {
+        "approach_id": 99353,
+        "class": "flaps_late",
+        "manisha": "approve",
+        "ai": "approve",
+        "warnings": []
+      },
+      {
+        "approach_id": 99357,
+        "class": "flaps_late",
+        "manisha": "edit",
+        "ai": "edit",
+        "warnings": [
+          "Claim 3: FR 04: the number 95 is not both in the text and in the numbers list."
+        ]
+      },
+      {
+        "approach_id": 99448,
+        "class": "flaps_late",
+        "manisha": "approve",
+        "ai": "approve",
+        "warnings": []
+      },
+      {
+        "approach_id": 99515,
+        "class": "flaps_late",
+        "manisha": "approve",
+        "ai": "edit",
+        "warnings": []
+      },
+      {
+        "approach_id": 99546,
+        "class": "flaps_late",
+        "manisha": "edit",
+        "ai": "approve",
+        "warnings": [
+          "Claim 1: FR 06: 'cause' names a person or a cause. Sensor data cannot show that."
+        ]
+      },
+      {
+        "approach_id": 99625,
+        "class": "flaps_late",
+        "manisha": "approve",
+        "ai": "edit",
+        "warnings": []
+      },
+      {
+        "approach_id": 99657,
+        "class": "flaps_late",
+        "manisha": "edit",
+        "ai": "approve",
+        "warnings": []
+      },
+      {
+        "approach_id": 99730,
+        "class": "flaps_late",
+        "manisha": "approve",
+        "ai": "edit",
+        "warnings": []
+      },
+      {
+        "approach_id": 99786,
+        "class": "flaps_late",
+        "manisha": "approve",
+        "ai": "approve",
+        "warnings": []
+      },
+      {
+        "approach_id": 99816,
+        "class": "flaps_late",
+        "manisha": "edit",
+        "ai": "edit",
+        "warnings": []
+      }
+    ]
   }
 }

@@ -190,7 +190,7 @@ def sample():
 
 
 PER_CLASS = {"flaps_late": 3, "nominal": 3, "speed_high": 2, "path_high": 2}
-GRADED = sum(PER_CLASS.values())
+DECISIONS = audit.ROOT / "logs" / "gate5" / "decisions"  # copies of the decisions stored on Azure
 SEEN = {99625, 99348}  # Manisha already decided on these two on the Azure page
 
 
@@ -286,29 +286,19 @@ def system_report(name, kinds, errors):
             "total_list_price_usd": sum(a["list_price_usd"] for r in runs.values() for a in r["attempts"])}
 
 
-def kappa(a, b):
-    both = sorted(set(a) | set(b))
-    agree = np.mean([x == y for x, y in zip(a, b)])
-    chance = sum((a.count(k) / len(a)) * (b.count(k) / len(b)) for k in both)
-    return None if chance == 1 else float((agree - chance) / (1 - chance))
-
-
 def hand_report():
-    """Compare the two graders, but only after all 10 hand grades are stored."""
-    if not desk.STORE.exists():
-        return {"status": "not started", "graded": 0}
-    store = desk.Store()
-    mine = {q["approach_id"]: store.decision(q["approach_id"]) for q in store.queue() if q["to_grade"] and q["decision"]}
-    if len(mine) < GRADED:
-        return {"status": "waiting for Manisha", "graded": len(mine), "of": GRADED}
-    ai, out = load("grades"), {"status": "complete", "graded": len(mine), "first_goal": 50, "reviewers": sorted({d["reviewer"] for d in mine.values()})}
-    ids = [i for i in mine if i in ai]
-    for q in [*desk.QUESTIONS, "decision"]:
-        a = [mine[i]["grades"][q] if q != "decision" else mine[i][q] for i in ids]
-        b = [ai[i][q] for i in ids]
-        out[q] = {"agreement": share(sum(x == y for x, y in zip(a, b)), len(ids)), "kappa": kappa(a, b),
-                  "manisha": dict(Counter(map(str, a))), "ai": dict(Counter(map(str, b)))}
-    return out
+    """Compare Manisha's stored decisions with the AI grader's. The five questions have no human answers."""
+    mine = [json.loads(p.read_text()) for p in sorted(DECISIONS.glob("**/*.json"))]
+    ai = load("grades")
+    both = [d for d in mine if d["approach_id"] in ai]
+    pairs = [(d["decision"], ai[d["approach_id"]]["decision"]) for d in both]
+    return {"status": "decisions only, no answers to the five questions", "first_goal": 50, "reviewed": len(mine),
+            "manisha": dict(Counter(d["decision"] for d in mine)), "also_graded_by_ai": len(both),
+            "same_decision": sum(a == b for a, b in pairs),
+            "same_decision_expected_by_chance": round(sum(sum(a == k for a, _ in pairs) * sum(b == k for _, b in pairs)
+                                                          for k in ("approve", "edit", "reject")) / len(pairs), 1), "manisha_then_ai": {f"{a}, {b}": n for (a, b), n in Counter(pairs).items()},
+            "each": [{"approach_id": d["approach_id"], "class": load("agent")[d["approach_id"]]["detector"]["class"], "manisha": d["decision"],
+                      "ai": ai.get(d["approach_id"], {}).get("decision"), "warnings": d["warnings"]} for d in mine]}
 
 
 def cross():
