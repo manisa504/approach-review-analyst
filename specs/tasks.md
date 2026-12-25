@@ -36,11 +36,11 @@ Pass when: All contract tests pass and no tool can write data.
 Pass when: The checker blocks every draft in a planted set of 20 wrong numbers.
 
 ## Gate 4: Agent evaluation
-0. [ ] T400 Build a local review page where the analyst approves, edits or rejects each draft (FR 07, AC 02).
-1. [ ] T401 Build the 100 test cases.
-2. [ ] T402 Run one prompt with no tools, then the full agent.
+0. [x] T400 Build a local review page where the analyst approves, edits or rejects each draft (FR 07, AC 02).
+1. [x] T401 Build the 100 test cases.
+2. [x] T402 Run one prompt with no tools, then the full agent.
 3. [ ] T403 Manisha grades 50 drafts by hand.
-4. [ ] T404 Publish failures with examples.
+4. [x] T404 Publish failures with examples.
 
 Pass when: The comparison table and the failure list are committed.
 

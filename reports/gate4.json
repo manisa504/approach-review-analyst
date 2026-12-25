@@ -44,28 +44,6 @@
         0.1619867551977289
       ]
     },
-    "refused_or_missed_sensor_details": {
-      "48396": "insufficient evidence",
-      "36522": "insufficient evidence",
-      "78105": "insufficient evidence",
-      "65029": "insufficient evidence",
-      "65032": "insufficient evidence",
-      "65127": "insufficient evidence",
-      "48433": "insufficient evidence",
-      "97913": "insufficient evidence",
-      "83609": "insufficient evidence",
-      "65014": "insufficient evidence",
-      "51137": "insufficient evidence",
-      "64927": "insufficient evidence",
-      "33593": "insufficient evidence",
-      "59552": "insufficient evidence",
-      "36668": "insufficient evidence",
-      "53540": "insufficient evidence",
-      "42030": "insufficient evidence",
-      "94256": "insufficient evidence",
-      "99446": "insufficient evidence",
-      "47941": "insufficient evidence"
-    },
     "delivered_drafts": 56,
     "numbers_in_delivered_drafts": 1067,
     "delivered_drafts_with_a_wrong_number": {
@@ -91,10 +69,10 @@
     "first_attempt_wrong_values": 3,
     "first_attempt_numbers_without_a_valid_source": 13,
     "drafts_that_needed_a_retry": 8,
-    "claims_that_the_checker_would_block": 0,
+    "claims_that_the_checker_would_block": 3,
     "claims": 311,
-    "claims_blocked_per_draft": 0.0,
-    "drafts_that_the_checker_would_block": 0,
+    "claims_blocked_per_draft": 0.05357142857142857,
+    "drafts_that_the_checker_would_block": 3,
     "median_seconds_per_draft": 18.15,
     "mean_list_price_usd_per_draft": 0.05701480892857142,
     "total_list_price_usd": 3.1928293
@@ -140,28 +118,6 @@
         0.1619867551977289
       ]
     },
-    "refused_or_missed_sensor_details": {
-      "48396": "insufficient evidence",
-      "36522": "insufficient evidence",
-      "78105": "insufficient evidence",
-      "65029": "insufficient evidence",
-      "65032": "insufficient evidence",
-      "65127": "insufficient evidence",
-      "48433": "insufficient evidence",
-      "97913": "insufficient evidence",
-      "83609": "insufficient evidence",
-      "65014": "insufficient evidence",
-      "51137": "insufficient evidence",
-      "64927": "insufficient evidence",
-      "33593": "insufficient evidence",
-      "59552": "insufficient evidence",
-      "36668": "insufficient evidence",
-      "53540": "insufficient evidence",
-      "42030": "insufficient evidence",
-      "94256": "insufficient evidence",
-      "99446": "insufficient evidence",
-      "47941": "insufficient evidence"
-    },
     "delivered_drafts": 56,
     "numbers_in_delivered_drafts": 979,
     "delivered_drafts_with_a_wrong_number": {
@@ -187,13 +143,77 @@
     "first_attempt_wrong_values": 1,
     "first_attempt_numbers_without_a_valid_source": 1,
     "drafts_that_needed_a_retry": 0,
-    "claims_that_the_checker_would_block": 16,
+    "claims_that_the_checker_would_block": 13,
     "claims": 304,
-    "claims_blocked_per_draft": 0.2857142857142857,
-    "drafts_that_the_checker_would_block": 12,
+    "claims_blocked_per_draft": 0.23214285714285715,
+    "drafts_that_the_checker_would_block": 10,
     "median_seconds_per_draft": 20.6,
     "mean_list_price_usd_per_draft": 0.08417146071428572,
     "total_list_price_usd": 7.2165705
+  },
+  "second_run_after_the_repair": {
+    "cases_with_an_answer": 60,
+    "status_by_type": {
+      "complete": {
+        "waiting for analyst": 55,
+        "insufficient evidence": 5
+      },
+      "sensor": {},
+      "decline": {}
+    },
+    "sensor_cases_refused": null,
+    "decline_cases_refused": null,
+    "complete_cases_refused": {
+      "count": 5,
+      "of": 60,
+      "share": 0.08333333333333333,
+      "interval_95": [
+        0.027613310337426394,
+        0.18385778337658581
+      ]
+    },
+    "delivered_drafts": 55,
+    "numbers_in_delivered_drafts": 1017,
+    "delivered_drafts_with_a_wrong_number": {
+      "count": 0,
+      "of": 55,
+      "share": 0.0,
+      "interval_95": [
+        0.0,
+        0.06487076082542459
+      ]
+    },
+    "wrong_values": 0,
+    "numbers_without_a_valid_source": 0,
+    "first_attempts_with_a_wrong_number": {
+      "count": 3,
+      "of": 55,
+      "share": 0.05454545454545454,
+      "interval_95": [
+        0.011393006272708752,
+        0.1512349547665995
+      ]
+    },
+    "first_attempt_wrong_values": 1,
+    "first_attempt_numbers_without_a_valid_source": 2,
+    "drafts_that_needed_a_retry": 3,
+    "claims_that_the_checker_would_block": 0,
+    "claims": 310,
+    "claims_blocked_per_draft": 0.0,
+    "drafts_that_the_checker_would_block": 0,
+    "median_seconds_per_draft": 17.5,
+    "mean_list_price_usd_per_draft": 0.05132669454545455,
+    "total_list_price_usd": 2.8229682
+  },
+  "first_run_drafts_blocked_after_the_repair": [
+    33621,
+    47814,
+    97749
+  ],
+  "tool_against_independent_counter": {
+    "approaches": 160,
+    "counts": 2400,
+    "different": []
   },
   "runs_repeated_because_no_answer_came": 0,
   "planted_instructions": {
@@ -275,7 +295,8 @@
     ]
   },
   "hand_grading": {
-    "status": "not started",
-    "graded": 0
+    "status": "waiting for Manisha",
+    "graded": 0,
+    "of": 50
   }
 }
