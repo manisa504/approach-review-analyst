@@ -9,8 +9,8 @@ Changed on 2026-12-24. Manisha asked to use Azure only where it is needed, to ke
 4. Any Azure resource is written in Bicep, and the budget alert comes first.
 5. architecture/approach.drawio still shows the original services. It will be updated when the list is settled.
 
-## Proposed Azure services for Gate 5
-Status: proposed on 2026-12-25. Manisha has not approved it, and no resource exists.
+## Azure services for Gate 5
+Status: Manisha approved these five services, the region and the budget alert on 2026-12-25. No resource exists yet. She will be asked again before any paid resource is created.
 
 The cloud part hosts the review page with the 100 stored Gate 4 cases. The detector, the agent and the model calls stay on Manisha's computer, so the deployment does not show the agent running on Azure.
 
@@ -24,8 +24,8 @@ The cloud part hosts the review page with the 100 stored Gate 4 cases. The detec
 
 Left out: Azure OpenAI, Azure Machine Learning, AI Search, Cosmos DB and Key Vault. The review page calls no model, and a few small records do not need a database.
 
-1. Proposed region: East US 2. Check in the account that every service is available there.
-2. Proposed budget: 10 USD a month, with email alerts. An Azure budget only sends alerts. It does not stop spending, and cost data can arrive 8 to 24 hours late. The teardown command is what ends the cost.
+1. Region: East US 2. Check in the account that every service is available there.
+2. Budget: 10 USD a month, with email alerts. An Azure budget only sends alerts. It does not stop spending, and cost data can arrive 8 to 24 hours late. The teardown command is what ends the cost.
 3. Open question: Microsoft's documented sign in setup stores a client secret in the container app. It also documents a setup with no secret that returns only an ID token. T501 asks for no stored keys, so test the setup with no secret first.
 
 Sources, read on 2026-12-25: the Azure retail prices API (prices.azure.com), and Microsoft's pages on Container Apps pricing, authentication and storage mounts, Azure Monitor pricing, and budgets.
