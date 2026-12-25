@@ -9,6 +9,27 @@ Changed on 2026-12-24. Manisha asked to use Azure only where it is needed, to ke
 4. Any Azure resource is written in Bicep, and the budget alert comes first.
 5. architecture/approach.drawio still shows the original services. It will be updated when the list is settled.
 
+## Proposed Azure services for Gate 5
+Status: proposed on 2026-12-25. Manisha has not approved it, and no resource exists.
+
+The cloud part hosts the review page with the 100 stored Gate 4 cases. The detector, the agent and the model calls stay on Manisha's computer, so the deployment does not show the agent running on Azure.
+
+| Service | Why it is needed | List price in East US 2 |
+|---|---|---|
+| Container Apps | Runs the review page and scales to zero when nobody uses it | 0 USD inside the monthly free grant of 180,000 vCPU seconds, 360,000 GiB seconds and 2 million requests |
+| Container Registry, Basic | Holds the private container image | 0.1666 USD a day |
+| Blob Storage | Keeps each analyst decision, because container storage is lost on restart | Not checked yet. The records are under 1 MB. |
+| Entra ID | Lets only chosen people sign in | Not checked yet |
+| Log Analytics with Application Insights | Records requests and errors for the live checks | The first 5 GB a month are free, then 2.76 USD for each GB. Confirm that this covers Application Insights. |
+
+Left out: Azure OpenAI, Azure Machine Learning, AI Search, Cosmos DB and Key Vault. The review page calls no model, and a few small records do not need a database.
+
+1. Proposed region: East US 2. Check in the account that every service is available there.
+2. Proposed budget: 10 USD a month, with email alerts. An Azure budget only sends alerts. It does not stop spending, and cost data can arrive 8 to 24 hours late. The teardown command is what ends the cost.
+3. Open question: Microsoft's documented sign in setup stores a client secret in the container app. It also documents a setup with no secret that returns only an ID token. T501 asks for no stored keys, so test the setup with no secret first.
+
+Sources, read on 2026-12-25: the Azure retail prices API (prices.azure.com), and Microsoft's pages on Container Apps pricing, authentication and storage mounts, Azure Monitor pricing, and budgets.
+
 ## Code layout
 1. src/approach_review holds the Python package.
 2. infra holds the Bicep code.
