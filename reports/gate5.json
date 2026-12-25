@@ -1,0 +1,70 @@
+{
+  "gate": 5,
+  "region": "eastus2",
+  "resources_created": [
+    "Microsoft.ManagedIdentity/userAssignedIdentities",
+    "Microsoft.OperationalInsights/workspaces",
+    "Microsoft.ContainerRegistry/registries",
+    "Microsoft.Insights/components",
+    "Microsoft.Storage/storageAccounts",
+    "Microsoft.App/managedEnvironments",
+    "Microsoft.App/containerApps",
+    "microsoft.insights/actiongroups"
+  ],
+  "requests": [
+    {
+      "route": "GET /",
+      "code": 200,
+      "count": 2
+    },
+    {
+      "route": "GET /",
+      "code": 401,
+      "count": 1
+    },
+    {
+      "route": "GET /api/case/{id}",
+      "code": 200,
+      "count": 37
+    },
+    {
+      "route": "GET /api/me",
+      "code": 200,
+      "count": 2
+    },
+    {
+      "route": "GET /api/queue",
+      "code": 401,
+      "count": 1
+    },
+    {
+      "route": "GET /api/queue",
+      "code": 200,
+      "count": 15
+    },
+    {
+      "route": "POST /api/decide",
+      "code": 400,
+      "count": 1
+    },
+    {
+      "route": "POST /api/decide",
+      "code": 200,
+      "count": 14
+    }
+  ],
+  "exceptions_logged": 0,
+  "decisions_stored": 12,
+  "requests_with_an_invented_name_after_the_fix": {
+    "sent": 6,
+    "refused": 6
+  },
+  "left_after_teardown": {
+    "resource_groups": 0,
+    "resources": 0,
+    "sign_in_records": 0
+  },
+  "budget_alert_kept": true,
+  "deletion_minutes_about": 25,
+  "cost_shown_by_azure_usd": null
+}

@@ -46,17 +46,17 @@ Pass when: The comparison table and the failure list are committed.
 
 ## Gate 5: Azure deployment
 0. [x] T500 Agree with Manisha on which Azure services are needed, the region and the budget. Create the budget alert first.
-1. [ ] T501 Write Bicep for every resource, with managed identity and no stored keys.
-2. [ ] T502 Add Entra ID sign in and Application Insights.
-3. [ ] T503 Run live checks and save the evidence.
-4. [ ] T504 Provide one teardown command and run it after capture.
+1. [x] T501 Write Bicep for every resource, with managed identity and no stored keys.
+2. [x] T502 Add Entra ID sign in and Application Insights.
+3. [x] T503 Run live checks and save the evidence.
+4. [x] T504 Provide one teardown command and run it after capture.
 
 Pass when: Live checks pass, evidence is saved, and teardown is confirmed.
 
 ## Gate 6: Public demo on Vercel
-1. [ ] T601 Replace the starter in demo with a finished sandbox app that matches specs/demo.md.
-2. [ ] T602 Use stored results only. The demo makes no cloud or model calls and holds no secrets.
-3. [ ] T603 Test it at phone width and by keyboard.
+1. [x] T601 Replace the starter in demo with a finished sandbox app that matches specs/demo.md.
+2. [x] T602 Use stored results only. The demo makes no cloud or model calls and holds no secrets.
+3. [x] T603 Test it at phone width and by keyboard.
 4. [ ] T604 Ask Manisha before running the production deploy.
 5. [ ] T605 Record the live URL in README.md.
 

@@ -1,0 +1,25 @@
+{
+  "gate": 6,
+  "status": "built and tested locally, not deployed",
+  "synthetic_cases": 6,
+  "browser_checks": {
+    "1200_light": {
+      "overflow_px": 0,
+      "console_messages": 0,
+      "requests_to_other_sites": 0,
+      "keyboard_approval": true
+    },
+    "360_light": {
+      "overflow_px": 0,
+      "console_messages": 0,
+      "requests_to_other_sites": 0,
+      "keyboard_approval": true
+    },
+    "1200_dark": {
+      "overflow_px": 0,
+      "console_messages": 0,
+      "requests_to_other_sites": 0,
+      "keyboard_approval": true
+    }
+  }
+}

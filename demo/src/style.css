@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --bg: #fff; --soft: #f4f5f7; --line: #d9dce1; --ink: #191919; --ink2: #5f6368; --blue: #1f6fd0; --band: #dfe3e8; --bad: #b3261e; --good: #1b6e3c }
+@media (prefers-color-scheme: dark) { :root { --bg: #17191c; --soft: #22252a; --line: #3a3e45; --ink: #efefef; --ink2: #a6abb3; --blue: #6aa9f4; --band: #353a42; --bad: #ff8a80; --good: #7fd19b } }
+* { box-sizing: border-box }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg) }
+header, footer { padding: 14px 20px; border-bottom: 1px solid var(--line) }
+footer { border: 0; border-top: 1px solid var(--line) }
+header p, footer p, .quiet { margin: 0; color: var(--ink2); font-size: 14px }
+h1 { margin: 0; font-size: 20px } h2 { margin: 0 0 4px; font-size: 22px } h3 { margin: 20px 0 6px; font-size: 16px }
+main { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1120px }
+nav { padding: 20px 12px 20px 20px } nav h2 { font-size: 16px }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px }
+nav button { width: 100%; min-height: 44px; padding: 8px 10px; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 8px; cursor: pointer }
+nav button:hover { background: var(--soft) } nav button[aria-current] { background: var(--soft); border-color: var(--blue) }
+nav span { display: block; color: var(--ink2); font-size: 13px }
+section { padding: 20px } section > p { margin: 0 0 12px }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px } .card h3 { margin-top: 0 } .card p { margin: 0 0 10px } .card > :last-child { margin-bottom: 0 }
+.claim { line-height: 1.9 }
+.number { font: inherit; font-weight: 600; color: var(--blue); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 0 7px; min-height: 28px; cursor: pointer }
+.number[aria-pressed=true] { color: var(--bg); background: var(--blue) }
+.number.bad { color: var(--bad); border-color: var(--bad) } .number.bad[aria-pressed=true] { color: var(--bg); background: var(--bad) }
+.result { font-weight: 600 } .good { color: var(--good) } .bad { color: var(--bad) }
+.main, .other { font: inherit; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--blue); color: var(--bg); background: var(--blue); cursor: pointer }
+.other { color: var(--blue); background: none }
+.link { font: inherit; color: var(--blue); background: none; border: 0; padding: 8px; text-decoration: underline; cursor: pointer }
+figure { margin: 0 0 18px } figcaption { font-size: 14px }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y } svg text { fill: var(--ink2); font-size: 12px }
+.grid { stroke: var(--line) } .band { fill: var(--band) } .trace { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round }
+.cross { stroke: var(--ink2) } .dot { fill: var(--blue); stroke: var(--bg); stroke-width: 2 } .chosen { stroke: var(--ink) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+@media (max-width: 760px) {
+  main { display: block } nav { padding: 14px 16px 0 } nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)) } nav button { border-color: var(--line); padding: 6px 8px; font-size: 14px }
+  section { padding: 16px } svg text { font-size: 22px }
+}

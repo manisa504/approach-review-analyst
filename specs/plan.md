@@ -10,7 +10,7 @@ Changed on 2026-12-24. Manisha asked to use Azure only where it is needed, to ke
 5. architecture/approach.drawio shows what was built. It was updated on 2026-12-25.
 
 ## Azure services for Gate 5
-Status: Manisha approved these five services, the region and the budget alert on 2026-12-25. No resource exists yet. She will be asked again before any paid resource is created.
+Status: Manisha approved these five services, the region and the budget alert on 2026-12-25. They were created and deleted on 2026-12-25. See reports/gate5.md.
 
 The cloud part hosts the review page with the 100 stored Gate 4 cases. The detector, the agent and the model calls stay on Manisha's computer, so the deployment does not show the agent running on Azure.
 
@@ -27,7 +27,7 @@ Left out: Azure OpenAI, Azure Machine Learning, AI Search, Cosmos DB and Key Vau
 1. Region: East US 2. Check in the account that every service is available there.
 2. Budget: 10 USD a month, with email alerts. An Azure budget only sends alerts. It does not stop spending, and cost data can arrive 8 to 24 hours late. The teardown command is what ends the cost.
 3. Account check on 2026-12-25: the subscription is an Azure free trial with its spending limit turned on. It holds no resources. East US 2 offers all five services. The code for the budget alert is infra/budget.bicep, and a preview of it passed.
-4. Sign in: the code uses Microsoft's documented setup with no client secret, which returns only an ID token. On 2026-12-25 the deployed page sent a browser to the Microsoft sign in and refused a request with an invented name. A full sign in by Manisha is still to be tested.
+4. Sign in: the code uses Microsoft's documented setup with no client secret, which returns only an ID token. On 2026-12-25 the deployed page sent a browser to the Microsoft sign in and refused a request with an invented name. Manisha then signed in and stored 12 decisions.
 5. Free trial accounts cannot use the registry's own build service at the moment, so the image is built on Manisha's computer.
 6. The cloud copy asks for a decision but not for grades. The 50 hand grades stay on Manisha's computer.
 
