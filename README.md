@@ -2,7 +2,9 @@
 
 Flags unusual approaches, explains each one with sensor evidence, and waits for a safety analyst to sign off.
 
-Status: in progress. No results are published yet.
+Try the demo: https://approach-review-analyst.vercel.app. It uses synthetic sensor traces.
+
+The results are in the reports folder, with one report for each gate.
 
 A safety analyst has thousands of recorded approaches and a few hours. A dashboard can say that an approach was unusual. It does not say which reading was unusual, how far it was from normal, or whether crews have reported the same situation before. This system answers those three questions and shows its evidence.
 

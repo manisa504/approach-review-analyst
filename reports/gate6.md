@@ -1,6 +1,6 @@
 # Gate 6 report: public demo
 
-Date: 2026-12-25. **Status: built and tested on this computer. It is not online yet, because Manisha has to approve the deploy.**
+Date: 2026-12-25. **Status: closed. The demo is online at https://approach-review-analyst.vercel.app.**
 
 This is a research demo and not an operational aviation tool.
 
@@ -11,7 +11,7 @@ This is a research demo and not an operational aviation tool.
 4. The number checker runs in the browser. The drafts were written by a script for the demo, and no AI model runs on the page. The page says so.
 
 ## Checks in Chrome
-The production files were served on this computer with the headers from demo/vercel.json.
+The checks ran on this computer first and then on the live address, in a new browser with no login. Both gave the same result.
 
 | Check | 1200 px, light | 360 px, light | 1200 px, dark |
 |---|---|---|---|
@@ -23,11 +23,10 @@ The production files were served on this computer with the headers from demo/ver
 
 The security policy in demo/vercel.json also blocks network calls from the page after it loads.
 
+## Deploy
+Manisha approved a preview first and then the public address. Vercel makes the first deployment of a new project public at once, so there was no preview. The live checks ran straight after it, and they passed.
+
 ## Limits
 1. The normal bands are invented for the demo. They are not the bands from the NASA data.
 2. The demo has no crew reports. The project itself uses them.
 3. It was tested in Chrome only, and not with a screen reader.
-
-## What is still open
-1. T604: Manisha approves the deploy.
-2. T605: the live address goes into README.md.

@@ -57,8 +57,8 @@ Pass when: Live checks pass, evidence is saved, and teardown is confirmed.
 1. [x] T601 Replace the starter in demo with a finished sandbox app that matches specs/demo.md.
 2. [x] T602 Use stored results only. The demo makes no cloud or model calls and holds no secrets.
 3. [x] T603 Test it at phone width and by keyboard.
-4. [ ] T604 Ask Manisha before running the production deploy.
-5. [ ] T605 Record the live URL in README.md.
+4. [x] T604 Ask Manisha before running the production deploy.
+5. [x] T605 Record the live URL in README.md.
 
 Pass when: The Vercel URL opens in a private window with no login and no console errors.
 

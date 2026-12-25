@@ -1,6 +1,6 @@
 {
   "gate": 6,
-  "status": "built and tested locally, not deployed",
+  "status": "live at https://approach-review-analyst.vercel.app",
   "synthetic_cases": 6,
   "browser_checks": {
     "1200_light": {
