@@ -1,6 +1,6 @@
 # Gate 4 report: agent evaluation
 
-Date: 2026-12-24. **Status: waiting for the hand grading of 50 drafts.** scripts/gate4.py and scripts/count_errors.py measured the numbers, and they are in reports/gate4.json. Findings from reading the drafts are marked.
+Date: 2026-12-24. **Status: waiting for the hand grading of 10 drafts. The first goal was 50, and Manisha reduced it on 2026-12-25.** scripts/gate4.py and scripts/count_errors.py measured the numbers, and they are in reports/gate4.json. Findings from reading the drafts are marked.
 
 This is a research demo and not an operational aviation tool.
 
@@ -78,8 +78,8 @@ While this test was built, a weakness was found and closed. The project took rep
 5. One person grades the drafts, and she built the project.
 
 ## What is still open
-1. T403: Manisha grades 50 drafts. 0 are stored.
-2. The AI grader, claude-opus-5-6, has graded the same 50 drafts. Its grades are stored and have not been read. They stay out of this report until her grades are complete.
+1. T403: Manisha grades 10 of the 50 drafts. 0 are stored.
+2. The AI grader, claude-opus-5-6, has graded all 50 drafts. Its grades are stored and have not been read. They stay out of this report until her grades are complete.
 
 ## How to repeat this gate
 ```

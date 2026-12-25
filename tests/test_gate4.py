@@ -168,3 +168,12 @@ def test_ac_01_value_on_the_edge_of_the_normal_range_is_not_outside(approach_id,
     assert evidence.compare(approach_id, "glideslope")["seconds_outside_normal"] == right
     p = checker.point(approach_id, "glideslope", second)
     assert p["normal_low"] <= p["value"] <= p["normal_high"] and p["gap"] == 0
+
+
+def test_fr_08_small_sample_has_10_unseen_drafts_from_all_classes():
+    gate4 = script("gate4")
+    names = list(gate4.PER_CLASS)
+    classes = {i: names[i % 4] for i in range(99300, 99700)}
+    chosen = gate4.small_sample(classes)
+    assert len(set(chosen)) == 10 and chosen == gate4.small_sample(classes) and not gate4.SEEN & set(chosen)
+    assert {c: sum(classes[i] == c for i in chosen) for c in names} == gate4.PER_CLASS

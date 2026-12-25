@@ -28,7 +28,7 @@ FR 06. The agent never blames a pilot and never states a cause that the data can
 
 FR 07. The system stores the original draft, the final text, the reviewer and the time. The number checker runs again on the final text and warns the analyst about a mismatch.
 
-FR 08. An AI grader scores drafts with a written rubric. Manisha grades each of her 50 drafts before she sees the AI grade.
+FR 08. An AI grader scores drafts with a written rubric. Manisha grades each of her 10 drafts before she sees the AI grade.
 
 ## Acceptance criteria
 AC 01. Zero drafts with a wrong number reach the analyst in the 100 case test set. A script that shares no code with the checker counts them, and the hand grading counts them again. The report states that zero errors in 100 cases still allows a true rate near 3 percent.
@@ -37,7 +37,7 @@ AC 02. Zero records are saved without an analyst decision.
 
 AC 03. The report compares fixed limits, logistic regression and LightGBM on the same held out approaches, with confidence intervals.
 
-AC 04. Manisha has graded 50 drafts by hand, and the report shows how often the AI grader agreed with her.
+AC 04. Manisha has graded 10 drafts by hand, and the report shows how often the AI grader agreed with her.
 
 ## Out of scope
 1. Live airline operations.
@@ -63,6 +63,8 @@ AC 04. Manisha has graded 50 drafts by hand, and the report shows how often the 
 1. 2026-12-24: Items 1 and 2 above no longer apply. Gate 2 runs on Manisha's computer with no cloud service, and a local word search replaces Azure AI Search. Manisha asked to use Azure only where it is needed and to keep the cost low. The region, the budget and the list of Azure services are decided before Gate 5.
 
 2. 2026-12-24: compare_to_normal no longer covers altitude and total pressure. Both follow the airport's elevation, so a normal approach to a high airport looked far above the normal range. Heading and course were already left out, because they depend on the runway. get_sensor_evidence still returns all 20 variables.
+
+3. 2026-12-25: Manisha chose to grade 10 drafts and not 50 (FR 08, AC 04). The first goal of 50 was not met. The report must say this, and must say that 10 drafts are too few for a firm agreement rate.
 
 ## Known risk
 The labels may come from fixed limits on the same variables. If the audit shows that, a high model score only means the model relearned those limits. The story should then lead with trustworthy explanations.

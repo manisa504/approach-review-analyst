@@ -189,6 +189,28 @@ def sample():
     return sorted(int(i) for i in np.random.default_rng(50).permutation(passed)[:50])
 
 
+PER_CLASS = {"flaps_late": 3, "nominal": 3, "speed_high": 2, "path_high": 2}
+GRADED = sum(PER_CLASS.values())
+SEEN = {99625, 99348}  # Manisha already decided on these two on the Azure page
+
+
+def small_sample(classes):
+    """The 10 of the 50 drafts that Manisha grades: a random choice within each detector class. classes maps id to class."""
+    rng = np.random.default_rng(10)
+    return sorted(int(i) for c, n in PER_CLASS.items()
+                  for i in rng.permutation(sorted(i for i, k in classes.items() if k == c and i not in SEEN))[:n])
+
+
+def shrink():
+    """Leave only the small sample in the list of drafts to grade."""
+    store, drafts = desk.Store(), sample()
+    chosen = small_sample({q["approach_id"]: q["class"] for q in store.queue() if q["approach_id"] in drafts})
+    with store.db:
+        store.db.execute("UPDATE cases SET to_grade = 0")
+        store.db.executemany("UPDATE cases SET to_grade = 1 WHERE approach_id = ?", [(i,) for i in chosen])
+    print(sum(q["to_grade"] for q in store.queue()), "drafts to grade")
+
+
 def queue():
     store, chosen = desk.Store(), set(sample())
     for i, r in checked_again().items():
@@ -272,14 +294,14 @@ def kappa(a, b):
 
 
 def hand_report():
-    """Compare the two graders, but only after all 50 hand grades are stored."""
+    """Compare the two graders, but only after all 10 hand grades are stored."""
     if not desk.STORE.exists():
         return {"status": "not started", "graded": 0}
     store = desk.Store()
     mine = {q["approach_id"]: store.decision(q["approach_id"]) for q in store.queue() if q["to_grade"] and q["decision"]}
-    if len(mine) < 50:
-        return {"status": "waiting for Manisha", "graded": len(mine), "of": 50}
-    ai, out = load("grades"), {"status": "complete", "graded": 50, "reviewers": sorted({d["reviewer"] for d in mine.values()})}
+    if len(mine) < GRADED:
+        return {"status": "waiting for Manisha", "graded": len(mine), "of": GRADED}
+    ai, out = load("grades"), {"status": "complete", "graded": len(mine), "first_goal": 50, "reviewers": sorted({d["reviewer"] for d in mine.values()})}
     ids = [i for i in mine if i in ai]
     for q in [*desk.QUESTIONS, "decision"]:
         a = [mine[i]["grades"][q] if q != "decision" else mine[i][q] for i in ids]
@@ -326,4 +348,4 @@ def report():
 
 
 if __name__ == "__main__":
-    {"cases": cases, "drafts": drafts, "attack": attacks, "second": second, "queue": queue, "grade": grade, "cross": cross, "report": report}[sys.argv[1]]()
+    {"cases": cases, "drafts": drafts, "attack": attacks, "second": second, "queue": queue, "shrink": shrink, "grade": grade, "cross": cross, "report": report}[sys.argv[1]]()
