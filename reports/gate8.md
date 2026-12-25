@@ -1,0 +1,30 @@
+# Gate 8 report: one minute video
+
+Date: 2026-12-25. **Status: the video is made. It is not published.** T805 needs Manisha's approval of the video.
+
+This is a research demo and not an operational aviation tool.
+
+## Result
+
+| Check | Target | Result |
+|---|---|---|
+| Length | 55 to 62 seconds | 57 seconds |
+| Picture | 1920 by 1080, 30 frames per second | Met |
+| Loudness | -16 LUFS | -16.4 LUFS |
+| Results in the video | From reports/facts.json | Met, and tests/test_gate8.py checks it |
+| Frames viewed | 5 | 8 before the render and 5 after it |
+
+The video shows the limit of the main result next to it: zero in 55 still allows about 6 percent, and a single prompt had 2 of 56.
+
+## How it was made
+1. The brag skill was not installed. The video follows video/BRAG_BRIEF.md directly, as the brief allows.
+2. ElevenLabs made the voice with Matilda, one of its standard voices. No voice was cloned. ElevenLabs also made the music.
+3. Higgsfield made the two aircraft shots with Kling 2.5 Turbo Pro. They are labeled as AI generated in the video. The listed price is about 1.05 US dollars for both.
+4. The middle scenes use screenshots of the live demo and its synthetic data, and they are labeled.
+
+## Limits
+1. The scene with many small charts is an illustration and not a real dashboard. The three crew reports are drawn as empty cards.
+2. The aircraft in the generated shots is not a specific regional jet.
+3. A mark that looks like a logo appears late in the closing shot. The video uses only the four seconds before it, at a lower speed.
+4. The public demo has no edit button. The narration mentions editing, and a note in that scene says that the project's own review page has it.
+5. No person has checked the captions against the voice yet.

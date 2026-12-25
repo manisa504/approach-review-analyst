@@ -44,21 +44,21 @@ def stamp(seconds):
     return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
 
 
-def lines(alignment, offset, width=42):
-    """Turn character timing into caption lines."""
-    chars = alignment["characters"]
+def lines(alignment, offset, longest=60):
+    """Turn character timing into captions. A long sentence is split into parts of similar length."""
+    chars = "".join(alignment["characters"])
     starts = alignment["character_start_times_seconds"]
     ends = alignment["character_end_times_seconds"]
-    result, text, first = [], "", 0
-    for i, char in enumerate(chars):
-        if not text:
-            first = i
-        text += char
-        last = i == len(chars) - 1
-        if last or (char == " " and len(text) >= width) or (char == " " and text.rstrip()[-1:] in ".?!"):
-            if text.strip():
-                result.append((offset + starts[first], offset + ends[i], text.strip()))
-            text = ""
+    result = []
+    for sentence in re.finditer(r"\S.*?(?:[.?!](?=\s|$)|$)", chars):
+        words = list(re.finditer(r"\S+", sentence[0]))
+        parts = -(-len(sentence[0]) // longest)
+        groups = [[] for _ in range(parts)]
+        for word in words:
+            groups[min(parts - 1, word.start() * parts // len(sentence[0]))].append(word)
+        for group in filter(None, groups):
+            first, last = sentence.start() + group[0].start(), sentence.start() + group[-1].end() - 1
+            result.append((offset + starts[first], offset + ends[last], chars[first:last + 1]))
     return result
 
 

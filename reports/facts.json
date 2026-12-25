@@ -14,5 +14,17 @@
   "second_test_drafts": {
     "value": 55,
     "source": "reports/gate4.json"
+  },
+  "single_prompt_wrong_drafts": {
+    "value": 2,
+    "source": "reports/gate4.json"
+  },
+  "single_prompt_drafts": {
+    "value": 56,
+    "source": "reports/gate4.json"
+  },
+  "second_test_upper_limit_percent": {
+    "value": 6,
+    "source": "reports/gate4.json"
   }
 }

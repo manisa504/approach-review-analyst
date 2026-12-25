@@ -71,10 +71,10 @@ Pass when: The Vercel URL opens in a private window with no login and no console
 Pass when: The Pages URL opens in a private window and every link works.
 
 ## Gate 8: One minute video
-1. [ ] T801 Copy measured results into reports/facts.json with a source file for each.
-2. [ ] T802 Run the installed brag skill with video/BRAG_BRIEF.md.
-3. [ ] T803 Run video/narrate.py to make the ElevenLabs voice and captions.
-4. [ ] T804 Check that the video runs 55 to 62 seconds and view five frames.
+1. [x] T801 Copy measured results into reports/facts.json with a source file for each.
+2. [x] T802 Follow video/BRAG_BRIEF.md directly, because the brag skill was not installed.
+3. [x] T803 Run video/narrate.py to make the ElevenLabs voice and captions.
+4. [x] T804 Check that the video runs 55 to 62 seconds and view five frames.
 5. [ ] T805 Embed the MP4 on the Pages site.
 
 Pass when: Every number in the video matches reports/facts.json, and captions are readable.

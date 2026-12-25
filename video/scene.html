@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Video scenes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff;color:#191919;font-family:system-ui,sans-serif}
+section{position:absolute;inset:0;opacity:0;overflow:hidden}.dark{background:#10141a;color:#fff}
+.clip{position:absolute;inset:0;width:1920px;height:1080px}.shade{position:absolute;inset:0;background:linear-gradient(90deg,#0b0f15d9,#0b0f1500 70%),linear-gradient(0deg,#0b0f15cc,#0b0f1500 35%)}
+h1{position:absolute;margin:0;font-size:92px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.note{position:absolute;right:60px;top:44px;font-size:26px;opacity:.8}
+#cap{position:absolute;left:0;right:0;bottom:44px;text-align:center}#cap span{display:inline-block;background:#10141aee;color:#fff;font-size:42px;line-height:1.3;padding:12px 28px;border-radius:12px}
+.bar{position:absolute;left:0;right:0;top:0;height:96px;background:#10141a;color:#fff}.bar .note{top:28px;opacity:1}
+.shot{position:absolute;left:0;top:0;width:1100px;transform-origin:0 0}.ring{position:absolute;border:4px solid #b3261e;border-radius:10px}
+.big{font-size:210px;font-weight:700;letter-spacing:-.03em;line-height:1}.lab{font-size:42px;margin-top:18px}.q{color:#5f6368}
+svg text{font-family:system-ui,sans-serif}
+</style>
+<section class="dark"><img class="clip" id="v1"><div class="shade"></div><h1 style="left:110px;top:110px"><div id="a1">Thousands of landings.</div><div id="a2">A few hours.</div></h1><div class="note">AI generated footage</div></section>
+<section><svg id="wall" width="1920" height="1080"></svg><div class="note q">Illustration</div></section>
+<section><svg id="chart" width="1920" height="1080"></svg><div class="note q">Synthetic demo data</div></section>
+<section style="background:#eceef1"><div id="z4" class="shot"><img src="out/blocked.png" class="shot"><div class="ring" id="ring"></div></div><div class="bar"><div class="note">Live demo with synthetic data</div></div></section>
+<section><div id="n1" style="position:absolute;left:190px;top:250px"><div class="big" id="b1"></div><div class="lab">drafts had a wrong number<br>in the first test</div></div>
+<div id="n2" style="position:absolute;left:1040px;top:250px"><div class="big" id="b2"></div><div class="lab">new drafts had one<br>after the fix</div></div>
+<div id="n3" class="q" style="position:absolute;left:190px;top:700px;font-size:36px;line-height:1.45"></div></section>
+<section style="background:#eceef1"><div id="z6" class="shot"><img src="out/flaps.png" class="shot"><img src="out/approved.png" class="shot" id="ok"></div><svg id="mouse" width="60" height="60" viewBox="0 0 24 24" style="position:absolute"><path d="M5 2v17l4.500-4 3 7 3-1.300-3-6.700h6z" fill="#191919" stroke="#fff" stroke-width="1.500"/></svg><div class="bar"><div class="note">Live demo with synthetic data. The project's own review page also has an edit button.</div></div></section>
+<section class="dark"><img class="clip" id="v7"><div class="shade"></div><h1 style="left:110px;top:200px;font-size:84px">Approach Review Analyst</h1><div style="position:absolute;left:110px;top:330px;font-size:42px;line-height:1.7">Built by Manisha Shah<br>approach-review-analyst.vercel.app<br>github.com/manisa504/approach-review-analyst</div><div style="position:absolute;left:110px;top:620px;font-size:32px">A research demo, not an operational aviation tool.</div><div class="note">AI generated footage</div></section>
+<div id="cap"><span></span></div>
+<script>
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('section')],c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=x=>{x=c(x);return x*x*(3-2*x)},up=(el,x)=>{x=e(x);el.style.opacity=x;el.style.transform=`translateY(${(1-x)*24}px)`}
+let D;
+function setup(d){D=d
+ $('b1').textContent=`${d.facts.first_test_wrong_drafts.value} of ${d.facts.first_test_drafts.value}`;$('b2').textContent=`${d.facts.second_test_wrong_drafts.value} of ${d.facts.second_test_drafts.value}`
+ const F=k=>d.facts[k].value;$('n3').innerHTML=`Zero in ${F('second_test_drafts')} still allows a true rate of up to about ${F('second_test_upper_limit_percent')} percent.<br>A single AI prompt with no checker had ${F('single_prompt_wrong_drafts')} of ${F('single_prompt_drafts')} in the first test.`
+ let w='';for(let r=0;r<6;r++)for(let k=0;k<12;k++){const x=90+k*146,y=130+r*126,hot=r===2&&k===7;let p='';for(let i=0;i<=20;i++)p+=`${i?'L':'M'}${x+12+i*5} ${(y+24+i*2.4+Math.sin(i*.9+r*3+k*5)*4-(hot?Math.sin(i/20*3.14)*22:0)).toFixed(1)}`;w+=`<g class="${hot?'hot':'cell'}"><rect x="${x}" y="${y}" width="126" height="104" rx="10" fill="${hot?'#fff4e5':'#f4f5f7'}" stroke="${hot?'#b25e00':'#d9dce1'}" stroke-width="${hot?4:1}"/><path d="${p}" fill="none" stroke="${hot?'#b25e00':'#8a929d'}" stroke-width="3"/></g>`}
+ $('wall').innerHTML=w+'<g id="tip"><rect x="1010" y="180" width="560" height="190" rx="16" fill="#fff" stroke="#b25e00" stroke-width="4"/><text x="1050" y="250" font-size="46" font-weight="700" fill="#8a4800">Unusual landing</text><text id="why" x="1050" y="325" font-size="46" fill="#191919">Reason: not given</text></g>'
+ const t=d.trace,[lo,hi]=d.band,X=i=>210+i*5.9,Y=v=>800-(v-115)*8.3,P=a=>a.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('')
+ $('chart').innerHTML=`<text x="110" y="150" font-size="56" font-weight="700">Airspeed, in knots</text>${[120,140,160,180].map(v=>`<line x1="210" x2="1148" y1="${Y(v)}" y2="${Y(v)}" stroke="#d9dce1"/><text x="190" y="${Y(v)+10}" font-size="30" fill="#5f6368" text-anchor="end">${v}</text>`).join('')}
+ <g id="band"><path d="${P(hi)}${[...lo].map((v,i)=>[v,i]).reverse().map(([v,i])=>`L${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}Z" fill="#d3d8df"/><text x="${X(98)}" y="${Y(127)}" font-size="34" fill="#454b54">Normal range</text></g><path id="line" pathLength="1" d="${P(t)}" fill="none" stroke="#1f6fd0" stroke-width="7" stroke-linejoin="round" stroke-dasharray="1 1"/>
+ <text id="this" x="${X(82)}" y="${Y(168)}" font-size="34" font-weight="600" fill="#1f6fd0">This landing</text>
+ <g id="reps"><text x="1260" y="250" font-size="40" font-weight="700">Similar NASA reports</text>${[0,1,2].map(i=>`<g id="r${i}"><rect x="1260" y="${290+i*165}" width="540" height="140" rx="14" fill="#f4f5f7" stroke="#d9dce1" stroke-width="2"/><text x="1290" y="${340+i*165}" font-size="28" font-weight="600">Crew report</text><rect x="1290" y="${364+i*165}" width="${470-i*40}" height="12" rx="6" fill="#c3c9d1"/><rect x="1290" y="${392+i*165}" width="${360+i*40}" height="12" rx="6" fill="#c3c9d1"/></g>`).join('')}</g>`}
+function zoom(id,s,x,y){$(id).style.transform=`translate(${-x*s}px,${96-y*s}px) scale(${s})`}
+async function seek(t){
+ let n=D.timing.findIndex(s=>t<s.start+s.seconds);if(n<0)n=6;const u=t-D.timing[n].start,L=D.timing[n].seconds
+ S.forEach((s,i)=>s.style.opacity=i===n?e(u/.35)*(n===6?1:1-e((u-L+.25)/.25)):0)
+ const img=async(id,p)=>{const i=$(id);if(i.dataset.p!==p){i.dataset.p=p;i.src=p;await i.decode()}},f=(k,m)=>String(c(k,1,m)).padStart(4,'0')
+ if(n===0){await img('v1',`out/f/o${f(Math.floor(u*30)+1,D.o)}.jpg`);up($('a1'),(u-1.2)/.6);up($('a2'),(u-3.6)/.6)}
+ if(n===1){document.querySelectorAll('.cell').forEach((g,i)=>g.style.opacity=e((u-(i%12)*.05)/.4)*(1-.55*e((u-1.3)/.5)));document.querySelector('.hot').style.opacity=e((u-.35)/.4);$('tip').style.opacity=e((u-1.5)/.4);$('why').style.opacity=e((u-2.7)/.4)}
+ if(n===2){$('line').style.strokeDashoffset=1-e((u-.8)/2.2);$('this').style.opacity=e((u-2.7)/.4);$('band').style.opacity=e((u-3.3)/.6);$('reps').style.opacity=e((u-5)/.4);[0,1,2].forEach(i=>$('r'+i).style.opacity=e((u-5.2-i*.35)/.4))}
+ if(n===3){const k=e((u-.6)/1.8),s=1.746+.45*k;zoom('z4',s,235*k,104*k);const b=D.box.bad,g=e((u-2.6)/.4);Object.assign($('ring').style,{left:b.x-7+'px',top:b.y-7+'px',width:b.width+14+'px',height:b.height+14+'px',opacity:g})}
+ if(n===4){up($('n1'),(u-.6)/.5);up($('n2'),(u-4)/.5);up($('n3'),(u-5.2)/.5)}
+ if(n===5){const k=e((u-.4)/1.6),s=1.746+.45*k,yy=80+190*k;zoom('z6',s,235*k,yy);$('ok').style.opacity=u>5?1:0;const m=e((u-2.5)/2),b=D.box.Approve,tx=(b.x+60-235)*s,ty=96+(b.y+24-270)*s;Object.assign($('mouse').style,{left:1500+(tx-1500)*m+'px',top:950+(ty-950)*m+'px',opacity:e((u-2.3)/.3),transform:`scale(${1-.2*(u>4.8&&u<5.05)})`})}
+ if(n===6)await img('v7',`out/f/c${f(Math.floor(u*30)+1,D.c)}.jpg`)
+ const q=D.caps.find((k,i)=>t>=k[0]&&t<Math.min(k[1]+.5,(D.caps[i+1]||[1e9])[0]));$('cap').style.opacity=q?1:0;if(q)$('cap').firstChild.textContent=q[2]}
+</script></html>
