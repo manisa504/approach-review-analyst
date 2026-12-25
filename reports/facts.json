@@ -1,6 +1,18 @@
 {
-  "wrong_numbers_reaching_analyst": {
-    "value": null,
-    "source": null
+  "first_test_wrong_drafts": {
+    "value": 3,
+    "source": "reports/gate4.json"
+  },
+  "first_test_drafts": {
+    "value": 56,
+    "source": "reports/gate4.json"
+  },
+  "second_test_wrong_drafts": {
+    "value": 0,
+    "source": "reports/gate4.json"
+  },
+  "second_test_drafts": {
+    "value": 55,
+    "source": "reports/gate4.json"
   }
 }

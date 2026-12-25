@@ -7,7 +7,7 @@ Changed on 2026-12-24. Manisha asked to use Azure only where it is needed, to ke
 2. Azure AI Search is removed. The 3,940 ASRS reports fit in memory, and a BM25 word search in Python covers them.
 3. The original list also named Container Apps, Azure OpenAI, Azure Machine Learning, Blob Storage, Cosmos DB, Entra ID, Key Vault and Application Insights. None of them is approved. Each one needs a written reason and Manisha's agreement before Gate 5.
 4. Any Azure resource is written in Bicep, and the budget alert comes first.
-5. architecture/approach.drawio still shows the original services. It will be updated when the list is settled.
+5. architecture/approach.drawio shows what was built. It was updated on 2026-12-25.
 
 ## Azure services for Gate 5
 Status: Manisha approved these five services, the region and the budget alert on 2026-12-25. No resource exists yet. She will be asked again before any paid resource is created.

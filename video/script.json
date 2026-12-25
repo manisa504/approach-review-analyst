@@ -1,6 +1,6 @@
 [
   {
-    "text": "A flight safety analyst has thousands of landings to review, and only a few hours.",
+    "text": "A flight safety analyst has thousands of recorded landings to review, and only a few hours.",
     "seconds": 8
   },
   {
@@ -12,11 +12,11 @@
     "seconds": 10
   },
   {
-    "text": "Every number in the draft is checked by code. A wrong number blocks the draft before anyone sees it.",
+    "text": "Code checks every number in the draft. When it finds a wrong number, it blocks the draft.",
     "seconds": 9
   },
   {
-    "text": "In our test of one hundred cases, {{wrong_numbers_reaching_analyst}} wrong numbers reached the analyst.",
+    "text": "Our first test let {{first_test_wrong_drafts}} of {{first_test_drafts}} drafts through with a wrong number. After a fix, {{second_test_wrong_drafts}} of {{second_test_drafts}} new drafts had one.",
     "seconds": 8
   },
   {
@@ -24,7 +24,7 @@
     "seconds": 8
   },
   {
-    "text": "Built on Azure by Manisha Shah. Try the demo, or read the code on GitHub.",
+    "text": "Built by Manisha Shah. Try the demo, or read the code on GitHub.",
     "seconds": 7
   }
 ]
