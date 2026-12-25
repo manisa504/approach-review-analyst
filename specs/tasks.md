@@ -75,7 +75,7 @@ Pass when: The Pages URL opens in a private window and every link works.
 2. [x] T802 Follow video/BRAG_BRIEF.md directly, because the brag skill was not installed.
 3. [x] T803 Run video/narrate.py to make the ElevenLabs voice and captions.
 4. [x] T804 Check that the video runs 55 to 62 seconds and view five frames.
-5. [ ] T805 Embed the MP4 on the Pages site.
+5. [x] T805 Embed the MP4 on the Pages site.
 
 Pass when: Every number in the video matches reports/facts.json, and captions are readable.
 

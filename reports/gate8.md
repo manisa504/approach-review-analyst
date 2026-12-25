@@ -1,6 +1,6 @@
 # Gate 8 report: one minute video
 
-Date: 2026-12-25. **Status: the video is made. It is not published.** T805 needs Manisha's approval of the video.
+Date: 2026-12-25. **Status: closed.** The film is on the story page at https://manisa504.github.io/approach-review-analyst/. Manisha approved it before publication.
 
 This is a research demo and not an operational aviation tool.
 
@@ -36,4 +36,5 @@ Manisha made a 60 second explainer in Blender about flaps late, speed high and p
 2. The aircraft in the generated shots is not a specific regional jet.
 3. A mark that looks like a logo appears late in the closing shot. The video uses only the four seconds before it, at a lower speed.
 4. The public demo has no edit button. The narration mentions editing, and a note in that scene says that the project's own review page has it.
-5. No person has checked the captions against the voice yet.
+5. The captions come from the timing data of the voice. Claude checked frames and sound levels, and it cannot listen to the film. Manisha watched and approved it.
+6. The published file is 18 MB, so it loads only when a visitor presses play.

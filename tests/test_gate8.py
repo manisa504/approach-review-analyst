@@ -56,3 +56,10 @@ def test_t801_explainer_numbers_match_the_gate_0_counts():
 def test_t803_explainer_parts_do_not_overlap():
     parts = json.loads((ROOT / "video" / "explainer.json").read_text())
     assert all(a["at"] < a["until"] <= b["at"] for a, b in zip(parts, parts[1:]))
+
+
+def test_t805_film_is_on_the_story_page_with_captions():
+    page = (ROOT / "site" / "index.html").read_text()
+    assert 'src="approach.mp4"' in page and 'src="captions.vtt"' in page and "generated with AI" in page
+    captions = (ROOT / "site" / "captions.vtt").read_text()
+    assert captions.startswith("WEBVTT") and "3 of 56" in captions and "0 of 55" in captions

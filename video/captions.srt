@@ -1,0 +1,131 @@
+1
+00:00:00,300 --> 00:00:02,947
+A good landing starts minutes before touchdown.
+
+2
+00:00:04,300 --> 00:00:06,158
+The plane must be at the right speed,
+
+3
+00:00:06,332 --> 00:00:09,176
+on the right path, with its flaps set.
+
+4
+00:00:10,300 --> 00:00:12,576
+Flaps are panels on the back of the wing.
+
+5
+00:00:14,300 --> 00:00:16,854
+Flaps down gives more lift and more drag,
+
+6
+00:00:18,200 --> 00:00:20,940
+so the plane can fly safely at a slower speed.
+
+7
+00:00:22,600 --> 00:00:24,922
+Flaps late means the flaps reached their landing
+
+8
+00:00:24,968 --> 00:00:27,058
+position later than on most flights.
+
+9
+00:00:32,300 --> 00:00:34,343
+Speed high: faster than normal.
+
+10
+00:00:36,300 --> 00:00:39,040
+Path high: above the normal path down.
+
+11
+00:00:40,300 --> 00:00:43,597
+NASA shared about 100,000 recorded approaches.
+
+12
+00:00:44,400 --> 00:00:46,722
+About 1 in 10 is labeled unusual.
+
+13
+00:00:48,200 --> 00:00:50,708
+A person has only a few hours to review them.
+
+14
+00:00:52,400 --> 00:00:53,700
+What was unusual?
+
+15
+00:00:53,800 --> 00:00:54,915
+By how much?
+
+16
+00:00:55,000 --> 00:00:56,533
+Has it happened before?
+
+17
+00:00:57,300 --> 00:00:59,181
+Unusual does not mean unsafe.
+
+18
+00:00:59,390 --> 00:01:00,969
+Someone still has to look.
+
+19
+00:01:01,600 --> 00:01:04,038
+That is the job of a flight safety analyst:
+
+20
+00:01:04,421 --> 00:01:06,987
+thousands of landings, and only a few hours.
+
+21
+00:01:09,300 --> 00:01:11,564
+A dashboard can flag a landing as unusual.
+
+22
+00:01:11,808 --> 00:01:13,247
+It cannot prove why.
+
+23
+00:01:16,300 --> 00:01:19,690
+Approach Review Analyst reads the sensor data, compares
+
+24
+00:01:19,725 --> 00:01:23,034
+it with normal landings, and finds similar NASA reports.
+
+25
+00:01:26,300 --> 00:01:28,262
+Code checks every number in the draft.
+
+26
+00:01:28,703 --> 00:01:31,641
+When it finds a wrong number, it blocks the draft.
+
+27
+00:01:35,300 --> 00:01:37,703
+Our first test let 3 of 56 drafts
+
+28
+00:01:37,726 --> 00:01:38,899
+through with a wrong number.
+
+29
+00:01:39,340 --> 00:01:42,777
+After a fix, 0 of 55 new drafts had one.
+
+30
+00:01:43,300 --> 00:01:45,785
+The analyst approves, edits, or rejects.
+
+31
+00:01:46,295 --> 00:01:48,362
+Nothing is saved without a person.
+
+32
+00:01:51,300 --> 00:01:52,624
+Built by Manisha Shah.
+
+33
+00:01:52,949 --> 00:01:55,480
+Try the demo, or read the code on GitHub.
